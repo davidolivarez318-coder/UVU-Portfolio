@@ -9,6 +9,16 @@
     "C:\\Program Files\\Unity\\Hub\\Editor\\6000.5.10f1\\Editor\\Data\\Resources\\PackageManager\\BuiltInPackages\\BuiltInPackagesCombined.sha1"
   ],
   "outputs": {
+    "com.unity.formats.fbx@5.1.7": {
+      "name": "com.unity.formats.fbx",
+      "displayName": "FBX Exporter",
+      "resolvedPath": "C:\\Users\\david\\OneDrive\\Documents\\GitHub\\UVU-Portfolio\\Game Projects\\DAGV-2460\\Library\\PackageCache\\com.unity.formats.fbx@bc7b3a2c1e1c",
+      "fingerprint": "bc7b3a2c1e1c69540bdaba12175e33857cf5463d",
+      "editorCompatibility": "6000.0.0a1",
+      "version": "5.1.7",
+      "source": "registry",
+      "testable": false
+    },
     "com.unity.multiplayer.center@1.0.1": {
       "name": "com.unity.multiplayer.center",
       "displayName": "Multiplayer Center",
@@ -315,6 +325,26 @@
       "resolvedPath": "C:\\Users\\david\\OneDrive\\Documents\\GitHub\\UVU-Portfolio\\Game Projects\\DAGV-2460\\Library\\PackageCache\\com.unity.modules.hierarchycore",
       "version": "1.0.0",
       "source": "builtin",
+      "testable": false
+    },
+    "com.autodesk.fbx@5.1.5": {
+      "name": "com.autodesk.fbx",
+      "displayName": "Autodesk FBX SDK for Unity",
+      "resolvedPath": "C:\\Users\\david\\OneDrive\\Documents\\GitHub\\UVU-Portfolio\\Game Projects\\DAGV-2460\\Library\\PackageCache\\com.autodesk.fbx@447543dd085f",
+      "fingerprint": "447543dd085fd302c1891661abc0cc28f2297968",
+      "editorCompatibility": "2020.3.0a1",
+      "version": "5.1.5",
+      "source": "registry",
+      "testable": false
+    },
+    "com.unity.timeline@1.8.13": {
+      "name": "com.unity.timeline",
+      "displayName": "Timeline",
+      "resolvedPath": "C:\\Users\\david\\OneDrive\\Documents\\GitHub\\UVU-Portfolio\\Game Projects\\DAGV-2460\\Library\\PackageCache\\com.unity.timeline@3a22918286f5",
+      "fingerprint": "3a22918286f51d73dd374b3f8051050ab2ab08ac",
+      "editorCompatibility": "6000.0.0a1",
+      "version": "1.8.13",
+      "source": "registry",
       "testable": false
     }
   }
