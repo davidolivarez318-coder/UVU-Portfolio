@@ -300,7 +300,8 @@
         290,
         291,
         292,
-        293
+        293,
+        294
       ],
       "DebugActionIndex": 0
     },
@@ -308,7 +309,7 @@
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.UnityAdditionalFile.txt",
       "DisplayName": "Writing UnityEngine.UI.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 963253,
+      "PayloadOffset": 966418,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -326,8 +327,8 @@
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.rsp",
       "DisplayName": "Writing UnityEngine.UI.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 963416,
-      "PayloadLength": 49597,
+      "PayloadOffset": 966581,
+      "PayloadLength": 49722,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -344,7 +345,7 @@
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.rsp2",
       "DisplayName": "Writing UnityEngine.UI.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1013099,
+      "PayloadOffset": 1016389,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -641,6 +642,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlDocument.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlSerializer.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/ref/2.1.0/netstandard.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "Library/PackageCache/com.unity.ugui@1c4864518158/Runtime/UGUI/AssemblyInfo.cs",
         "Library/PackageCache/com.unity.ugui@1c4864518158/Runtime/UGUI/EventSystem/EventData/AxisEventData.cs",
@@ -1116,6 +1118,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -1132,7 +1135,7 @@
         1,
         2,
         3,
-        154
+        155
       ],
       "ToUseDependencies": [
         1,
@@ -1330,22 +1333,22 @@
         150,
         151,
         152,
-        159,
+        153,
         160,
         161,
         162,
-        169,
-        212,
-        219,
-        226,
-        233,
+        163,
+        170,
+        213,
+        220,
+        227,
         234,
-        241,
-        254,
+        235,
+        242,
         255,
         256,
         257,
-        260,
+        258,
         261,
         262,
         263,
@@ -1376,7 +1379,8 @@
         288,
         289,
         290,
-        291
+        291,
+        292
       ],
       "DebugActionIndex": 6
     },
@@ -4571,6 +4575,28 @@
       "DebugActionIndex": 151
     },
     {
+      "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
+      "DisplayName": "Checking for moved APIs",
+      "Action": "\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.5.10f1\\Editor\\Data\\netcorerun\\netcorerun.exe\" \"C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll\" \"Library\\Bee\\artifacts\\mvdfrm\\UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm\" \"C:\\Program Files\\Unity\\Hub\\Editor\\6000.5.10f1\\Editor\\Data\\PlaybackEngines\\WebGLSupport\\UnityEditor.WebGL.Extensions.dll\"",
+      "Inputs": [
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll"
+      ],
+      "InputFlags": [
+        0,
+        0
+      ],
+      "Outputs": [
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm"
+      ],
+      "OutputFlags": [
+        0
+      ],
+      "AllowUnexpectedOutput": true,
+      "RunBeforeDependentNodeLeafInputIsCalculated": false,
+      "DebugActionIndex": 152
+    },
+    {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
       "DisplayName": "Checking for moved APIs",
       "Action": "\"C:\\Program Files\\Unity\\Hub\\Editor\\6000.5.10f1\\Editor\\Data\\netcorerun\\netcorerun.exe\" \"C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll\" \"Library\\Bee\\artifacts\\mvdfrm\\UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm\" \"C:\\Program Files\\Unity\\Hub\\Editor\\6000.5.10f1\\Editor\\Data\\PlaybackEngines\\WindowsStandaloneSupport\\UnityEditor.WindowsStandalone.Extensions.dll\"",
@@ -4590,14 +4616,14 @@
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 152
+      "DebugActionIndex": 153
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.dll.mvfrm.rsp",
       "DisplayName": "Writing UnityEngine.UI.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1013285,
-      "PayloadLength": 12755,
+      "PayloadOffset": 1016575,
+      "PayloadLength": 12841,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -4608,7 +4634,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 153
+      "DebugActionIndex": 154
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.dll.mvfrm",
@@ -4761,11 +4787,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -5070,17 +5098,18 @@
         150,
         151,
         152,
-        153
+        153,
+        154
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 154
+      "DebugActionIndex": 155
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.UnityAdditionalFile.txt",
       "DisplayName": "Writing UnityEditor.UI.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1026145,
+      "PayloadOffset": 1029521,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -5092,14 +5121,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 155
+      "DebugActionIndex": 156
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.rsp",
       "DisplayName": "Writing UnityEditor.UI.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1026308,
-      "PayloadLength": 46032,
+      "PayloadOffset": 1029684,
+      "PayloadLength": 46157,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -5110,13 +5139,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 156
+      "DebugActionIndex": 157
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.rsp2",
       "DisplayName": "Writing UnityEditor.UI.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1072426,
+      "PayloadOffset": 1075927,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -5128,7 +5157,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 157
+      "DebugActionIndex": 158
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.dll (+2 others)",
@@ -5294,6 +5323,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/Microsoft.Win32.Primitives.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.AppContext.dll",
@@ -5804,6 +5834,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -5818,14 +5849,14 @@
       ],
       "ToBuildDependencies": [
         4,
-        155,
         156,
         157,
-        164
+        158,
+        165
       ],
       "ToUseDependencies": [
-        155,
-        157
+        156,
+        158
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -5840,7 +5871,7 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 158
+      "DebugActionIndex": 159
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.UI.ref.dll_08FEAA520A2EFD60.mvfrm",
@@ -5865,7 +5896,7 @@
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 159
+      "DebugActionIndex": 160
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.AMDModule.dll_6201CA71EB3F3C0E.mvfrm",
@@ -5887,7 +5918,7 @@
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 160
+      "DebugActionIndex": 161
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.HierarchyModule.dll_82CC4210518E7D0B.mvfrm",
@@ -5909,7 +5940,7 @@
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 161
+      "DebugActionIndex": 162
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEngine.NVIDIAModule.dll_AE36F26EFA867CF9.mvfrm",
@@ -5931,14 +5962,14 @@
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 162
+      "DebugActionIndex": 163
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.dll.mvfrm.rsp",
       "DisplayName": "Writing UnityEditor.UI.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1072612,
-      "PayloadLength": 13077,
+      "PayloadOffset": 1076113,
+      "PayloadLength": 13163,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -5949,7 +5980,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 163
+      "DebugActionIndex": 164
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.dll.mvfrm",
@@ -6106,11 +6137,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -6419,21 +6452,22 @@
         150,
         151,
         152,
-        159,
+        153,
         160,
         161,
         162,
-        163
+        163,
+        164
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 164
+      "DebugActionIndex": 165
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.Editor.UnityAdditionalFile.txt",
       "DisplayName": "Writing Autodesk.Fbx.Editor.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1085799,
+      "PayloadOffset": 1089386,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -6445,14 +6479,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 165
+      "DebugActionIndex": 166
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.Editor.rsp",
       "DisplayName": "Writing Autodesk.Fbx.Editor.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1085967,
-      "PayloadLength": 42466,
+      "PayloadOffset": 1089554,
+      "PayloadLength": 42591,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -6463,13 +6497,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 166
+      "DebugActionIndex": 167
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.Editor.rsp2",
       "DisplayName": "Writing Autodesk.Fbx.Editor.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1128524,
+      "PayloadOffset": 1132236,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -6481,7 +6515,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 167
+      "DebugActionIndex": 168
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.Editor.dll (+2 others)",
@@ -6647,6 +6681,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/Microsoft.Win32.Primitives.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.AppContext.dll",
@@ -7081,6 +7116,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -7095,15 +7131,15 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        165,
+        159,
         166,
         167,
-        171
+        168,
+        172
       ],
       "ToUseDependencies": [
-        165,
-        167
+        166,
+        168
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -7118,7 +7154,7 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 168
+      "DebugActionIndex": 169
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UI.ref.dll_4C98D3F7040CD4F5.mvfrm",
@@ -7139,18 +7175,18 @@
         0
       ],
       "ToBuildDependencies": [
-        158
+        159
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 169
+      "DebugActionIndex": 170
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.Editor.dll.mvfrm.rsp",
       "DisplayName": "Writing Autodesk.Fbx.Editor.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1128715,
-      "PayloadLength": 13153,
+      "PayloadOffset": 1132427,
+      "PayloadLength": 13239,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -7161,7 +7197,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 170
+      "DebugActionIndex": 171
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.Editor.dll.mvfrm",
@@ -7319,11 +7355,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.Editor.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -7633,22 +7671,23 @@
         150,
         151,
         152,
-        159,
+        153,
         160,
         161,
         162,
-        169,
-        170
+        163,
+        170,
+        171
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 171
+      "DebugActionIndex": 172
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.UnityAdditionalFile.txt",
       "DisplayName": "Writing Autodesk.Fbx.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1141971,
+      "PayloadOffset": 1145769,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -7660,14 +7699,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 172
+      "DebugActionIndex": 173
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.rsp",
       "DisplayName": "Writing Autodesk.Fbx.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1142132,
-      "PayloadLength": 51470,
+      "PayloadOffset": 1145930,
+      "PayloadLength": 51595,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -7678,13 +7717,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 173
+      "DebugActionIndex": 174
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.rsp2",
       "DisplayName": "Writing Autodesk.Fbx.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1193686,
+      "PayloadOffset": 1197609,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -7696,7 +7735,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 174
+      "DebugActionIndex": 175
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.dll (+2 others)",
@@ -7981,6 +8020,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlDocument.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlSerializer.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/ref/2.1.0/netstandard.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.ref.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.ref.dll",
@@ -8514,6 +8554,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -8528,15 +8569,15 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        172,
+        159,
         173,
         174,
-        177
+        175,
+        178
       ],
       "ToUseDependencies": [
-        172,
-        174
+        173,
+        175
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -8551,14 +8592,14 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 175
+      "DebugActionIndex": 176
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.dll.mvfrm.rsp",
       "DisplayName": "Writing Autodesk.Fbx.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1193870,
-      "PayloadLength": 12907,
+      "PayloadOffset": 1197793,
+      "PayloadLength": 12993,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -8569,7 +8610,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 176
+      "DebugActionIndex": 177
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.dll.mvfrm",
@@ -8724,11 +8765,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -9035,19 +9078,20 @@
         150,
         151,
         152,
-        159,
-        169,
-        176
+        153,
+        160,
+        170,
+        177
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 177
+      "DebugActionIndex": 178
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Runtime.UnityAdditionalFile.txt",
       "DisplayName": "Writing Unity.Formats.Fbx.Runtime.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1206893,
+      "PayloadOffset": 1210902,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -9059,14 +9103,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 178
+      "DebugActionIndex": 179
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Runtime.rsp",
       "DisplayName": "Writing Unity.Formats.Fbx.Runtime.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1207067,
-      "PayloadLength": 41214,
+      "PayloadOffset": 1211076,
+      "PayloadLength": 41339,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -9077,13 +9121,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 179
+      "DebugActionIndex": 180
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Runtime.rsp2",
       "DisplayName": "Writing Unity.Formats.Fbx.Runtime.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1248378,
+      "PayloadOffset": 1252512,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -9095,7 +9139,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 180
+      "DebugActionIndex": 181
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Runtime.dll (+2 others)",
@@ -9380,6 +9424,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlDocument.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlSerializer.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/ref/2.1.0/netstandard.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.ref.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.ref.dll",
@@ -9683,6 +9728,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -9697,15 +9743,15 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        178,
+        159,
         179,
         180,
-        183
+        181,
+        184
       ],
       "ToUseDependencies": [
-        178,
-        180
+        179,
+        181
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -9720,14 +9766,14 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 181
+      "DebugActionIndex": 182
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Runtime.dll.mvfrm.rsp",
       "DisplayName": "Writing Unity.Formats.Fbx.Runtime.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1248575,
-      "PayloadLength": 12907,
+      "PayloadOffset": 1252709,
+      "PayloadLength": 12993,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -9738,7 +9784,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 182
+      "DebugActionIndex": 183
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Runtime.dll.mvfrm",
@@ -9893,11 +9939,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Runtime.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -10204,19 +10252,20 @@
         150,
         151,
         152,
-        159,
-        169,
-        182
+        153,
+        160,
+        170,
+        183
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 183
+      "DebugActionIndex": 184
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.UnityAdditionalFile.txt",
       "DisplayName": "Writing Unity.InternalAPIEngineBridge.004.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1261606,
+      "PayloadOffset": 1265826,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -10228,14 +10277,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 184
+      "DebugActionIndex": 185
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.rsp",
       "DisplayName": "Writing Unity.InternalAPIEngineBridge.004.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1261788,
-      "PayloadLength": 41432,
+      "PayloadOffset": 1266008,
+      "PayloadLength": 41557,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -10246,13 +10295,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 185
+      "DebugActionIndex": 186
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.rsp2",
       "DisplayName": "Writing Unity.InternalAPIEngineBridge.004.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1303325,
+      "PayloadOffset": 1307670,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -10264,7 +10313,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 186
+      "DebugActionIndex": 187
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.dll (+2 others)",
@@ -10549,6 +10598,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlDocument.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlSerializer.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/ref/2.1.0/netstandard.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.ref.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.ref.dll",
@@ -10856,6 +10906,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -10870,15 +10921,15 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        184,
+        159,
         185,
         186,
-        189
+        187,
+        190
       ],
       "ToUseDependencies": [
-        184,
-        186
+        185,
+        187
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -10893,14 +10944,14 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 187
+      "DebugActionIndex": 188
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.dll.mvfrm.rsp",
       "DisplayName": "Writing Unity.InternalAPIEngineBridge.004.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1303530,
-      "PayloadLength": 12907,
+      "PayloadOffset": 1307875,
+      "PayloadLength": 12993,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -10911,7 +10962,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 188
+      "DebugActionIndex": 189
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.dll.mvfrm",
@@ -11066,11 +11117,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -11377,19 +11430,20 @@
         150,
         151,
         152,
-        159,
-        169,
-        188
+        153,
+        160,
+        170,
+        189
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 189
+      "DebugActionIndex": 190
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.UnityAdditionalFile.txt",
       "DisplayName": "Writing Unity.Multiplayer.Center.Common.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1316559,
+      "PayloadOffset": 1320990,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -11401,14 +11455,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 190
+      "DebugActionIndex": 191
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.rsp",
       "DisplayName": "Writing Unity.Multiplayer.Center.Common.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1316739,
-      "PayloadLength": 41713,
+      "PayloadOffset": 1321170,
+      "PayloadLength": 41838,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -11419,13 +11473,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 191
+      "DebugActionIndex": 192
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.rsp2",
       "DisplayName": "Writing Unity.Multiplayer.Center.Common.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1358555,
+      "PayloadOffset": 1363111,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -11437,7 +11491,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 192
+      "DebugActionIndex": 193
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.dll (+2 others)",
@@ -11722,6 +11776,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlDocument.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlSerializer.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/ref/2.1.0/netstandard.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.ref.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.ref.dll",
@@ -12035,6 +12090,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -12049,15 +12105,15 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        190,
+        159,
         191,
         192,
-        195
+        193,
+        196
       ],
       "ToUseDependencies": [
-        190,
-        192
+        191,
+        193
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -12072,14 +12128,14 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 193
+      "DebugActionIndex": 194
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.dll.mvfrm.rsp",
       "DisplayName": "Writing Unity.Multiplayer.Center.Common.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1358758,
-      "PayloadLength": 12907,
+      "PayloadOffset": 1363314,
+      "PayloadLength": 12993,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -12090,7 +12146,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 194
+      "DebugActionIndex": 195
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.dll.mvfrm",
@@ -12245,11 +12301,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Common.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -12556,19 +12614,20 @@
         150,
         151,
         152,
-        159,
-        169,
-        194
+        153,
+        160,
+        170,
+        195
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 195
+      "DebugActionIndex": 196
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.UnityAdditionalFile.txt",
       "DisplayName": "Writing Unity.Timeline.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1371770,
+      "PayloadOffset": 1376412,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -12580,14 +12639,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 196
+      "DebugActionIndex": 197
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.rsp",
       "DisplayName": "Writing Unity.Timeline.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1371933,
-      "PayloadLength": 48305,
+      "PayloadOffset": 1376575,
+      "PayloadLength": 48430,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -12598,13 +12657,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 197
+      "DebugActionIndex": 198
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.rsp2",
       "DisplayName": "Writing Unity.Timeline.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1420324,
+      "PayloadOffset": 1425091,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -12616,7 +12675,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 198
+      "DebugActionIndex": 199
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.dll (+2 others)",
@@ -12901,6 +12960,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlDocument.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlSerializer.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/ref/2.1.0/netstandard.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.ref.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEngine.UI.ref.dll",
@@ -13358,6 +13418,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -13372,15 +13433,15 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        196,
+        159,
         197,
         198,
-        201
+        199,
+        202
       ],
       "ToUseDependencies": [
-        196,
-        198
+        197,
+        199
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -13395,14 +13456,14 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 199
+      "DebugActionIndex": 200
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.dll.mvfrm.rsp",
       "DisplayName": "Writing Unity.Timeline.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1420510,
-      "PayloadLength": 12907,
+      "PayloadOffset": 1425277,
+      "PayloadLength": 12993,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -13413,7 +13474,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 200
+      "DebugActionIndex": 201
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.dll.mvfrm",
@@ -13568,11 +13629,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -13879,19 +13942,20 @@
         150,
         151,
         152,
-        159,
-        169,
-        200
+        153,
+        160,
+        170,
+        201
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 201
+      "DebugActionIndex": 202
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.BuildTestAssets.UnityAdditionalFile.txt",
       "DisplayName": "Writing Autodesk.Fbx.BuildTestAssets.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1433536,
+      "PayloadOffset": 1438389,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -13903,14 +13967,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 202
+      "DebugActionIndex": 203
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.BuildTestAssets.rsp",
       "DisplayName": "Writing Autodesk.Fbx.BuildTestAssets.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1433713,
-      "PayloadLength": 41307,
+      "PayloadOffset": 1438566,
+      "PayloadLength": 41432,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -13921,13 +13985,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 203
+      "DebugActionIndex": 204
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.BuildTestAssets.rsp2",
       "DisplayName": "Writing Autodesk.Fbx.BuildTestAssets.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1475120,
+      "PayloadOffset": 1480098,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -13939,7 +14003,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 204
+      "DebugActionIndex": 205
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.BuildTestAssets.dll (+2 others)",
@@ -14224,6 +14288,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlDocument.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlSerializer.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/ref/2.1.0/netstandard.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.ref.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.ref.dll",
@@ -14529,6 +14594,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -14543,16 +14609,16 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        175,
-        202,
+        159,
+        176,
         203,
         204,
-        207
+        205,
+        208
       ],
       "ToUseDependencies": [
-        202,
-        204
+        203,
+        205
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -14567,14 +14633,14 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 205
+      "DebugActionIndex": 206
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.BuildTestAssets.dll.mvfrm.rsp",
       "DisplayName": "Writing Autodesk.Fbx.BuildTestAssets.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1475320,
-      "PayloadLength": 12907,
+      "PayloadOffset": 1480298,
+      "PayloadLength": 12993,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -14585,7 +14651,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 206
+      "DebugActionIndex": 207
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.BuildTestAssets.dll.mvfrm",
@@ -14740,11 +14806,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Autodesk.Fbx.BuildTestAssets.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -15051,19 +15119,20 @@
         150,
         151,
         152,
-        159,
-        169,
-        206
+        153,
+        160,
+        170,
+        207
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 207
+      "DebugActionIndex": 208
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.UnityAdditionalFile.txt",
       "DisplayName": "Writing Unity.Multiplayer.Center.Editor.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1488349,
+      "PayloadOffset": 1493413,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -15075,14 +15144,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 208
+      "DebugActionIndex": 209
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.rsp",
       "DisplayName": "Writing Unity.Multiplayer.Center.Editor.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1488529,
-      "PayloadLength": 47051,
+      "PayloadOffset": 1493593,
+      "PayloadLength": 47176,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -15093,13 +15162,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 209
+      "DebugActionIndex": 210
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.rsp2",
       "DisplayName": "Writing Unity.Multiplayer.Center.Editor.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1535683,
+      "PayloadOffset": 1540872,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -15111,7 +15180,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 210
+      "DebugActionIndex": 211
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.dll (+2 others)",
@@ -15277,6 +15346,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/Microsoft.Win32.Primitives.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.AppContext.dll",
@@ -15791,6 +15861,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -15805,16 +15876,16 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        193,
-        208,
+        159,
+        194,
         209,
         210,
-        214
+        211,
+        215
       ],
       "ToUseDependencies": [
-        208,
-        210
+        209,
+        211
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -15829,7 +15900,7 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 211
+      "DebugActionIndex": 212
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Multiplayer.Center.Common.ref.dll_EE36537354EA42C8.mvfrm",
@@ -15850,18 +15921,18 @@
         0
       ],
       "ToBuildDependencies": [
-        193
+        194
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 212
+      "DebugActionIndex": 213
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.dll.mvfrm.rsp",
       "DisplayName": "Writing Unity.Multiplayer.Center.Editor.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1535886,
-      "PayloadLength": 13246,
+      "PayloadOffset": 1541075,
+      "PayloadLength": 13332,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -15872,7 +15943,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 213
+      "DebugActionIndex": 214
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.dll.mvfrm",
@@ -16031,11 +16102,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Unity.Multiplayer.Center.Editor.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -16346,23 +16419,24 @@
         150,
         151,
         152,
-        159,
+        153,
         160,
         161,
         162,
-        169,
-        212,
-        213
+        163,
+        170,
+        213,
+        214
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 214
+      "DebugActionIndex": 215
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.UnityAdditionalFile.txt",
       "DisplayName": "Writing Unity.TextMeshPro.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1549240,
+      "PayloadOffset": 1554515,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -16374,14 +16448,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 215
+      "DebugActionIndex": 216
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.rsp",
       "DisplayName": "Writing Unity.TextMeshPro.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1549406,
-      "PayloadLength": 46369,
+      "PayloadOffset": 1554681,
+      "PayloadLength": 46494,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -16392,13 +16466,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 216
+      "DebugActionIndex": 217
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.rsp2",
       "DisplayName": "Writing Unity.TextMeshPro.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1595864,
+      "PayloadOffset": 1601264,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -16410,7 +16484,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 217
+      "DebugActionIndex": 218
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.dll (+2 others)",
@@ -16695,6 +16769,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlDocument.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/compat/2.1.0/shims/netstandard/System.Xml.XmlSerializer.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/NetStandard/ref/2.1.0/netstandard.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Unity.InternalAPIEngineBridge.004.ref.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.ref.dll",
@@ -17120,6 +17195,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -17134,16 +17210,16 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        187,
-        215,
+        159,
+        188,
         216,
         217,
-        221
+        218,
+        222
       ],
       "ToUseDependencies": [
-        215,
-        217
+        216,
+        218
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -17158,7 +17234,7 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 218
+      "DebugActionIndex": 219
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.InternalAPIEngineBridge.004.ref.dll_9F91F1CFF2D20E26.mvfrm",
@@ -17179,18 +17255,18 @@
         0
       ],
       "ToBuildDependencies": [
-        187
+        188
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 219
+      "DebugActionIndex": 220
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.dll.mvfrm.rsp",
       "DisplayName": "Writing Unity.TextMeshPro.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1596053,
-      "PayloadLength": 13002,
+      "PayloadOffset": 1601453,
+      "PayloadLength": 13088,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -17201,7 +17277,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 220
+      "DebugActionIndex": 221
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.dll.mvfrm",
@@ -17357,11 +17433,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -17669,20 +17747,21 @@
         150,
         151,
         152,
-        159,
-        169,
-        219,
-        220
+        153,
+        160,
+        170,
+        220,
+        221
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 221
+      "DebugActionIndex": 222
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.Editor.UnityAdditionalFile.txt",
       "DisplayName": "Writing Unity.Timeline.Editor.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1609167,
+      "PayloadOffset": 1614653,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -17694,14 +17773,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 222
+      "DebugActionIndex": 223
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.Editor.rsp",
       "DisplayName": "Writing Unity.Timeline.Editor.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1609337,
-      "PayloadLength": 68851,
+      "PayloadOffset": 1614823,
+      "PayloadLength": 68976,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -17712,13 +17791,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 223
+      "DebugActionIndex": 224
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.Editor.rsp2",
       "DisplayName": "Writing Unity.Timeline.Editor.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1678281,
+      "PayloadOffset": 1683892,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -17730,7 +17809,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 224
+      "DebugActionIndex": 225
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.Editor.dll (+2 others)",
@@ -17896,6 +17975,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/Microsoft.Win32.Primitives.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.AppContext.dll",
@@ -18884,6 +18964,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -18898,16 +18979,16 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        199,
-        222,
+        159,
+        200,
         223,
         224,
-        228
+        225,
+        229
       ],
       "ToUseDependencies": [
-        222,
-        224
+        223,
+        225
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -18922,7 +19003,7 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 225
+      "DebugActionIndex": 226
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Timeline.ref.dll_621CDDF9C514DF8F.mvfrm",
@@ -18943,18 +19024,18 @@
         0
       ],
       "ToBuildDependencies": [
-        199
+        200
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 226
+      "DebugActionIndex": 227
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.Editor.dll.mvfrm.rsp",
       "DisplayName": "Writing Unity.Timeline.Editor.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1678474,
-      "PayloadLength": 13229,
+      "PayloadOffset": 1684085,
+      "PayloadLength": 13315,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -18965,7 +19046,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 227
+      "DebugActionIndex": 228
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.Editor.dll.mvfrm",
@@ -19124,11 +19205,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Unity.Timeline.Editor.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -19439,23 +19522,24 @@
         150,
         151,
         152,
-        159,
+        153,
         160,
         161,
         162,
-        169,
-        226,
-        227
+        163,
+        170,
+        227,
+        228
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 228
+      "DebugActionIndex": 229
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Editor.UnityAdditionalFile.txt",
       "DisplayName": "Writing Unity.Formats.Fbx.Editor.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1691818,
+      "PayloadOffset": 1697515,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -19467,14 +19551,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 229
+      "DebugActionIndex": 230
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Editor.rsp",
       "DisplayName": "Writing Unity.Formats.Fbx.Editor.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1691991,
-      "PayloadLength": 44424,
+      "PayloadOffset": 1697688,
+      "PayloadLength": 44549,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -19485,13 +19569,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 230
+      "DebugActionIndex": 231
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Editor.rsp2",
       "DisplayName": "Writing Unity.Formats.Fbx.Editor.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1736511,
+      "PayloadOffset": 1742333,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -19503,7 +19587,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 231
+      "DebugActionIndex": 232
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Editor.dll (+2 others)",
@@ -19669,6 +19753,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/Microsoft.Win32.Primitives.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.AppContext.dll",
@@ -20147,6 +20232,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -20161,19 +20247,19 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        175,
-        181,
-        199,
-        225,
-        229,
+        159,
+        176,
+        182,
+        200,
+        226,
         230,
         231,
-        236
+        232,
+        237
       ],
       "ToUseDependencies": [
-        229,
-        231
+        230,
+        232
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -20188,7 +20274,7 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 232
+      "DebugActionIndex": 233
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Formats.Fbx.Runtime.ref.dll_5CE066DA2D8E1A7C.mvfrm",
@@ -20209,11 +20295,11 @@
         0
       ],
       "ToBuildDependencies": [
-        181
+        182
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 233
+      "DebugActionIndex": 234
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Timeline.Editor.ref.dll_0D3D3C0B73557612.mvfrm",
@@ -20234,18 +20320,18 @@
         0
       ],
       "ToBuildDependencies": [
-        225
+        226
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 234
+      "DebugActionIndex": 235
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Editor.dll.mvfrm.rsp",
       "DisplayName": "Writing Unity.Formats.Fbx.Editor.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1736707,
-      "PayloadLength": 13399,
+      "PayloadOffset": 1742529,
+      "PayloadLength": 13485,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -20256,7 +20342,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 235
+      "DebugActionIndex": 236
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Editor.dll.mvfrm",
@@ -20417,11 +20503,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Unity.Formats.Fbx.Editor.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -20734,25 +20822,26 @@
         150,
         151,
         152,
-        159,
+        153,
         160,
         161,
         162,
-        169,
-        226,
-        233,
+        163,
+        170,
+        227,
         234,
-        235
+        235,
+        236
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 236
+      "DebugActionIndex": 237
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.UnityAdditionalFile.txt",
       "DisplayName": "Writing Unity.TextMeshPro.Editor.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1750221,
+      "PayloadOffset": 1756129,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -20764,14 +20853,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 237
+      "DebugActionIndex": 238
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.rsp",
       "DisplayName": "Writing Unity.TextMeshPro.Editor.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1750394,
-      "PayloadLength": 47619,
+      "PayloadOffset": 1756302,
+      "PayloadLength": 47744,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -20782,13 +20871,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 238
+      "DebugActionIndex": 239
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.rsp2",
       "DisplayName": "Writing Unity.TextMeshPro.Editor.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1798109,
+      "PayloadOffset": 1804142,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -20800,7 +20889,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 239
+      "DebugActionIndex": 240
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.dll (+2 others)",
@@ -20966,6 +21055,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/Microsoft.Win32.Primitives.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.AppContext.dll",
@@ -21510,6 +21600,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -21524,16 +21615,16 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        218,
-        237,
+        159,
+        219,
         238,
         239,
-        243
+        240,
+        244
       ],
       "ToUseDependencies": [
-        237,
-        239
+        238,
+        240
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -21548,7 +21639,7 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 240
+      "DebugActionIndex": 241
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.TextMeshPro.ref.dll_84A4293DBDD182DB.mvfrm",
@@ -21569,18 +21660,18 @@
         0
       ],
       "ToBuildDependencies": [
-        218
+        219
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 241
+      "DebugActionIndex": 242
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.dll.mvfrm.rsp",
       "DisplayName": "Writing Unity.TextMeshPro.Editor.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1798305,
-      "PayloadLength": 13232,
+      "PayloadOffset": 1804338,
+      "PayloadLength": 13318,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -21591,7 +21682,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 242
+      "DebugActionIndex": 243
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.dll.mvfrm",
@@ -21750,11 +21841,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/Unity.TextMeshPro.Editor.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -22065,23 +22158,24 @@
         150,
         151,
         152,
-        159,
+        153,
         160,
         161,
         162,
-        169,
-        241,
-        242
+        163,
+        170,
+        242,
+        243
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 243
+      "DebugActionIndex": 244
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.UnityAdditionalFile.txt",
       "DisplayName": "Writing UnityEditor.UI.Analytics.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1811652,
+      "PayloadOffset": 1817771,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -22093,14 +22187,14 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 244
+      "DebugActionIndex": 245
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.rsp",
       "DisplayName": "Writing UnityEditor.UI.Analytics.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1811825,
-      "PayloadLength": 42725,
+      "PayloadOffset": 1817944,
+      "PayloadLength": 42850,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
       "InputFlags": [],
@@ -22111,13 +22205,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 245
+      "DebugActionIndex": 246
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.rsp2",
       "DisplayName": "Writing UnityEditor.UI.Analytics.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1854646,
+      "PayloadOffset": 1860890,
       "PayloadLength": 91,
       "PayloadDebugContentSnippet": "/pathmap:\"C:\\Users\\david\\OneDr",
       "Inputs": [],
@@ -22129,7 +22223,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 246
+      "DebugActionIndex": 247
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.dll (+2 others)",
@@ -22295,6 +22389,7 @@
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.WindModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.XRModule.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Managed/UnityEngine/UnityEngine.dll",
+        "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/Microsoft.Win32.Primitives.dll",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.AppContext.dll",
@@ -22735,6 +22830,7 @@
         0,
         0,
         0,
+        0,
         8
       ],
       "Outputs": [
@@ -22749,16 +22845,16 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        218,
-        244,
+        159,
+        219,
         245,
         246,
-        249
+        247,
+        250
       ],
       "ToUseDependencies": [
-        244,
-        246
+        245,
+        247
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -22773,14 +22869,14 @@
       ],
       "CachingMode": "ByDirectInputs",
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 247
+      "DebugActionIndex": 248
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.dll.mvfrm.rsp",
       "DisplayName": "Writing UnityEditor.UI.Analytics.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1854842,
-      "PayloadLength": 13232,
+      "PayloadOffset": 1861086,
+      "PayloadLength": 13318,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
       "InputFlags": [],
@@ -22791,7 +22887,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 248
+      "DebugActionIndex": 249
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.dll.mvfrm",
@@ -22950,11 +23046,13 @@
         "Library/Bee/artifacts/mvdfrm/UnityEngine.WindModule.dll_31A5D3EA2F80B756.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.XRModule.dll_ACE8F6CAE2E35058.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEngine.dll_473FCB3184BF3D18.mvfrm",
+        "Library/Bee/artifacts/mvdfrm/UnityEditor.WebGL.Extensions.dll_993511C5DD34720E.mvfrm",
         "Library/Bee/artifacts/mvdfrm/UnityEditor.WindowsStandalone.Extensions.dll_ACBEA09EB6E831FE.mvfrm",
         "C:/Program Files/Unity/Hub/Editor/6000.5.10f1/Editor/Data/Tools/BuildPipeline/Compilation/ApiUpdater/ApiUpdater.MovedFromExtractor.dll",
         "Library/Bee/artifacts/1900b0aE.dag/UnityEditor.UI.Analytics.dll.mvfrm.rsp"
       ],
       "InputFlags": [
+        0,
         0,
         0,
         0,
@@ -23265,23 +23363,24 @@
         150,
         151,
         152,
-        159,
+        153,
         160,
         161,
         162,
-        169,
-        241,
-        248
+        163,
+        170,
+        242,
+        249
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 249
+      "DebugActionIndex": 250
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.UnityAdditionalFile.txt",
       "DisplayName": "Writing Assembly-CSharp.UnityAdditionalFile.txt",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1868180,
+      "PayloadOffset": 1874510,
       "PayloadLength": 78,
       "PayloadDebugContentSnippet": "C:\\Users\\david\\OneDrive\\Docume",
       "Inputs": [],
@@ -23293,13 +23392,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 250
+      "DebugActionIndex": 251
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.rsp",
       "DisplayName": "Writing Assembly-CSharp.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1868344,
+      "PayloadOffset": 1874674,
       "PayloadLength": 44178,
       "PayloadDebugContentSnippet": "-target:library\n-out:\"Library/",
       "Inputs": [],
@@ -23311,13 +23410,13 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 251
+      "DebugActionIndex": 252
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.rsp2",
       "DisplayName": "Writing Assembly-CSharp.rsp2",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1912609,
+      "PayloadOffset": 1918939,
       "PayloadLength": 0,
       "PayloadDebugContentSnippet": "",
       "Inputs": [],
@@ -23329,7 +23428,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 252
+      "DebugActionIndex": 253
     },
     {
       "Annotation": "Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll (+2 others)",
@@ -24029,27 +24128,27 @@
       ],
       "ToBuildDependencies": [
         4,
-        158,
-        168,
-        175,
-        181,
-        187,
-        193,
-        199,
-        211,
-        218,
-        225,
-        232,
-        240,
-        247,
-        250,
+        159,
+        169,
+        176,
+        182,
+        188,
+        194,
+        200,
+        212,
+        219,
+        226,
+        233,
+        241,
+        248,
         251,
         252,
-        259
+        253,
+        260
       ],
       "ToUseDependencies": [
-        250,
-        252
+        251,
+        253
       ],
       "AllowUnexpectedOutput": true,
       "Env": [
@@ -24063,7 +24162,7 @@
         }
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 253
+      "DebugActionIndex": 254
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Formats.Fbx.Editor.ref.dll_855D36C26019703F.mvfrm",
@@ -24084,11 +24183,11 @@
         0
       ],
       "ToBuildDependencies": [
-        232
+        233
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 254
+      "DebugActionIndex": 255
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.Multiplayer.Center.Editor.ref.dll_EB1F4B6E56116D4A.mvfrm",
@@ -24109,11 +24208,11 @@
         0
       ],
       "ToBuildDependencies": [
-        211
+        212
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 255
+      "DebugActionIndex": 256
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/Unity.TextMeshPro.Editor.ref.dll_159E061D77A10B86.mvfrm",
@@ -24134,11 +24233,11 @@
         0
       ],
       "ToBuildDependencies": [
-        240
+        241
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 256
+      "DebugActionIndex": 257
     },
     {
       "Annotation": "MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.UI.Analytics.ref.dll_3B64A5A3A726AD5D.mvfrm",
@@ -24159,17 +24258,17 @@
         0
       ],
       "ToBuildDependencies": [
-        247
+        248
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 257
+      "DebugActionIndex": 258
     },
     {
       "Annotation": "WriteText Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll.mvfrm.rsp",
       "DisplayName": "Writing Assembly-CSharp.dll.mvfrm.rsp",
       "ActionType": "WriteFile",
-      "PayloadOffset": 1912705,
+      "PayloadOffset": 1919035,
       "PayloadLength": 13597,
       "PayloadDebugContentSnippet": "Library\\Bee\\artifacts\\mvdfrm\\U",
       "Inputs": [],
@@ -24181,7 +24280,7 @@
         2
       ],
       "RunBeforeDependentNodeLeafInputIsCalculated": true,
-      "DebugActionIndex": 258
+      "DebugActionIndex": 259
     },
     {
       "Annotation": "MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp.dll.mvfrm",
@@ -24661,23 +24760,23 @@
         149,
         150,
         151,
-        159,
-        169,
-        212,
-        219,
-        226,
-        233,
+        160,
+        170,
+        213,
+        220,
+        227,
         234,
-        241,
-        254,
+        235,
+        242,
         255,
         256,
         257,
-        258
+        258,
+        259
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 259
+      "DebugActionIndex": 260
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/UnityEngine.UI.dll",
@@ -24698,7 +24797,7 @@
       "ToBuildDependencies": [
         4
       ],
-      "DebugActionIndex": 260
+      "DebugActionIndex": 261
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/UnityEngine.UI.pdb",
@@ -24719,7 +24818,7 @@
       "ToBuildDependencies": [
         4
       ],
-      "DebugActionIndex": 261
+      "DebugActionIndex": 262
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/UnityEditor.UI.dll",
@@ -24738,9 +24837,9 @@
         2
       ],
       "ToBuildDependencies": [
-        158
+        159
       ],
-      "DebugActionIndex": 262
+      "DebugActionIndex": 263
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/UnityEditor.UI.pdb",
@@ -24759,9 +24858,9 @@
         2
       ],
       "ToBuildDependencies": [
-        158
+        159
       ],
-      "DebugActionIndex": 263
+      "DebugActionIndex": 264
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Autodesk.Fbx.Editor.dll",
@@ -24780,9 +24879,9 @@
         2
       ],
       "ToBuildDependencies": [
-        168
+        169
       ],
-      "DebugActionIndex": 264
+      "DebugActionIndex": 265
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Autodesk.Fbx.Editor.pdb",
@@ -24801,9 +24900,9 @@
         2
       ],
       "ToBuildDependencies": [
-        168
+        169
       ],
-      "DebugActionIndex": 265
+      "DebugActionIndex": 266
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Autodesk.Fbx.dll",
@@ -24822,9 +24921,9 @@
         2
       ],
       "ToBuildDependencies": [
-        175
+        176
       ],
-      "DebugActionIndex": 266
+      "DebugActionIndex": 267
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Autodesk.Fbx.pdb",
@@ -24843,9 +24942,9 @@
         2
       ],
       "ToBuildDependencies": [
-        175
+        176
       ],
-      "DebugActionIndex": 267
+      "DebugActionIndex": 268
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Formats.Fbx.Runtime.dll",
@@ -24864,9 +24963,9 @@
         2
       ],
       "ToBuildDependencies": [
-        181
+        182
       ],
-      "DebugActionIndex": 268
+      "DebugActionIndex": 269
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Formats.Fbx.Runtime.pdb",
@@ -24885,9 +24984,9 @@
         2
       ],
       "ToBuildDependencies": [
-        181
+        182
       ],
-      "DebugActionIndex": 269
+      "DebugActionIndex": 270
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.InternalAPIEngineBridge.004.dll",
@@ -24906,9 +25005,9 @@
         2
       ],
       "ToBuildDependencies": [
-        187
+        188
       ],
-      "DebugActionIndex": 270
+      "DebugActionIndex": 271
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.InternalAPIEngineBridge.004.pdb",
@@ -24927,9 +25026,9 @@
         2
       ],
       "ToBuildDependencies": [
-        187
+        188
       ],
-      "DebugActionIndex": 271
+      "DebugActionIndex": 272
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Common.dll",
@@ -24948,9 +25047,9 @@
         2
       ],
       "ToBuildDependencies": [
-        193
+        194
       ],
-      "DebugActionIndex": 272
+      "DebugActionIndex": 273
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Common.pdb",
@@ -24969,9 +25068,9 @@
         2
       ],
       "ToBuildDependencies": [
-        193
+        194
       ],
-      "DebugActionIndex": 273
+      "DebugActionIndex": 274
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Timeline.dll",
@@ -24990,9 +25089,9 @@
         2
       ],
       "ToBuildDependencies": [
-        199
+        200
       ],
-      "DebugActionIndex": 274
+      "DebugActionIndex": 275
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Timeline.pdb",
@@ -25011,9 +25110,9 @@
         2
       ],
       "ToBuildDependencies": [
-        199
+        200
       ],
-      "DebugActionIndex": 275
+      "DebugActionIndex": 276
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Autodesk.Fbx.BuildTestAssets.dll",
@@ -25032,9 +25131,9 @@
         2
       ],
       "ToBuildDependencies": [
-        205
+        206
       ],
-      "DebugActionIndex": 276
+      "DebugActionIndex": 277
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Autodesk.Fbx.BuildTestAssets.pdb",
@@ -25053,9 +25152,9 @@
         2
       ],
       "ToBuildDependencies": [
-        205
+        206
       ],
-      "DebugActionIndex": 277
+      "DebugActionIndex": 278
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Editor.dll",
@@ -25074,9 +25173,9 @@
         2
       ],
       "ToBuildDependencies": [
-        211
+        212
       ],
-      "DebugActionIndex": 278
+      "DebugActionIndex": 279
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Multiplayer.Center.Editor.pdb",
@@ -25095,9 +25194,9 @@
         2
       ],
       "ToBuildDependencies": [
-        211
+        212
       ],
-      "DebugActionIndex": 279
+      "DebugActionIndex": 280
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.dll",
@@ -25116,9 +25215,9 @@
         2
       ],
       "ToBuildDependencies": [
-        218
+        219
       ],
-      "DebugActionIndex": 280
+      "DebugActionIndex": 281
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.pdb",
@@ -25137,9 +25236,9 @@
         2
       ],
       "ToBuildDependencies": [
-        218
+        219
       ],
-      "DebugActionIndex": 281
+      "DebugActionIndex": 282
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Timeline.Editor.dll",
@@ -25158,9 +25257,9 @@
         2
       ],
       "ToBuildDependencies": [
-        225
+        226
       ],
-      "DebugActionIndex": 282
+      "DebugActionIndex": 283
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Timeline.Editor.pdb",
@@ -25179,9 +25278,9 @@
         2
       ],
       "ToBuildDependencies": [
-        225
+        226
       ],
-      "DebugActionIndex": 283
+      "DebugActionIndex": 284
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Formats.Fbx.Editor.dll",
@@ -25200,9 +25299,9 @@
         2
       ],
       "ToBuildDependencies": [
-        232
+        233
       ],
-      "DebugActionIndex": 284
+      "DebugActionIndex": 285
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.Formats.Fbx.Editor.pdb",
@@ -25221,9 +25320,9 @@
         2
       ],
       "ToBuildDependencies": [
-        232
+        233
       ],
-      "DebugActionIndex": 285
+      "DebugActionIndex": 286
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.dll",
@@ -25242,9 +25341,9 @@
         2
       ],
       "ToBuildDependencies": [
-        240
+        241
       ],
-      "DebugActionIndex": 286
+      "DebugActionIndex": 287
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.pdb",
@@ -25263,9 +25362,9 @@
         2
       ],
       "ToBuildDependencies": [
-        240
+        241
       ],
-      "DebugActionIndex": 287
+      "DebugActionIndex": 288
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/UnityEditor.UI.Analytics.dll",
@@ -25284,9 +25383,9 @@
         2
       ],
       "ToBuildDependencies": [
-        247
+        248
       ],
-      "DebugActionIndex": 288
+      "DebugActionIndex": 289
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/UnityEditor.UI.Analytics.pdb",
@@ -25305,9 +25404,9 @@
         2
       ],
       "ToBuildDependencies": [
-        247
+        248
       ],
-      "DebugActionIndex": 289
+      "DebugActionIndex": 290
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Assembly-CSharp.dll",
@@ -25326,9 +25425,9 @@
         2
       ],
       "ToBuildDependencies": [
-        253
+        254
       ],
-      "DebugActionIndex": 290
+      "DebugActionIndex": 291
     },
     {
       "Annotation": "CopyFiles Library/ScriptAssemblies/Assembly-CSharp.pdb",
@@ -25347,9 +25446,9 @@
         2
       ],
       "ToBuildDependencies": [
-        253
+        254
       ],
-      "DebugActionIndex": 291
+      "DebugActionIndex": 292
     },
     {
       "Annotation": "BuildPlayerDataGenerator Library/BuildPlayerData/Editor/TypeDb-All.json",
@@ -25388,19 +25487,19 @@
         0
       ],
       "ToBuildDependencies": [
-        260,
-        266,
-        268,
-        270,
-        272,
-        274,
-        276,
-        280,
-        290
+        261,
+        267,
+        269,
+        271,
+        273,
+        275,
+        277,
+        281,
+        291
       ],
       "AllowUnexpectedOutput": true,
       "RunBeforeDependentNodeLeafInputIsCalculated": false,
-      "DebugActionIndex": 292
+      "DebugActionIndex": 293
     },
     {
       "Annotation": "ScriptAssembliesAndTypeDB",
@@ -25411,9 +25510,9 @@
       "OutputFlags": [],
       "ToBuildDependencies": [
         6,
-        292
+        293
       ],
-      "DebugActionIndex": 293
+      "DebugActionIndex": 294
     }
   ],
   "FileSignatures": [
@@ -25623,7 +25722,7 @@
         "NamedNodes": {
           "all_tundra_nodes": 0,
           "ScriptAssemblies": 6,
-          "ScriptAssembliesAndTypeDB": 293
+          "ScriptAssembliesAndTypeDB": 294
         }
 ,  "DefaultNodes": [
     0
