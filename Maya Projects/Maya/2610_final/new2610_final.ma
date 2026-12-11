@@ -1,9 +1,11 @@
 //Maya ASCII 2027 scene
 //Name: new2610_final.ma
-//Last modified: Thu, Dec 10, 2026 07:08:26 PM
+//Last modified: Thu, Dec 10, 2026 11:29:15 PM
 //Codeset: 1252
 requires maya "2027";
-requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiImagerDenoiserOidn"
+requires "stereoCamera" "10.0";
+requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiSkyDomeLight"
+		 -nodeType "aiStandardSurface" -nodeType "aiMultiply" -nodeType "aiNormalMap" -nodeType "aiImagerDenoiserOidn"
 		 "mtoa" "5.6.2";
 requires -nodeType "UsdDefaultSettings" -dataType "pxrUsdStageData" "mayaUsdPlugin" "0.37.0";
 currentUnit -l centimeter -a degree -t film;
@@ -12,17 +14,17 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202607171511-52c21617ee";
 fileInfo "osv" "Windows 11 Home v2009 (Build: 26300)";
-fileInfo "UUID" "0009BFE9-4BEA-5C51-EF0A-B395C667D754";
+fileInfo "UUID" "CC2A1619-4D73-3821-011E-588272EB3FCF";
 createNode transform -s -n "persp";
 	rename -uid "732F3F3C-492E-C4BD-B6F2-238A289A74D4";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 15.869364011332046 20.234860918846781 71.529822774954013 ;
-	setAttr ".r" -type "double3" -11.738352577737112 -3586.1999999999653 4.093865734200966e-16 ;
+	setAttr ".t" -type "double3" 15.347540626958496 6.0817140265383172 5.8494553480825822 ;
+	setAttr ".r" -type "double3" 0.86164742102425163 -3543.7999999990948 -8.933409776085773e-17 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "94EFBFBB-4C1F-F68B-7B90-6CA66B56FC9E";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999993;
-	setAttr ".coi" 78.589821962790793;
+	setAttr ".coi" 16.981686477864983;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
@@ -459,6 +461,8 @@ createNode mesh -n "clock1Shape" -p "clock1";
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+	setAttr ".dr" 1;
+	setAttr ".ai_disp_height" 0.5;
 createNode transform -n "crate1";
 	rename -uid "583342CE-476E-0AD3-A24F-648507785A6D";
 	addAttr -is true -ci true -k true -sn "currentUVSet" -ln "currentUVSet" -dt "string";
@@ -772,7 +776,7 @@ createNode mesh -n "pic_frame_4Shape" -p "pic_frame_4";
 createNode transform -n "rug";
 	rename -uid "BC2FEBB7-4366-1552-E489-779B107DEE8B";
 	addAttr -is true -ci true -k true -sn "currentUVSet" -ln "currentUVSet" -dt "string";
-	setAttr ".t" -type "double3" 0.51160304890065333 0.020679263398051262 0.68102622032165527 ;
+	setAttr ".t" -type "double3" 0.51160304890065333 0.088593401598992205 0.68102622032165527 ;
 	setAttr -k on ".currentUVSet" -type "string" "map1";
 createNode mesh -n "rugShape" -p "rug";
 	rename -uid "81307BD8-4F42-3620-9BD2-C3A59B13C3E7";
@@ -4606,10 +4610,17 @@ createNode mesh -n "windowShape" -p "window";
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
+createNode transform -n "aiSkyDomeLight1";
+	rename -uid "E5C00842-421C-17C4-3ED7-AA8942AD0DED";
+createNode aiSkyDomeLight -n "aiSkyDomeLightShape1" -p "aiSkyDomeLight1";
+	rename -uid "BB29308A-48FE-23B5-6507-AD9C13819665";
+	setAttr -k off ".v";
+	setAttr ".sc" -type "float3" 0.78900003 1 1 ;
+	setAttr ".intensity" 0.30612245202064514;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "739DE7C6-4179-7D01-A0BC-55AD2B91B0A1";
-	setAttr -s 11 ".lnk";
-	setAttr -s 11 ".slnk";
+	rename -uid "A97741B6-4F30-820E-0DF5-BDAC38302267";
+	setAttr -s 36 ".lnk";
+	setAttr -s 36 ".slnk";
 createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	rename -uid "29B70FA7-4E4E-F406-51D8-0F9F26AE4771";
 	setAttr ".srl" -type "string" "#usda 1.0\n(\n    renderSettingsPrimPath = \"/Render/SceneRenderSettings\"\n)\n\ndef Scope \"Render\"\n{\n    def RenderSettings \"SceneRenderSettings\"\n    {\n        custom string adskUsd:externalCamera = \"|persp\" (\n            displayName = \"External Camera\"\n        )\n        rel products = </Render/BeautyProduct>\n    }\n\n    def RenderVar \"color\"\n    {\n        uniform string sourceName = \"color\"\n    }\n\n    def RenderProduct \"BeautyProduct\"\n    {\n        rel orderedVars = </Render/color>\n        token productName = \"./default.png\"\n    }\n}\n\n";
@@ -4617,16 +4628,16 @@ createNode UsdDefaultSettings -n "UsdDefaultRenderSettings";
 	setAttr ".asp" -type "string" "UsdDefaultRenderSettings,/Render/SceneRenderSettings";
 lockNode -l 1 ;
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "68074BD4-42A7-1FAD-C028-1B97D4DF104E";
+	rename -uid "DE71DDF6-4261-AFBA-DC67-EC9CD83ACA21";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "122B936D-44CC-D7BD-E167-EC8283B977A2";
+	rename -uid "68A1A65B-4A3B-E79C-2154-4B808CDB06DB";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "6C212A05-4FC1-EE7F-A43B-F89A88D021EB";
+	rename -uid "CF6705D0-4FCA-656E-2A8E-BD87962879D4";
 createNode displayLayer -n "defaultLayer";
 	rename -uid "7783853A-4DB8-64A2-F46C-E3AD65B0B001";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "7F31532F-47C8-D0B9-18CF-AFB67C292E93";
+	rename -uid "9E1DA9D1-44F3-FBA0-6D4A-28929B9B0267";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "3B885C6C-439A-9296-A694-D69D501344BD";
 	setAttr ".g" yes;
@@ -4716,22 +4727,22 @@ createNode script -n "uiConfigurationScriptNode";
 		"// Maya Mel UI Configuration File.\n//\n//  This script is machine generated.  Edit at your own risk.\n//\n//\n\nglobal string $gMainPane;\nif (`paneLayout -exists $gMainPane`) {\n\n\tglobal int $gUseScenePanelConfig;\n\tint    $useSceneConfig = $gUseScenePanelConfig;\n\tint    $nodeEditorPanelVisible = stringArrayContains(\"nodeEditorPanel1\", `getPanel -vis`);\n\tint    $nodeEditorWorkspaceControlOpen = (`workspaceControl -exists nodeEditorPanel1Window` && `workspaceControl -q -visible nodeEditorPanel1Window`);\n\tint    $menusOkayInPanels = `optionVar -q allowMenusInPanels`;\n\tint    $nVisPanes = `paneLayout -q -nvp $gMainPane`;\n\tint    $nPanes = 0;\n\tstring $editorName;\n\tstring $panelName;\n\tstring $itemFilterName;\n\tstring $panelConfig;\n\n\t//\n\t//  get current state of the UI\n\t//\n\tsceneUIReplacement -update $gMainPane;\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Top View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Top View\")) -mbv $menusOkayInPanels  $panelName;\n"
 		+ "\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|top\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n"
 		+ "            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n"
-		+ "            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 827\n            -height 524\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n"
+		+ "            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1660\n            -height 1115\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n"
 		+ "            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Side View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Side View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|side\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n"
 		+ "            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n"
 		+ "            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n"
-		+ "            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 826\n            -height 524\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n"
+		+ "            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n"
 		+ "            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n"
 		+ "            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n"
-		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 827\n            -height 524\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
-		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
+		+ "            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n"
+		+ "\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 0\n            -activeComponentsXray 0\n            -displayTextures 1\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n"
 		+ "            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n"
-		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1661\n            -height 1115\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
+		+ "            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 2204\n            -height 1115\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n"
 		+ "        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"ToggledOutliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"ToggledOutliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -docTag \"isolOutln_fromSeln\" \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 1\n            -showReferenceMembers 1\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n"
 		+ "            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -isSet 0\n            -isSetMember 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n"
 		+ "            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -selectCommand \"print(\\\"\\\")\" \n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            -renderFilterIndex 0\n            -selectionOrder \"chronological\" \n            -expandAttribute 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"Outliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"Outliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n"
-		+ "            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 0\n            -showReferenceMembers 0\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n"
-		+ "            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"graphEditor\" (localizedPanelLabel(\"Graph Editor\")) `;\n"
+		+ "            -docTag \"isolOutln_fromSeln\" \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 0\n            -showReferenceMembers 0\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n"
+		+ "            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n            -longNames 0\n            -niceNames 1\n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"graphEditor\" (localizedPanelLabel(\"Graph Editor\")) `;\n"
 		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Graph Editor\")) -mbv $menusOkayInPanels  $panelName;\n\n\t\t\t$editorName = ($panelName+\"OutlineEd\");\n            outlinerEditor -e \n                -showShapes 1\n                -showAssignedMaterials 0\n                -showTimeEditor 1\n                -showReferenceNodes 0\n                -showReferenceMembers 0\n                -showAttributes 1\n                -showConnected 1\n                -showAnimCurvesOnly 1\n                -showMuteInfo 0\n                -organizeByLayer 1\n                -organizeByClip 1\n                -showAnimLayerWeight 1\n                -autoExpandLayers 1\n                -autoExpand 1\n                -showDagOnly 0\n                -showAssets 1\n                -showContainedOnly 0\n                -showPublishedAsConnected 0\n                -showParentContainers 0\n                -showContainerContents 0\n                -ignoreDagHierarchy 0\n                -expandConnections 1\n"
 		+ "                -showUpstreamCurves 1\n                -showUnitlessCurves 1\n                -showCompounds 0\n                -showLeafs 1\n                -showNumericAttrsOnly 1\n                -highlightActive 0\n                -autoSelectNewObjects 1\n                -doNotSelectNewObjects 0\n                -dropIsParent 1\n                -transmitFilters 1\n                -setFilter \"0\" \n                -showSetMembers 0\n                -allowMultiSelection 1\n                -alwaysToggleSelect 0\n                -directSelect 0\n                -showUfeItems 1\n                -displayMode \"DAG\" \n                -expandObjects 0\n                -setsIgnoreFilters 1\n                -containersIgnoreFilters 0\n                -editAttrName 0\n                -showAttrValues 0\n                -highlightSecondary 0\n                -showUVAttrsOnly 0\n                -showTextureNodesOnly 0\n                -attrAlphaOrder \"default\" \n                -animLayerFilterOptions \"allAffecting\" \n                -sortOrder \"none\" \n"
 		+ "                -longNames 0\n                -niceNames 1\n                -showNamespace 1\n                -showPinIcons 1\n                -mapMotionTrails 1\n                -ignoreHiddenAttribute 0\n                -ignoreOutlinerColor 0\n                -renderFilterVisible 0\n                $editorName;\n\n\t\t\t$editorName = ($panelName+\"GraphEd\");\n            animCurveEditor -e \n                -displayValues 0\n                -snapTime \"integer\" \n                -snapValue \"none\" \n                -showPlayRangeShades \"on\" \n                -lockPlayRangeShades \"off\" \n                -smoothness \"fine\" \n                -resultSamples 1\n                -resultScreenSamples 0\n                -resultUpdate \"delayed\" \n                -showUpstreamCurves 1\n                -showRowButtons 1\n                -tangentScale 1\n                -tangentLineThickness 1\n                -keyMinScale 1\n                -stackedCurvesMin -1\n                -stackedCurvesMax 1\n                -stackedCurvesSpace 0.2\n                -preSelectionHighlight 0\n"
@@ -4749,9 +4760,13 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"posePanel\" (localizedPanelLabel(\"Pose Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tposePanel -edit -l (localizedPanelLabel(\"Pose Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"dynRelEdPanel\" (localizedPanelLabel(\"Dynamic Relationships\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Dynamic Relationships\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"relationshipPanel\" (localizedPanelLabel(\"Relationship Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Relationship Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n"
 		+ "\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"referenceEditorPanel\" (localizedPanelLabel(\"Reference Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Reference Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"dynPaintScriptedPanelType\" (localizedPanelLabel(\"Paint Effects\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Paint Effects\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"scriptEditorPanel\" (localizedPanelLabel(\"Script Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Script Editor\")) -mbv $menusOkayInPanels  $panelName;\n"
 		+ "\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"profilerPanel\" (localizedPanelLabel(\"Profiler Tool\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Profiler Tool\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"motionMakerEditorPanel\" (localizedPanelLabel(\"MotionMaker Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"MotionMaker Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"contentBrowserPanel\" (localizedPanelLabel(\"Content Browser\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Content Browser\")) -mbv $menusOkayInPanels  $panelName;\n"
-		+ "\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"vacantCell.png\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
-		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1661\\n    -height 1115\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
-		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 0\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1661\\n    -height 1115\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"Stereo\" (localizedPanelLabel(\"Stereo\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Stereo\")) -mbv $menusOkayInPanels  $panelName;\n{ string $editorName = ($panelName+\"Editor\");\n            stereoCameraView -e \n                -camera \"|persp\" \n                -useInteractiveMode 0\n                -displayLights \"default\" \n                -displayAppearance \"wireframe\" \n                -activeOnly 0\n                -ignorePanZoom 0\n                -wireframeOnShaded 0\n                -headsUpDisplay 1\n                -holdOuts 1\n                -selectionHiliteDisplay 1\n                -useDefaultMaterial 0\n                -bufferMode \"double\" \n                -twoSidedLighting 1\n                -backfaceCulling 0\n                -xray 0\n                -jointXray 0\n                -activeComponentsXray 0\n                -displayTextures 0\n"
+		+ "                -smoothWireframe 0\n                -lineWidth 1\n                -textureAnisotropic 0\n                -textureHilight 1\n                -textureSampling 2\n                -textureDisplay \"modulate\" \n                -textureMaxSize 32768\n                -fogging 0\n                -fogSource \"fragment\" \n                -fogMode \"linear\" \n                -fogStart 0\n                -fogEnd 100\n                -fogDensity 0.1\n                -fogColor 0.5 0.5 0.5 1 \n                -depthOfFieldPreview 1\n                -maxConstantTransparency 1\n                -objectFilterShowInHUD 1\n                -isFiltered 0\n                -colorResolution 4 4 \n                -bumpResolution 4 4 \n                -textureCompression 0\n                -transparencyAlgorithm \"frontAndBackCull\" \n                -transpInShadows 0\n                -cullingOverride \"none\" \n                -lowQualityLighting 0\n                -maximumNumHardwareLights 0\n                -occlusionCulling 0\n                -shadingModel 0\n"
+		+ "                -useBaseRenderer 0\n                -useReducedRenderer 0\n                -smallObjectCulling 0\n                -smallObjectThreshold -1 \n                -interactiveDisableShadows 0\n                -interactiveBackFaceCull 0\n                -sortTransparent 1\n                -controllers 1\n                -nurbsCurves 1\n                -nurbsSurfaces 1\n                -polymeshes 1\n                -subdivSurfaces 1\n                -planes 1\n                -lights 1\n                -cameras 1\n                -controlVertices 1\n                -hulls 1\n                -grid 1\n                -imagePlane 1\n                -joints 1\n                -ikHandles 1\n                -deformers 1\n                -dynamics 1\n                -particleInstancers 1\n                -fluids 1\n                -hairSystems 1\n                -follicles 1\n                -nCloths 1\n                -nParticles 1\n                -nRigids 1\n                -dynamicConstraints 1\n                -locators 1\n                -manipulators 1\n"
+		+ "                -pluginShapes 1\n                -dimensions 1\n                -handles 1\n                -pivots 1\n                -textures 1\n                -strokes 1\n                -motionTrails 1\n                -clipGhosts 1\n                -bluePencil 1\n                -greasePencils 0\n                -shadows 0\n                -captureSequenceNumber -1\n                -width 0\n                -height 0\n                -sceneRenderFilter 0\n                -displayMode \"centerEye\" \n                -viewColor 0 0 0 1 \n                -useCustomBackground 1\n                $editorName;\n            stereoCameraView -e -viewSelected 0 $editorName;\n            stereoCameraView -e \n                -pluginObjects \"gpuCacheDisplayFilter\" 1 \n                -pluginObjects \"mayaUsdProxyShapeBaseDisplayFilter\" 1 \n                $editorName; };\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n"
+		+ "        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"vacantCell.png\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n\t\t\t\t-removeAllPanels\n\t\t\t\t-ap false\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
+		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 2204\\n    -height 1115\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 0\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 2204\\n    -height 1115\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    -pluginObjects \\\"mayaUsdProxyShapeBaseDisplayFilter\\\" 1 \\n    $editorName\"\n"
 		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
 	setAttr ".st" 3;
 createNode script -n "sceneConfigurationScriptNode";
@@ -4784,10 +4799,923 @@ createNode shadingEngine -n "Cell_itemsSG";
 	setAttr ".ro" yes;
 createNode materialInfo -n "materialInfo9";
 	rename -uid "981CBAEE-40D0-CA9C-8928-638DB2E93627";
-createNode groupId -n "groupId1";
-	rename -uid "56A13964-47B3-2CD5-CCA9-FF870E52FAF4";
+createNode place2dTexture -n "place2dTexture1";
+	rename -uid "9706AF91-4AD7-B456-1FB9-7C9053EE8EB4";
+createNode file -n "file1";
+	rename -uid "F6B20410-41F8-EF19-CA85-04BC8A430660";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB";
+createNode file -n "file2";
+	rename -uid "8683DD56-417F-94C1-775B-A8911EA8337C";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Emissive.png";
+	setAttr ".cs" -type "string" "sRGB";
+createNode file -n "file3";
+	rename -uid "1CF09ADB-4DA4-4A98-E775-668EE00A17A4";
+	setAttr ".ail" yes;
+	setAttr ".ao" -0.5;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode file -n "file4";
+	rename -uid "04D07C60-4B12-C3EB-82D9-B9BA46A91EA3";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode file -n "file5";
+	rename -uid "0094475D-4323-3A13-1603-F7BF2F9B410A";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode file -n "file6";
+	rename -uid "06DB4F5F-4ADB-30FB-5204-B29C432DC9A9";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode aiMultiply -n "aiMultiply1";
+	rename -uid "6A975F99-48E6-01CB-AF27-3E9F33F613B7";
+createNode bump2d -n "bump2d1";
+	rename -uid "EC98F343-4202-7012-768D-C48D6A77A53C";
+	setAttr ".bi" 1;
+createNode standardSurface -n "clock";
+	rename -uid "DE04547B-4C92-E5EF-C12D-87962CA38B6E";
+createNode shadingEngine -n "standardSurface2SG";
+	rename -uid "80CF96FC-453A-D066-44D7-AFA4ED948537";
 	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo10";
+	rename -uid "F333DA27-472A-54E3-4DC1-0190EC09C3E6";
+createNode place2dTexture -n "place2dTexture2";
+	rename -uid "9F34CA66-4F07-DD14-E6C6-3AB597B66C84";
+createNode file -n "file7";
+	rename -uid "598CDB73-407C-2FEE-3B8A-88908FD8B08E";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB";
+createNode file -n "file8";
+	rename -uid "8660A9F1-4F10-B704-6039-32B8F1A89E5E";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Emissive.png";
+	setAttr ".cs" -type "string" "sRGB";
+createNode file -n "file9";
+	rename -uid "4E0285E1-4C78-D7EA-9F26-22A53A3C9F5E";
+	setAttr ".ail" yes;
+	setAttr ".ao" -0.5;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode file -n "file10";
+	rename -uid "246F810A-4922-5C49-247D-F39EF889DACF";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode file -n "file11";
+	rename -uid "A9A10485-45F0-D5E3-1480-D8BA61A622C8";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode file -n "file12";
+	rename -uid "E7862159-4BB6-DE45-D258-ED898D1A578A";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode aiMultiply -n "aiMultiply2";
+	rename -uid "E12FB7A1-423C-71A5-0114-4D86007BCCB2";
+createNode aiStandardSurface -n "aiStandardSurface1";
+	rename -uid "FB235FDC-4622-4AC5-C89B-8098A5B50931";
+	setAttr ".emission" 1;
+createNode shadingEngine -n "set1";
+	rename -uid "82DC5650-4C4E-9965-525A-57BAF23CFEC0";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo11";
+	rename -uid "0DA344BF-4116-0A69-60E0-D4AEC8172740";
+createNode displacementShader -n "displacementShader1";
+	rename -uid "FEBE9892-4966-5463-F12E-2F85FB742759";
+createNode bump2d -n "bump2d2";
+	rename -uid "747A4BC9-42D5-D739-C2CE-7BB8DD03E830";
+	setAttr ".bi" 1;
+	setAttr ".vc1" -type "float3" 0 9.9999997e-06 0 ;
+	setAttr ".vc2" -type "float3" 9.9999997e-06 9.9999997e-06 0 ;
+createNode standardSurface -n "standardSurface3";
+	rename -uid "82025EBC-4A10-7B8B-5BD4-5FB8ACD6DFA2";
+createNode shadingEngine -n "standardSurface3SG";
+	rename -uid "3741495E-4BEC-48CC-6F12-6F9D2B4D65C5";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo12";
+	rename -uid "EA73764D-425B-665D-433B-AFAE4153A2AC";
+createNode standardSurface -n "final_clock";
+	rename -uid "9A71EE5F-40BF-AC7F-06F5-D3AE6000A23D";
+createNode shadingEngine -n "clock3";
+	rename -uid "989FA112-47F1-1FB0-FD8E-95B4C869598E";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo13";
+	rename -uid "DA40CB66-447F-8596-DDD0-40BF3BFEAE3F";
+createNode file -n "file_2610_clock_openPBR_shader1_BaseColor_1";
+	rename -uid "B064B664-411F-44DF-6529-1F8706EE2B96";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture3";
+	rename -uid "9B9423C2-4A0A-DF47-2DF5-CA978871BD20";
+createNode file -n "file_2610_clock_openPBR_shader1_Height_1";
+	rename -uid "1B348AF0-47DE-1443-C915-96906E503F82";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture5";
+	rename -uid "DD681134-4255-835F-283D-69A84B773345";
+createNode file -n "file_2610_clock_openPBR_shader1_Metallic_1";
+	rename -uid "4C03013B-42A1-A37B-9CD9-31A9443487FD";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture6";
+	rename -uid "954E74AD-4FAC-60AF-1A03-6281B4BFDE02";
+createNode file -n "file_2610_clock_openPBR_shader1_Normal_1";
+	rename -uid "9C5FF699-4C31-1995-1899-EE905B5AF8B0";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture7";
+	rename -uid "1DE02F46-4345-E260-60A3-A5A9B0249EB0";
+createNode file -n "file_2610_clock_openPBR_shader1_Roughness_1";
+	rename -uid "3531DBA6-48EE-CE13-2FC2-7E92787DCBD1";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/clock/2610_clock_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture8";
+	rename -uid "B8A7D95B-4FAA-903A-DC88-1BAED2A99217";
+createNode aiNormalMap -n "aiNormalMap1";
+	rename -uid "6F5282C6-414C-473B-8B30-AB8C8F6EE293";
+createNode displacementShader -n "displacementShader2";
+	rename -uid "549A64E9-44EE-0F67-A396-07AC042BCF92";
+	setAttr ".scl" 0.004999999888241291;
+createNode place2dTexture -n "place2dTexture9";
+	rename -uid "A735AE9B-41A2-2C8F-1864-FA9FA5D559C5";
+createNode file -n "file13";
+	rename -uid "394E0338-4671-C918-C9D0-E3A49D400DE2";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed/2610_bed_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB";
+createNode file -n "file14";
+	rename -uid "A2E2BCBA-4ECF-65EC-693F-DB912B7AF527";
+	setAttr ".ail" yes;
+	setAttr ".ao" -0.5;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed/2610_bed_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode file -n "file15";
+	rename -uid "0190B9F2-4C50-34D5-8882-BA84F4537BDB";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed/2610_bed_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode file -n "file16";
+	rename -uid "A4396D3C-44C7-E301-4520-83BB163F576D";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed/2610_bed_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode file -n "file17";
+	rename -uid "4B3C4144-41D5-9609-DA90-DEA7DF8E7E78";
+	setAttr ".ail" yes;
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed/2610_bed_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode multiplyDivide -n "multiplyDivide1";
+	rename -uid "2738DEB3-4666-6DEC-89A2-F38607F9637E";
+createNode standardSurface -n "standardSurface4";
+	rename -uid "EA0301CB-4DD8-01EA-A872-08944AD758FE";
+	setAttr ".e" 1;
+	setAttr ".ec" -type "float3" 0 0 0 ;
+createNode shadingEngine -n "set2";
+	rename -uid "456D59B0-41A7-0A25-4941-76A28EBE2E21";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo14";
+	rename -uid "2A2978E4-4D77-568B-50D1-5C85AD602CD0";
+createNode displacementShader -n "displacementShader3";
+	rename -uid "67EE7380-459B-C25B-6873-81AB48D151A0";
+createNode bump2d -n "bump2d3";
+	rename -uid "6E3B4426-41C6-B3C3-34BE-C29175DF4BC2";
+	setAttr ".bi" 1;
+	setAttr ".vc2" -type "float3" 9.9999997e-06 9.9999997e-06 0 ;
+createNode standardSurface -n "new_better_clock";
+	rename -uid "ADC661B2-4CF1-040B-73C4-11A2D1C26012";
+createNode shadingEngine -n "standardSurface5SG";
+	rename -uid "2721F686-4E55-B43D-F0DA-54B86CD0385F";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo15";
+	rename -uid "DA907451-4FBE-8649-BCC7-3EA120AEDE59";
+createNode standardSurface -n "bed1";
+	rename -uid "230470F0-4489-072D-CA42-41B863FFA58F";
+createNode shadingEngine -n "standardSurface6SG";
+	rename -uid "988A9A86-46F8-1D8A-0FEA-86B9FCBCB55B";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo16";
+	rename -uid "6882CBE4-4DE9-AD79-89D1-6492D9111D73";
+createNode standardSurface -n "standardSurface7";
+	rename -uid "28E5486F-413E-0A5E-82CA-159836C545A0";
+createNode shadingEngine -n "standardSurface7SG";
+	rename -uid "90CD11EC-4CA9-530F-1802-F4A9E5ACA18D";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo17";
+	rename -uid "8EF7EE7E-4B65-0184-6D5B-55B2FB10CA61";
+createNode standardSurface -n "final_bed";
+	rename -uid "7F1AAFE1-4DC5-5CFB-C8A3-258AFCB4E35D";
+createNode shadingEngine -n "standardSurface8SG";
+	rename -uid "5E61CBAB-47A7-4FF2-981F-78BA66A073DE";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo18";
+	rename -uid "5AF202C9-459A-5D49-D8C8-38B3F83AD442";
+createNode file -n "file_2610_bed_openPBR_shader1_Metallic_1";
+	rename -uid "73A7F63A-41C8-BF08-E0CA-CA8349F0350A";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed/2610_bed_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture10";
+	rename -uid "2C6773F3-4EFB-6B48-F1E9-849F96505FF0";
+createNode file -n "file_2610_bed_openPBR_shader1_Normal_1";
+	rename -uid "9028C453-484E-FD24-0D58-9997178C1A46";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed/2610_bed_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture11";
+	rename -uid "8774A7E2-476C-655B-3D01-00AA8DB87069";
+createNode file -n "file_2610_bed_openPBR_shader1_Roughness_1";
+	rename -uid "445741F2-47E5-756D-3A7A-B3B0259563D1";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed/2610_bed_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture12";
+	rename -uid "4ACF1BB0-4136-32F4-C2B9-4EB069C4C363";
+createNode file -n "file_2610_bed_openPBR_shader1_BaseColor_1";
+	rename -uid "8AA5DF7C-4276-34EE-05DA-B6A0A323FEF2";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed/2610_bed_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture13";
+	rename -uid "A1055B16-4E1F-7E77-9139-CE83336BB4C9";
+createNode file -n "file_2610_bed_openPBR_shader1_Height_1";
+	rename -uid "66F4B732-4824-1AAC-1B8A-8C98262F14A3";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed/2610_bed_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture14";
+	rename -uid "5D8A8D1F-4A50-DBF1-0F95-5A82C73A64AE";
+createNode aiNormalMap -n "aiNormalMap2";
+	rename -uid "54D1A7A5-461D-F4EA-CCED-43A7D8ED2794";
+createNode displacementShader -n "displacementShader4";
+	rename -uid "2D00A97B-4E5C-6A8A-1540-B8AF6BEEC01B";
+createNode standardSurface -n "pillow1";
+	rename -uid "751A03C4-412C-EC55-2D39-78ADBD0F5B0F";
+createNode shadingEngine -n "standardSurface9SG";
+	rename -uid "0A631D98-407E-6E26-5768-FBB7A0A7CCA9";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo19";
+	rename -uid "DF475BEB-4784-A5B5-70BB-EA8AA6BA371B";
+createNode aiNormalMap -n "aiNormalMap3";
+	rename -uid "66726E0B-4500-9EF7-6D8B-EDA557B35C1D";
+createNode displacementShader -n "displacementShader5";
+	rename -uid "27C3614D-4AD3-31EC-913A-28ACE7253857";
+createNode file -n "file_2610_pillow_openPBR_shader10_Normal_1";
+	rename -uid "7CFE5F74-456A-AFD9-8D6C-82BBC355EC0E";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pillow/2610_pillow_openPBR_shader10_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture15";
+	rename -uid "CFFA02AB-4FEA-8C6B-1730-51BEE221193E";
+createNode file -n "file_2610_pillow_openPBR_shader10_Roughness_1";
+	rename -uid "506F38B8-4826-96C7-411D-FC8EED8B978A";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pillow/2610_pillow_openPBR_shader10_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture16";
+	rename -uid "1B4E0D49-4EEA-9F40-93F7-13903F2476BA";
+createNode file -n "file_2610_pillow_openPBR_shader10_BaseColor_1";
+	rename -uid "32048596-4CEF-DBDF-BBF6-5CBBDFD42DD0";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pillow/2610_pillow_openPBR_shader10_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture17";
+	rename -uid "D819D745-4730-48B2-7B38-7CB47510B378";
+createNode file -n "file_2610_pillow_openPBR_shader10_Height_1";
+	rename -uid "B585334F-47CB-16DE-7559-2E8D4BAC4FC9";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pillow/2610_pillow_openPBR_shader10_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture18";
+	rename -uid "5F7866D7-4AF0-0561-88D3-419BD8D05F2C";
+createNode file -n "file_2610_pillow_openPBR_shader10_Metallic_1";
+	rename -uid "0B71A91D-4907-C678-C774-38BDBCEFEB08";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pillow/2610_pillow_openPBR_shader10_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture19";
+	rename -uid "AE2B928B-4982-B2B3-7DA3-9DA47C0D28C2";
+createNode standardSurface -n "small_shelf";
+	rename -uid "2F07F97F-4E7C-1209-8479-AE882A47AD3B";
+createNode shadingEngine -n "standardSurface10SG";
+	rename -uid "E534CB8A-4669-E72D-77A0-43B60950389C";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo20";
+	rename -uid "D1F23727-4307-5841-3FC1-3DA2D871C4E1";
+createNode file -n "file_2610_small_shelf_openPBR_shader1_Metallic_1";
+	rename -uid "F650EFCA-42DE-8D16-4CD7-FE81CF3C739D";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/small_shelf/2610_small_shelf_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture20";
+	rename -uid "105301B0-4831-7E24-2E0F-C8AA7C093D75";
+createNode file -n "file_2610_small_shelf_openPBR_shader1_Normal_1";
+	rename -uid "AAA0FFDF-4611-DEE6-8461-5FBD63B9AECF";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/small_shelf/2610_small_shelf_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture21";
+	rename -uid "09018092-4C75-E1C2-D59A-D5827BBD528D";
+createNode file -n "file_2610_small_shelf_openPBR_shader1_Roughness_1";
+	rename -uid "34746BCF-4D03-E04D-F468-90AE47BABA3C";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/small_shelf/2610_small_shelf_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture22";
+	rename -uid "EF65DFE3-41E7-D6D9-D315-718906FC679D";
+createNode file -n "file_2610_small_shelf_openPBR_shader1_BaseColor_1";
+	rename -uid "C29558E5-47DF-E533-239D-D3AF70602D7E";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/small_shelf/2610_small_shelf_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture23";
+	rename -uid "A21201C3-4AE0-0F21-F992-7BBC77292F0A";
+createNode file -n "file_2610_small_shelf_openPBR_shader1_Height_1";
+	rename -uid "1301736B-4306-C392-234E-A18A1C6B4264";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/small_shelf/2610_small_shelf_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture25";
+	rename -uid "66C91EE9-4A27-35F0-61F1-C5A0AB2004F3";
+createNode aiNormalMap -n "aiNormalMap4";
+	rename -uid "131DD94D-45AE-6D8B-633E-129D5319FDEA";
+createNode displacementShader -n "displacementShader6";
+	rename -uid "C44D41A4-4A83-1472-B134-A0809459A8B6";
+createNode standardSurface -n "bed_frame1";
+	rename -uid "F1E107B8-4A37-3EDD-C9D6-F7BAC8A7A967";
+createNode shadingEngine -n "standardSurface11SG";
+	rename -uid "4D133912-46CE-1EBD-B1BA-D78645B8407F";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo21";
+	rename -uid "0DCED8F7-4221-2890-7020-C9804B19226A";
+createNode file -n "file_2610_bed_frame_openPBR_shader1_Normal_1";
+	rename -uid "C7307F44-4467-8E74-6C7C-E0BEF2146D81";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed_frame/2610_bed_frame_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture26";
+	rename -uid "41725EF6-44F5-029A-C908-70B44D7F6A64";
+createNode file -n "file_2610_bed_frame_openPBR_shader1_Roughness_1";
+	rename -uid "C358285A-413F-AE0A-0EA1-D7825C15E763";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed_frame/2610_bed_frame_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture27";
+	rename -uid "69E223D5-4A3D-7B27-8C95-D29FCF5E77BA";
+createNode file -n "file_2610_bed_frame_openPBR_shader1_BaseColor_1";
+	rename -uid "8655C442-4224-AED1-B35E-ECA39FF919D4";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed_frame/2610_bed_frame_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture28";
+	rename -uid "433E8B2B-4B6B-855C-CE53-E5AFD2D85624";
+createNode file -n "file_2610_bed_frame_openPBR_shader1_Height_1";
+	rename -uid "7FF16F49-45E8-FE3F-3F0B-818F529E2ED1";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed_frame/2610_bed_frame_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture29";
+	rename -uid "E82EF523-4E89-94E7-5BAB-C887802669A4";
+createNode file -n "file_2610_bed_frame_openPBR_shader1_Metallic_1";
+	rename -uid "41A00997-4368-81E2-E42A-C68FB82C2F2E";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/bed_frame/2610_bed_frame_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture30";
+	rename -uid "AC73BC40-4E5B-B6FE-4E60-DEA769868B1F";
+createNode aiNormalMap -n "aiNormalMap5";
+	rename -uid "2B1FCA60-40BE-0683-3901-CB87AAF69618";
+createNode displacementShader -n "displacementShader7";
+	rename -uid "09A7C4A0-46C3-DCF6-8EA8-E782B42D6D41";
+createNode standardSurface -n "corkboard1";
+	rename -uid "857EF67A-4250-8721-8D70-96B5E7AACE9F";
+createNode shadingEngine -n "standardSurface12SG";
+	rename -uid "926B4989-4018-51CD-3163-BA92956D16AE";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo22";
+	rename -uid "3AED6952-4FB5-C89C-CFD5-60A12C3C7190";
+createNode file -n "file_2610_corkboard_openPBR_shader1_Normal_1";
+	rename -uid "5ADE14EC-4023-8CB1-19BA-0AB38729F9A7";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/corkboard/2610_corkboard_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture31";
+	rename -uid "563A2907-4A27-299B-E9C1-20BE8D7AAD3C";
+createNode file -n "file_2610_corkboard_openPBR_shader1_Roughness_1";
+	rename -uid "6AAD6AB3-47E9-F585-1FA0-18B86F263BAD";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/corkboard/2610_corkboard_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture32";
+	rename -uid "64821B78-4C3E-CE3E-9E92-24AFE2D4BF75";
+createNode file -n "file_2610_corkboard_openPBR_shader1_BaseColor_1";
+	rename -uid "1ACE892F-483E-649D-CE21-6E8903E28AB4";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/corkboard/2610_corkboard_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture33";
+	rename -uid "77AD0E74-43A2-118C-BBCE-DA94FC685A88";
+createNode file -n "file_2610_corkboard_openPBR_shader1_Height_1";
+	rename -uid "C576DED8-4CA5-035A-FBF0-99B838AB251B";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/corkboard/2610_corkboard_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture34";
+	rename -uid "11A6D1D0-4A8D-2BFF-C9D1-6CB94DCA640E";
+createNode file -n "file_2610_corkboard_openPBR_shader1_Metallic_1";
+	rename -uid "7BB2A232-4A94-40B4-9165-49828C1AE14D";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/corkboard/2610_corkboard_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture35";
+	rename -uid "911F459F-4F59-8F01-ACCD-A1B1F0F496B4";
+createNode aiNormalMap -n "aiNormalMap6";
+	rename -uid "E12C9795-498A-9919-DEF4-AC808FB7E667";
+createNode displacementShader -n "displacementShader8";
+	rename -uid "6BAC3777-4854-DB0A-C13F-5494165213DF";
+createNode standardSurface -n "pic_1";
+	rename -uid "0650315C-46CB-9699-E95F-65AE9E4AB435";
+createNode shadingEngine -n "standardSurface13SG";
+	rename -uid "0EE1D954-4542-A24C-0064-029865DF5F84";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo23";
+	rename -uid "210385B8-4B56-CCB7-903B-15847C16B32C";
+createNode file -n "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1";
+	rename -uid "3172B409-4449-A371-DD57-8981DED4A512";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_1/2610_pic_frame_1_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture36";
+	rename -uid "EA8CA053-4E54-EEAF-C65E-37B6DF258BF2";
+createNode file -n "file_2610_pic_frame_1_openPBR_shader1_Height_1";
+	rename -uid "CE0E99D5-4CEF-871D-9943-3DB13239E2B7";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_1/2610_pic_frame_1_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture37";
+	rename -uid "ACC06A26-4891-F91B-0183-588C2AD63AD3";
+createNode file -n "file_2610_pic_frame_1_openPBR_shader1_Metallic_1";
+	rename -uid "41E6CF03-4768-D451-A42F-03BAD64BC971";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_1/2610_pic_frame_1_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture38";
+	rename -uid "AEAFC570-4598-ECBA-E55A-43AD4E5332B2";
+createNode file -n "file_2610_pic_frame_1_openPBR_shader1_Normal_1";
+	rename -uid "3DBE28DF-4F54-347E-3F86-37BD3262CFCE";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_1/2610_pic_frame_1_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture39";
+	rename -uid "70EEB762-47B6-8C06-E001-D49F193DABB3";
+createNode file -n "file_2610_pic_frame_1_openPBR_shader1_Roughness_1";
+	rename -uid "907A25A0-43DF-D661-7D5A-78993794147A";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_1/2610_pic_frame_1_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture40";
+	rename -uid "DAE5F799-4A66-FE8D-000D-CDBBA238B0AC";
+createNode aiNormalMap -n "aiNormalMap7";
+	rename -uid "B87DE3EC-4FBB-81B2-F7C2-60A5583AF530";
+createNode displacementShader -n "displacementShader9";
+	rename -uid "086A0389-484C-1586-A385-AAA1CF4BF8F3";
+createNode standardSurface -n "pic_2";
+	rename -uid "9F4E8B89-44E4-1DE8-D75D-3F9273CE4D6B";
+createNode shadingEngine -n "standardSurface14SG";
+	rename -uid "F93A2775-4EA7-D093-21C6-2D8AD1B3FCD9";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo24";
+	rename -uid "ECA32FC8-42E5-AE12-621C-1DB01278CB45";
+createNode file -n "file_2610_pic_frame_2_openPBR_shader1_Metallic_1";
+	rename -uid "D4630D16-4AE0-1D52-D18C-9F8374A89A99";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_2/2610_pic_frame_2_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture41";
+	rename -uid "0F05A54E-42C0-6984-DC9C-46A4253FEA92";
+createNode file -n "file_2610_pic_frame_2_openPBR_shader1_Normal_1";
+	rename -uid "C509BD2C-46E3-AA8A-5ECC-F9900585787D";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_2/2610_pic_frame_2_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture42";
+	rename -uid "FB2FA768-4D1D-FB50-A2C5-2982EA803381";
+createNode file -n "file_2610_pic_frame_2_openPBR_shader1_Roughness_1";
+	rename -uid "8F51A281-47B7-8A28-9FC7-51A273CEA811";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_2/2610_pic_frame_2_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture43";
+	rename -uid "3EA0DA13-4E46-D75D-5AD6-9096D240B385";
+createNode file -n "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1";
+	rename -uid "35CC9201-4FC3-78EA-5A77-898D103FA155";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_2/2610_pic_frame_2_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture44";
+	rename -uid "9F9FD68B-41F7-E40C-C302-689B48899274";
+createNode file -n "file_2610_pic_frame_2_openPBR_shader1_Height_1";
+	rename -uid "5AF4A42D-4523-8DE3-4C5C-7B9F046F7441";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_2/2610_pic_frame_2_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture45";
+	rename -uid "91E2C0EA-4AC6-15E8-FBA1-3B9FD8B8411A";
+createNode aiNormalMap -n "aiNormalMap8";
+	rename -uid "F7D361C4-497F-FB53-C1D8-FABEDA30BB78";
+createNode displacementShader -n "displacementShader10";
+	rename -uid "FD358E19-49CB-C6AB-E7B3-68AC55EEF3BC";
+createNode standardSurface -n "pic_3";
+	rename -uid "1228E72A-4340-D9D3-4159-95AE28EA551F";
+createNode shadingEngine -n "standardSurface15SG";
+	rename -uid "8DE4C036-4DF3-7514-9134-D2BB72DB5856";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo25";
+	rename -uid "B2D951C8-488F-FE0E-0C6B-BF9DF7982221";
+createNode file -n "file_2610_pic_frame_3_openPBR_shader1_Height_1";
+	rename -uid "2315FF20-4F04-8625-2981-E480919C1C9B";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_3/2610_pic_frame_3_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture46";
+	rename -uid "A176971B-4D74-E128-0293-808B7D25A317";
+createNode file -n "file_2610_pic_frame_3_openPBR_shader1_Metallic_1";
+	rename -uid "C22A29C0-40C6-7AAB-134B-1AAE297E8619";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_3/2610_pic_frame_3_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture47";
+	rename -uid "6129CA81-49AC-1983-9B97-938FED65E009";
+createNode file -n "file_2610_pic_frame_3_openPBR_shader1_Normal_1";
+	rename -uid "E88FB414-43A7-38EF-6E0B-34BE9B853CA5";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_3/2610_pic_frame_3_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture48";
+	rename -uid "41767156-43C1-8B7D-E0F8-2C84AE7ACB60";
+createNode file -n "file_2610_pic_frame_3_openPBR_shader1_Roughness_1";
+	rename -uid "C31B747C-4E3E-13DB-6DAD-A39D17C0C1A2";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_3/2610_pic_frame_3_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture49";
+	rename -uid "1E132F72-462D-4792-48E1-51B8FF8D04D3";
+createNode file -n "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1";
+	rename -uid "416717FB-487C-D39C-E70B-CBB026FDC73F";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_3/2610_pic_frame_3_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture50";
+	rename -uid "E16C0218-4B69-CF4D-4331-D39C22B801C4";
+createNode aiNormalMap -n "aiNormalMap9";
+	rename -uid "BB2BA1E6-40A5-F105-5FE3-9BBB59956EBB";
+createNode displacementShader -n "displacementShader11";
+	rename -uid "3F0992CA-4745-41B1-D2F4-C18CC57BEFDC";
+createNode aiNormalMap -n "aiNormalMap10";
+	rename -uid "8276B908-4FC0-36E7-FAB6-0799C7ECD94D";
+createNode standardSurface -n "pic_4";
+	rename -uid "AF162D94-4531-28D4-3753-578D31942FF1";
+createNode shadingEngine -n "standardSurface16SG";
+	rename -uid "52791665-46F0-28AB-1C75-28AE6263D673";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo26";
+	rename -uid "A386E6F3-4F0F-1535-855A-9EA2FB0BE26F";
+createNode file -n "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1";
+	rename -uid "06443420-44F4-CC93-6FF1-05BEAF5D5AF5";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_4/2610_pic_frame_4_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture51";
+	rename -uid "0CB5848D-4439-763E-602C-F5877346C5FB";
+createNode file -n "file_2610_pic_frame_4_openPBR_shader1_Height_1";
+	rename -uid "5583A33A-47CB-F0BD-1199-78ADE6571BB8";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_4/2610_pic_frame_4_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture52";
+	rename -uid "63CD6536-46F0-5406-0664-668C013792A0";
+createNode file -n "file_2610_pic_frame_4_openPBR_shader1_Metallic_1";
+	rename -uid "5B6EF1BF-476A-D305-64DB-8AB7B8C43B46";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_4/2610_pic_frame_4_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture53";
+	rename -uid "FEE038AD-4F18-5A99-AABA-16B8B02F9A31";
+createNode file -n "file_2610_pic_frame_4_openPBR_shader1_Normal_1";
+	rename -uid "49FDF03A-4A45-E2E2-3C2A-1EBF00EFC384";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_4/2610_pic_frame_4_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture54";
+	rename -uid "C7CA51AC-4DCF-2E74-CF9A-53BF4B050316";
+createNode file -n "file_2610_pic_frame_4_openPBR_shader1_Roughness_1";
+	rename -uid "8F361982-453D-A886-F447-A88A60C07DE0";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/pic_frame_4/2610_pic_frame_4_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture55";
+	rename -uid "1AE8DA9A-45C1-927D-2B25-F1A884B2D739";
+createNode displacementShader -n "displacementShader12";
+	rename -uid "10AF0A32-44E0-BF26-3457-CD9EBE531D7B";
+createNode standardSurface -n "rug1";
+	rename -uid "47BF14FD-4298-92B5-48A9-70BC59994310";
+createNode shadingEngine -n "standardSurface17SG";
+	rename -uid "F03EC5C7-4D0C-32A6-6625-FF8A8B2D1601";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo27";
+	rename -uid "7A11DACB-4E6E-85B8-F516-DFA7F5C467D9";
+createNode file -n "file_2610_rug_openPBR_shader1_BaseColor_1";
+	rename -uid "AB19DEB4-4A41-477C-4679-099F8309840D";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/rug/2610_rug_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture56";
+	rename -uid "0267A536-4BAA-5EB1-5B57-A699442AAE5F";
+createNode file -n "file_2610_rug_openPBR_shader1_Height_1";
+	rename -uid "ED19B9FE-40D6-9F64-2495-47931E1344CF";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/rug/2610_rug_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture58";
+	rename -uid "8C3CEA80-4C58-CD07-2523-78A4DA38511F";
+createNode file -n "file_2610_rug_openPBR_shader1_Metallic_1";
+	rename -uid "5713B5CE-482A-32AD-77F6-B882B858BF93";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/rug/2610_rug_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture59";
+	rename -uid "F43CF3F5-48C1-2597-6E2C-BB8EDC294E5A";
+createNode file -n "file_2610_rug_openPBR_shader1_Normal_1";
+	rename -uid "63E59CD7-495C-978A-7209-74874E84994A";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/rug/2610_rug_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture60";
+	rename -uid "C5ED783E-47FB-5253-AB51-C5A657CE9457";
+createNode file -n "file_2610_rug_openPBR_shader1_Roughness_1";
+	rename -uid "3509D19C-4C1D-5905-75C9-B991CA360C51";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/rug/2610_rug_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture61";
+	rename -uid "E8F6AE27-45CD-D12D-68C7-8FBFA3CDF8FB";
+createNode aiNormalMap -n "aiNormalMap11";
+	rename -uid "C03D445D-4D57-52D2-453A-62AC8CB29E02";
+createNode displacementShader -n "displacementShader13";
+	rename -uid "23634E22-4999-E1A0-F225-8488C0CF232E";
+createNode standardSurface -n "crate";
+	rename -uid "B2568711-4438-2597-5B91-41A08CD50A8C";
+createNode shadingEngine -n "standardSurface18SG";
+	rename -uid "8528A8B6-4B15-D213-EED1-F182CFC49C03";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo28";
+	rename -uid "98475E88-407A-D2B9-133E-C5946566C5E3";
+createNode file -n "file_2610_crate_openPBR_shader1_BaseColor_1";
+	rename -uid "C778D98F-4A74-8AFA-92D9-509D4388D0D1";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/crate/2610_crate_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture62";
+	rename -uid "C3E676E2-4FA6-B916-FE29-0788DB25E285";
+createNode file -n "file_2610_crate_openPBR_shader1_Height_1";
+	rename -uid "A37875D8-405D-B0DC-6E9A-5C90010D7865";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/crate/2610_crate_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture64";
+	rename -uid "0515D245-4CF1-3FB1-0A96-B19E4BCC5A5B";
+createNode file -n "file_2610_crate_openPBR_shader1_Metallic_1";
+	rename -uid "3F5E4E87-47AC-0FB6-04E1-758BA4EAB9CA";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/crate/2610_crate_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture65";
+	rename -uid "0CC90C4B-4F93-1457-F74D-7EB1873E9166";
+createNode file -n "file_2610_crate_openPBR_shader1_Normal_1";
+	rename -uid "2DA36018-40DC-DB17-1E1E-A7970ECAA434";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/crate/2610_crate_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture66";
+	rename -uid "FE6A291D-42AF-EB6F-D77B-FCB818929429";
+createNode file -n "file_2610_crate_openPBR_shader1_Roughness_1";
+	rename -uid "AAE524C3-4712-2C82-BAD0-E3A649E4C0D8";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/crate/2610_crate_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture67";
+	rename -uid "7C34E0EE-4184-ACB9-7335-49AAE559CAC5";
+createNode aiNormalMap -n "aiNormalMap12";
+	rename -uid "3BFA1808-46B8-8B25-C0E1-39AE490D2DB6";
+createNode displacementShader -n "displacementShader14";
+	rename -uid "2EF33BDE-443C-4136-586F-099B6689A60C";
+createNode standardSurface -n "floor1";
+	rename -uid "CB8FEDBA-42CD-0E53-84A8-DD85EF71BBBF";
+createNode shadingEngine -n "standardSurface19SG";
+	rename -uid "1623644A-471F-96E6-A36D-4BA8CC9DFCFC";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo29";
+	rename -uid "AC4DF1F2-4EA7-72E6-3527-DAB2255A25CC";
+createNode file -n "file_2610_floor_openPBR_shader1_BaseColor_1";
+	rename -uid "C8FF3E68-40EA-2099-BA47-A0B5D7F45850";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/floor/2610_floor_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture68";
+	rename -uid "C2C5519A-4EF2-F747-C3E2-6BBD1B438870";
+createNode file -n "file_2610_floor_openPBR_shader1_Height_1";
+	rename -uid "4907B4C0-4D06-1B9D-F4F3-B6811AE6B843";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/floor/2610_floor_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture69";
+	rename -uid "D5728878-424B-F9D8-3227-2A8B04407745";
+createNode file -n "file_2610_floor_openPBR_shader1_Metallic_1";
+	rename -uid "36D7248C-46BA-3350-5408-3A86C4D65F46";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/floor/2610_floor_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture70";
+	rename -uid "48C7A713-4DDA-3653-28D9-BFBFBCE56323";
+createNode file -n "file_2610_floor_openPBR_shader1_Normal_1";
+	rename -uid "DDF9145A-487F-61CB-9836-2293E6C11DE2";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/floor/2610_floor_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture71";
+	rename -uid "0EB52B89-47E5-C60B-642E-9F99CC15D2B5";
+createNode file -n "file_2610_floor_openPBR_shader1_Roughness_1";
+	rename -uid "2C6FBB92-4AA3-3309-A9D7-9DA486F07E59";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/floor/2610_floor_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture72";
+	rename -uid "C76CC3C0-4154-797D-6402-31971E1E8621";
+createNode aiNormalMap -n "aiNormalMap13";
+	rename -uid "1E452DBC-475C-B3E8-F54B-6D9D52A332E2";
+createNode displacementShader -n "displacementShader15";
+	rename -uid "CF6F1B5F-40C4-7CED-CFBA-419715DDEF33";
+createNode standardSurface -n "large_shelf1";
+	rename -uid "52EEB403-4766-25BF-ED74-9EAC154548EB";
+createNode shadingEngine -n "standardSurface20SG";
+	rename -uid "F099865C-4D7F-740D-3AE5-A98E04E3BE8D";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo30";
+	rename -uid "2E6CE4A1-4281-7548-68C8-8897F113F5C4";
+createNode file -n "file_2610_large_shelf_openPBR_shader1_BaseColor_1";
+	rename -uid "4E3C913E-4002-836F-355D-B3B449C3B46D";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/large_shelf/2610_large_shelf_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture73";
+	rename -uid "D42A7DB6-4755-A4FA-2324-C495CED227BB";
+createNode file -n "file_2610_large_shelf_openPBR_shader1_Height_1";
+	rename -uid "1618D5A1-4781-AAC9-D443-1F93AA697621";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/large_shelf/2610_large_shelf_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture74";
+	rename -uid "7DD6F274-4A8E-3BD5-BF19-61855A2B4408";
+createNode file -n "file_2610_large_shelf_openPBR_shader1_Metallic_1";
+	rename -uid "6113D058-4A96-8360-8C81-DA97C74A2117";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/large_shelf/2610_large_shelf_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture75";
+	rename -uid "224AD171-41CD-9499-F1BF-CE9562AEC851";
+createNode file -n "file_2610_large_shelf_openPBR_shader1_Normal_1";
+	rename -uid "17D00EA3-45FB-F1A8-E0F8-76A0307ECA1B";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/large_shelf/2610_large_shelf_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture76";
+	rename -uid "C03E3EA7-43B4-B4CC-8CC3-B6AFB7E22168";
+createNode file -n "file_2610_large_shelf_openPBR_shader1_Roughness_1";
+	rename -uid "5B355114-460E-445F-A079-869D821A4766";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/large_shelf/2610_large_shelf_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture77";
+	rename -uid "9F0E7F4C-4292-4D3D-AB9E-4DBC245E2560";
+createNode aiNormalMap -n "aiNormalMap14";
+	rename -uid "E0EE3475-49B2-EEE7-E042-AA94DBE92BED";
+createNode displacementShader -n "displacementShader16";
+	rename -uid "811E791D-48CA-FAEB-0653-5BA746A71ADD";
+createNode standardSurface -n "shoe_shelf1";
+	rename -uid "BA59F8EF-49B1-8F69-928E-4285354825F1";
+createNode shadingEngine -n "standardSurface21SG";
+	rename -uid "644DD212-4D2B-C963-C242-548AEC879E0D";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo31";
+	rename -uid "200C41DD-4EDE-B29B-8329-D78819056F26";
+createNode aiNormalMap -n "aiNormalMap15";
+	rename -uid "30A1A1B4-444F-8064-9B8D-ABA7A647648C";
+createNode displacementShader -n "displacementShader17";
+	rename -uid "40E3FC6B-4ADC-18D2-44F0-8493CD17E6A4";
+createNode file -n "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1";
+	rename -uid "1F514195-4EE1-9A75-0EAE-26ADA549817A";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/shoe_shelf/2610_shoe_shelf_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture78";
+	rename -uid "8FFA5BD2-483A-E208-6DAB-E8A4DAC1E834";
+createNode file -n "file_2610_shoe_shelf_openPBR_shader1_Height_1";
+	rename -uid "8073AA02-4732-83E1-91F1-36952DD8B2F5";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/shoe_shelf/2610_shoe_shelf_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture79";
+	rename -uid "C7EB313D-452A-C3EE-E52C-7EA290CB2B2C";
+createNode file -n "file_2610_shoe_shelf_openPBR_shader1_Metallic_1";
+	rename -uid "6FFBBD98-4290-4F4D-8687-5A9FF07256D3";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/shoe_shelf/2610_shoe_shelf_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture80";
+	rename -uid "4D966581-4694-D26C-71CA-43B17A7F391F";
+createNode file -n "file_2610_shoe_shelf_openPBR_shader1_Normal_1";
+	rename -uid "6A3D2CF3-4526-73F1-ACBA-4580BA25226B";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/shoe_shelf/2610_shoe_shelf_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture81";
+	rename -uid "0285D29E-4CEB-DB07-7EC1-6C940B6596FA";
+createNode file -n "file_2610_shoe_shelf_openPBR_shader1_Roughness_1";
+	rename -uid "E7242260-44AB-2BFB-310E-58A830113DFE";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/shoe_shelf/2610_shoe_shelf_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture82";
+	rename -uid "5B92E360-42BD-52A2-155D-42B8E1CF449A";
+createNode standardSurface -n "drawer1";
+	rename -uid "FB50AD02-42D3-82EE-74ED-6C8E8C6E3266";
+createNode shadingEngine -n "standardSurface22SG";
+	rename -uid "9A8AD5E1-4EBA-ABCD-B681-6DB46A7CB49F";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo32";
+	rename -uid "82610482-49F7-7FDA-AD57-BBAF32EAD9AA";
+createNode file -n "file_2610_drawer_openPBR_shader1_BaseColor_1";
+	rename -uid "66CFAF7B-4BB5-188C-D79D-9DAB5DE59FB6";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/drawer/2610_drawer_openPBR_shader1_BaseColor.png";
+	setAttr ".cs" -type "string" "sRGB Encoded Rec.709 (sRGB)";
+createNode place2dTexture -n "place2dTexture83";
+	rename -uid "41439B9D-4C70-9CEC-AF2F-40B9A5CD9012";
+createNode file -n "file_2610_drawer_openPBR_shader1_Height_1";
+	rename -uid "4B008D81-467E-F244-4D99-50AD8C5F284D";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/drawer/2610_drawer_openPBR_shader1_Height.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode place2dTexture -n "place2dTexture84";
+	rename -uid "FAD65BC4-418C-F484-5DE8-8BADE75F47AC";
+createNode file -n "file_2610_drawer_openPBR_shader1_Metallic_1";
+	rename -uid "8B913A0C-40ED-9AE6-E2D0-85A70001FA31";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/drawer/2610_drawer_openPBR_shader1_Metallic.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode place2dTexture -n "place2dTexture85";
+	rename -uid "A18DE9F8-441B-6915-28A0-B6B994915B7C";
+createNode file -n "file_2610_drawer_openPBR_shader1_Normal_1";
+	rename -uid "F77D11F2-4729-D27B-6545-50973F6A7CB8";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/drawer/2610_drawer_openPBR_shader1_Normal.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode place2dTexture -n "place2dTexture86";
+	rename -uid "CC9D33B3-45CF-5AC2-BAE0-6F9E3516FECE";
+createNode file -n "file_2610_drawer_openPBR_shader1_Roughness_1";
+	rename -uid "A861EEE7-4794-B274-CE73-2C8FFE9E32DD";
+	setAttr ".ftn" -type "string" "C:/Users/david/OneDrive/Documents/GitHub/UVU-Portfolio/Maya Projects/Maya/2610_final/models_textures/drawer/2610_drawer_openPBR_shader1_Roughness.png";
+	setAttr ".cs" -type "string" "Raw";
+createNode place2dTexture -n "place2dTexture87";
+	rename -uid "682DE9CC-46FC-CA9E-77AE-5AB6C5F1CF6E";
+createNode aiNormalMap -n "aiNormalMap16";
+	rename -uid "6A98AAA0-4D2B-A47C-372A-50BBA0D88722";
+createNode displacementShader -n "displacementShader18";
+	rename -uid "9D2F7510-410A-6717-4A81-759DDE8AB069";
+createNode standardSurface -n "wall3";
+	rename -uid "359FE630-426D-7E5C-3F55-41B5C6C3653B";
+	setAttr ".bc" -type "float3" 1 1 1 ;
+createNode shadingEngine -n "standardSurface23SG";
+	rename -uid "C2AEBCD2-4313-6D49-5EBE-A6AC04B55792";
+	setAttr ".ihi" 0;
+	setAttr -s 4 ".dsm";
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo33";
+	rename -uid "D1AA64A3-48F1-4D17-54D2-65AF6720F4CD";
+createNode standardSurface -n "standardSurface24";
+	rename -uid "C61091F8-40CB-5BB1-87E2-73ADC9915DF2";
+	setAttr ".bc" -type "float3" 0.76899999 1 1 ;
+	setAttr ".t" 0.85204082727432251;
+createNode shadingEngine -n "standardSurface24SG";
+	rename -uid "4F40487E-4C23-D920-9129-8982232DEE86";
+	setAttr ".ihi" 0;
+	setAttr ".ro" yes;
+createNode materialInfo -n "materialInfo34";
+	rename -uid "9EF45666-4B04-D37D-A7F9-6596796D035D";
+createNode nodeGraphEditorInfo -n "hyperShadePrimaryNodeEditorSavedTabsInfo";
+	rename -uid "120A2AB6-4D65-5F11-9D02-3281D8EB54BF";
+	setAttr ".tgi[0].tn" -type "string" "Untitled_6";
+	setAttr ".tgi[0].vl" -type "double2" -111.11110669595246 -389.75995354059268 ;
+	setAttr ".tgi[0].vh" -type "double2" 1105.9329796701222 347.69646314855362 ;
+	setAttr -s 14 ".tgi[0].ni";
+	setAttr ".tgi[0].ni[0].x" -585.7142333984375;
+	setAttr ".tgi[0].ni[0].y" 363.49203491210938;
+	setAttr ".tgi[0].ni[0].nvs" 1923;
+	setAttr ".tgi[0].ni[1].x" 94.4444580078125;
+	setAttr ".tgi[0].ni[1].y" 22.222221374511719;
+	setAttr ".tgi[0].ni[1].nvs" 1923;
+	setAttr ".tgi[0].ni[2].x" 298.73016357421875;
+	setAttr ".tgi[0].ni[2].y" 338.09524536132812;
+	setAttr ".tgi[0].ni[2].nvs" 1923;
+	setAttr ".tgi[0].ni[3].x" -937.219970703125;
+	setAttr ".tgi[0].ni[3].y" -206.78106689453125;
+	setAttr ".tgi[0].ni[3].nvs" 1923;
+	setAttr ".tgi[0].ni[4].x" -807.142822265625;
+	setAttr ".tgi[0].ni[4].y" 363.49203491210938;
+	setAttr ".tgi[0].ni[4].nvs" 1923;
+	setAttr ".tgi[0].ni[5].x" -619.666259765625;
+	setAttr ".tgi[0].ni[5].y" -12.107010841369629;
+	setAttr ".tgi[0].ni[5].nvs" 1923;
+	setAttr ".tgi[0].ni[6].x" -841.0948486328125;
+	setAttr ".tgi[0].ni[6].y" -12.107010841369629;
+	setAttr ".tgi[0].ni[6].nvs" 1923;
+	setAttr ".tgi[0].ni[7].x" 314.66802978515625;
+	setAttr ".tgi[0].ni[7].y" 19.812232971191406;
+	setAttr ".tgi[0].ni[7].nvs" 1923;
+	setAttr ".tgi[0].ni[8].x" -488.63851928710938;
+	setAttr ".tgi[0].ni[8].y" -262.96273803710938;
+	setAttr ".tgi[0].ni[8].nvs" 1923;
+	setAttr ".tgi[0].ni[9].x" -262.34710693359375;
+	setAttr ".tgi[0].ni[9].y" 328.57144165039062;
+	setAttr ".tgi[0].ni[9].nvs" 2387;
+	setAttr ".tgi[0].ni[10].x" -610.92138671875;
+	setAttr ".tgi[0].ni[10].y" 163.60818481445312;
+	setAttr ".tgi[0].ni[10].nvs" 1923;
+	setAttr ".tgi[0].ni[11].x" -832.3499755859375;
+	setAttr ".tgi[0].ni[11].y" 163.60818481445312;
+	setAttr ".tgi[0].ni[11].nvs" 1923;
+	setAttr ".tgi[0].ni[12].x" -715.7913818359375;
+	setAttr ".tgi[0].ni[12].y" -206.78106689453125;
+	setAttr ".tgi[0].ni[12].nvs" 1923;
+	setAttr ".tgi[0].ni[13].x" 586.90936279296875;
+	setAttr ".tgi[0].ni[13].y" -79.804275512695312;
+	setAttr ".tgi[0].ni[13].nvs" 1923;
 select -ne :time1;
+	setAttr -av -k on ".cch";
+	setAttr -cb on ".ihi";
+	setAttr -k on ".nds";
+	setAttr -cb on ".bnm";
 	setAttr ".o" 1;
 	setAttr ".unw" 1;
 select -ne :hardwareRenderingGlobals;
@@ -4798,13 +5726,40 @@ select -ne :hardwareRenderingGlobals;
 	setAttr ".fprt" yes;
 	setAttr ".rtfm" 1;
 select -ne :renderPartition;
-	setAttr -s 11 ".st";
+	setAttr -k on ".cch";
+	setAttr -cb on ".ihi";
+	setAttr -k on ".nds";
+	setAttr -cb on ".bnm";
+	setAttr -s 36 ".st";
+	setAttr -cb on ".an";
+	setAttr -cb on ".pt";
 select -ne :renderGlobalsList1;
+	setAttr -k on ".cch";
+	setAttr -cb on ".ihi";
+	setAttr -k on ".nds";
+	setAttr -cb on ".bnm";
 select -ne :defaultShaderList1;
-	setAttr -s 15 ".s";
+	setAttr -k on ".cch";
+	setAttr -cb on ".ihi";
+	setAttr -k on ".nds";
+	setAttr -cb on ".bnm";
+	setAttr -s 58 ".s";
 select -ne :postProcessList1;
+	setAttr -k on ".cch";
+	setAttr -cb on ".ihi";
+	setAttr -k on ".nds";
+	setAttr -cb on ".bnm";
 	setAttr -s 2 ".p";
+select -ne :defaultRenderUtilityList1;
+	setAttr -k on ".cch";
+	setAttr -cb on ".ihi";
+	setAttr -k on ".nds";
+	setAttr -cb on ".bnm";
+	setAttr -s 101 ".u";
 select -ne :defaultRenderingList1;
+select -ne :lightList1;
+select -ne :defaultTextureList1;
+	setAttr -s 91 ".tx";
 select -ne :standardSurface1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
@@ -4812,17 +5767,152 @@ select -ne :openPBR_shader1;
 	setAttr ".bc" -type "float3" 0.40000001 0.40000001 0.40000001 ;
 	setAttr ".sr" 0.5;
 select -ne :initialShadingGroup;
-	setAttr -s 12 ".dsm";
+	setAttr -k on ".cch";
+	setAttr -cb on ".ihi";
+	setAttr -av -k on ".nds";
+	setAttr -cb on ".bnm";
+	setAttr -k on ".mwc";
+	setAttr -cb on ".an";
+	setAttr -cb on ".il";
+	setAttr -cb on ".vo";
+	setAttr -cb on ".eo";
+	setAttr -cb on ".fo";
+	setAttr -cb on ".epo";
 	setAttr ".ro" yes;
 select -ne :initialParticleSE;
+	setAttr -k on ".cch";
+	setAttr -cb on ".ihi";
+	setAttr -k on ".nds";
+	setAttr -cb on ".bnm";
+	setAttr -k on ".mwc";
+	setAttr -cb on ".an";
+	setAttr -cb on ".il";
+	setAttr -cb on ".vo";
+	setAttr -cb on ".eo";
+	setAttr -cb on ".fo";
+	setAttr -cb on ".epo";
 	setAttr ".ro" yes;
-select -ne :initialMaterialInfo;
 select -ne :defaultRenderGlobals;
 	addAttr -ci true -h true -sn "dss" -ln "defaultSurfaceShader" -dt "string";
+	setAttr -k on ".cch";
+	setAttr -cb on ".ihi";
+	setAttr -k on ".nds";
+	setAttr -cb on ".bnm";
+	setAttr -cb on ".macc";
+	setAttr -cb on ".macd";
+	setAttr -cb on ".macq";
+	setAttr -k on ".mcfr";
+	setAttr -cb on ".ifg";
+	setAttr -k on ".clip";
+	setAttr -k on ".edm";
+	setAttr -k on ".edl";
 	setAttr ".ren" -type "string" "arnold";
+	setAttr -av -k on ".esr";
+	setAttr -k on ".ors";
+	setAttr -cb on ".sdf";
+	setAttr -k on ".outf";
+	setAttr -cb on ".imfkey";
+	setAttr -k on ".gama";
+	setAttr -cb on ".an";
+	setAttr -cb on ".ar";
+	setAttr -k on ".fs";
+	setAttr -k on ".ef";
+	setAttr -av -k on ".bfs";
+	setAttr -cb on ".me";
+	setAttr -cb on ".se";
+	setAttr -k on ".be";
+	setAttr -cb on ".ep";
+	setAttr -k on ".fec";
+	setAttr -k on ".ofc";
+	setAttr -cb on ".ofe";
+	setAttr -cb on ".efe";
+	setAttr -cb on ".oft";
+	setAttr -cb on ".umfn";
+	setAttr -cb on ".ufe";
+	setAttr -cb on ".pff";
+	setAttr -cb on ".peie";
+	setAttr -cb on ".ifp";
+	setAttr -k on ".comp";
+	setAttr -k on ".cth";
+	setAttr -k on ".soll";
+	setAttr -k on ".rd";
+	setAttr -k on ".lp";
+	setAttr -av -k on ".sp";
+	setAttr -k on ".shs";
+	setAttr -k on ".lpr";
+	setAttr -cb on ".gv";
+	setAttr -cb on ".sv";
+	setAttr -k on ".mm";
+	setAttr -k on ".npu";
+	setAttr -k on ".itf";
+	setAttr -k on ".shp";
+	setAttr -cb on ".isp";
+	setAttr -k on ".uf";
+	setAttr -k on ".oi";
+	setAttr -k on ".rut";
+	setAttr -k on ".mb";
+	setAttr -av -k on ".mbf";
+	setAttr -k on ".afp";
+	setAttr -k on ".pfb";
+	setAttr -k on ".pram";
+	setAttr -k on ".poam";
+	setAttr -k on ".prlm";
+	setAttr -k on ".polm";
+	setAttr -cb on ".prm";
+	setAttr -cb on ".pom";
+	setAttr -cb on ".pfrm";
+	setAttr -cb on ".pfom";
+	setAttr -av -k on ".bll";
+	setAttr -k on ".bls";
+	setAttr -k on ".smv";
+	setAttr -k on ".ubc";
+	setAttr -k on ".mbc";
+	setAttr -cb on ".mbt";
+	setAttr -k on ".udbx";
+	setAttr -k on ".smc";
+	setAttr -k on ".kmv";
+	setAttr -cb on ".isl";
+	setAttr -cb on ".ism";
+	setAttr -cb on ".imb";
+	setAttr -k on ".rlen";
+	setAttr -av -k on ".frts";
+	setAttr -k on ".tlwd";
+	setAttr -k on ".tlht";
+	setAttr -k on ".jfc";
+	setAttr -cb on ".rsb";
+	setAttr -cb on ".ope";
+	setAttr -cb on ".oppf";
+	setAttr -cb on ".hbl";
 	setAttr ".dss" -type "string" "openPBR_shader1";
 select -ne :defaultResolution;
-	setAttr ".pa" 1;
+	setAttr -av -k on ".cch";
+	setAttr -k on ".ihi";
+	setAttr -av -k on ".nds";
+	setAttr -k on ".bnm";
+	setAttr -av ".w";
+	setAttr -av ".h";
+	setAttr -av ".pa" 1;
+	setAttr -av -k on ".al";
+	setAttr -av ".dar";
+	setAttr -av -k on ".ldar";
+	setAttr -k on ".dpi";
+	setAttr -av -k on ".off";
+	setAttr -av -k on ".fld";
+	setAttr -av -k on ".zsl";
+	setAttr -k on ".isu";
+	setAttr -k on ".pdu";
+select -ne :defaultLightSet;
+	setAttr -k on ".cch";
+	setAttr -k on ".ihi";
+	setAttr -k on ".nds";
+	setAttr -k on ".bnm";
+	setAttr -k on ".mwc";
+	setAttr -k on ".an";
+	setAttr -k on ".il";
+	setAttr -k on ".vo";
+	setAttr -k on ".eo";
+	setAttr -k on ".fo";
+	setAttr -k on ".epo";
 select -ne :defaultColorMgtGlobals;
 	setAttr ".cfe" yes;
 	setAttr ".cfp" -type "string" "<MAYA_RESOURCES>/OCIO-configs/Maya2022-default/config.ocio";
@@ -4833,12 +5923,38 @@ select -ne :defaultColorMgtGlobals;
 	setAttr ".otn" -type "string" "ACES 1.0 SDR-video (sRGB)";
 	setAttr ".potn" -type "string" "ACES 1.0 SDR-video (sRGB)";
 select -ne :hardwareRenderGlobals;
+	setAttr -k on ".cch";
+	setAttr -cb on ".ihi";
+	setAttr -k on ".nds";
+	setAttr -cb on ".bnm";
 	setAttr ".ctrs" 256;
 	setAttr ".btrs" 512;
+	setAttr -k off ".fbfm";
+	setAttr -k off -cb on ".ehql";
+	setAttr -k off -cb on ".eams";
+	setAttr -k off ".eeaa";
+	setAttr -k off ".engm";
+	setAttr -k off ".mes";
+	setAttr -k off ".emb";
+	setAttr -av -k off ".mbbf";
+	setAttr -k off ".mbs";
+	setAttr -k off ".trm";
+	setAttr -k off -cb on ".tshc";
+	setAttr -k off ".clmt";
+	setAttr -k off -cb on ".tcov";
+	setAttr -k off -cb on ".lith";
+	setAttr -k off -cb on ".sobc";
+	setAttr -k off -cb on ".cuth";
+	setAttr -k off -cb on ".hgcd";
+	setAttr -k off -cb on ".hgci";
+	setAttr -k off -cb on ".mgcs";
+	setAttr -k off ".twa";
+	setAttr -k off ".twz";
+	setAttr -k on ".hwcc";
+	setAttr -k on ".hwdp";
+	setAttr -k on ".hwql";
 select -ne :ikSystem;
 	setAttr -s 4 ".sol";
-connectAttr "groupId1.id" "shoe_shelfShape.iog.og[0].gid";
-connectAttr ":initialShadingGroup.mwc" "shoe_shelfShape.iog.og[0].gco";
 relationship "link" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "clock1SG.message" ":defaultLightSet.message";
@@ -4850,6 +5966,31 @@ relationship "link" ":lightLinker1" "pic_frame_4SG.message" ":defaultLightSet.me
 relationship "link" ":lightLinker1" "rugSG.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "small_shelf1SG.message" ":defaultLightSet.message";
 relationship "link" ":lightLinker1" "Cell_itemsSG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface2SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "set1.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface3SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "clock3.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "set2.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface5SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface6SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface7SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface8SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface9SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface10SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface11SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface12SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface13SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface14SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface15SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface16SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface17SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface18SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface19SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface20SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface21SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface22SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface23SG.message" ":defaultLightSet.message";
+relationship "link" ":lightLinker1" "standardSurface24SG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialShadingGroup.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" ":initialParticleSE.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "clock1SG.message" ":defaultLightSet.message";
@@ -4861,38 +6002,55 @@ relationship "shadowLink" ":lightLinker1" "pic_frame_4SG.message" ":defaultLight
 relationship "shadowLink" ":lightLinker1" "rugSG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "small_shelf1SG.message" ":defaultLightSet.message";
 relationship "shadowLink" ":lightLinker1" "Cell_itemsSG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface2SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "set1.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface3SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "clock3.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "set2.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface5SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface6SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface7SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface8SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface9SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface10SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface11SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface12SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface13SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface14SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface15SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface16SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface17SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface18SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface19SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface20SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface21SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface22SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface23SG.message" ":defaultLightSet.message";
+relationship "shadowLink" ":lightLinker1" "standardSurface24SG.message" ":defaultLightSet.message";
 connectAttr "layerManager.dli[0]" "defaultLayer.id";
 connectAttr "renderLayerManager.rlmi[0]" "defaultRenderLayer.rlid";
 connectAttr "openPBR_shader2.oc" "clock1SG.ss";
-connectAttr "clock1Shape.iog" "clock1SG.dsm" -na;
 connectAttr "clock1SG.msg" "materialInfo1.sg";
 connectAttr "openPBR_shader2.msg" "materialInfo1.m";
 connectAttr "openPBR_shader3.oc" "crate1SG.ss";
-connectAttr "crate1Shape.iog" "crate1SG.dsm" -na;
 connectAttr "crate1SG.msg" "materialInfo2.sg";
 connectAttr "openPBR_shader3.msg" "materialInfo2.m";
 connectAttr "openPBR_shader4.oc" "pic_frame_1SG.ss";
-connectAttr "pic_frame_1Shape.iog" "pic_frame_1SG.dsm" -na;
 connectAttr "pic_frame_1SG.msg" "materialInfo3.sg";
 connectAttr "openPBR_shader4.msg" "materialInfo3.m";
 connectAttr "openPBR_shader5.oc" "pic_frame_2SG.ss";
-connectAttr "pic_frame_2Shape.iog" "pic_frame_2SG.dsm" -na;
 connectAttr "pic_frame_2SG.msg" "materialInfo4.sg";
 connectAttr "openPBR_shader5.msg" "materialInfo4.m";
 connectAttr "openPBR_shader6.oc" "pic_frame_3SG.ss";
-connectAttr "pic_frame_3Shape.iog" "pic_frame_3SG.dsm" -na;
 connectAttr "pic_frame_3SG.msg" "materialInfo5.sg";
 connectAttr "openPBR_shader6.msg" "materialInfo5.m";
 connectAttr "openPBR_shader7.oc" "pic_frame_4SG.ss";
-connectAttr "pic_frame_4Shape.iog" "pic_frame_4SG.dsm" -na;
 connectAttr "pic_frame_4SG.msg" "materialInfo6.sg";
 connectAttr "openPBR_shader7.msg" "materialInfo6.m";
 connectAttr "openPBR_shader8.oc" "rugSG.ss";
-connectAttr "rugShape.iog" "rugSG.dsm" -na;
 connectAttr "rugSG.msg" "materialInfo7.sg";
 connectAttr "openPBR_shader8.msg" "materialInfo7.m";
 connectAttr "openPBR_shader9.oc" "small_shelf1SG.ss";
-connectAttr "small_shelf1Shape.iog" "small_shelf1SG.dsm" -na;
 connectAttr "small_shelf1SG.msg" "materialInfo8.sg";
 connectAttr "openPBR_shader9.msg" "materialInfo8.m";
 connectAttr ":defaultArnoldDenoiser.msg" ":defaultArnoldRenderOptions.imagers" -na
@@ -4902,10 +6060,4000 @@ connectAttr ":defaultArnoldDisplayDriver.msg" ":defaultArnoldRenderOptions.drive
 connectAttr ":defaultArnoldFilter.msg" ":defaultArnoldRenderOptions.filt";
 connectAttr ":defaultArnoldDriver.msg" ":defaultArnoldRenderOptions.drvr";
 connectAttr "openPBR_shader10.oc" "Cell_itemsSG.ss";
-connectAttr "pillowShape.iog" "Cell_itemsSG.dsm" -na;
 connectAttr "Cell_itemsSG.msg" "materialInfo9.sg";
 connectAttr "openPBR_shader10.msg" "materialInfo9.m";
 connectAttr "openPBR_shader10.msg" "materialInfo9.t" -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file1.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file1.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file1.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file1.ws";
+connectAttr "place2dTexture1.o" "file1.uv";
+connectAttr "place2dTexture1.ofs" "file1.fs";
+connectAttr "place2dTexture1.c" "file1.c";
+connectAttr "place2dTexture1.tf" "file1.tf";
+connectAttr "place2dTexture1.rf" "file1.rf";
+connectAttr "place2dTexture1.mu" "file1.mu";
+connectAttr "place2dTexture1.mv" "file1.mv";
+connectAttr "place2dTexture1.s" "file1.s";
+connectAttr "place2dTexture1.wu" "file1.wu";
+connectAttr "place2dTexture1.wv" "file1.wv";
+connectAttr "place2dTexture1.re" "file1.re";
+connectAttr "place2dTexture1.of" "file1.of";
+connectAttr "place2dTexture1.r" "file1.ro";
+connectAttr "place2dTexture1.n" "file1.n";
+connectAttr "place2dTexture1.vt1" "file1.vt1";
+connectAttr "place2dTexture1.vt2" "file1.vt2";
+connectAttr "place2dTexture1.vt3" "file1.vt3";
+connectAttr "place2dTexture1.vc1" "file1.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file2.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file2.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file2.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file2.ws";
+connectAttr "place2dTexture1.o" "file2.uv";
+connectAttr "place2dTexture1.ofs" "file2.fs";
+connectAttr "place2dTexture1.c" "file2.c";
+connectAttr "place2dTexture1.tf" "file2.tf";
+connectAttr "place2dTexture1.rf" "file2.rf";
+connectAttr "place2dTexture1.mu" "file2.mu";
+connectAttr "place2dTexture1.mv" "file2.mv";
+connectAttr "place2dTexture1.s" "file2.s";
+connectAttr "place2dTexture1.wu" "file2.wu";
+connectAttr "place2dTexture1.wv" "file2.wv";
+connectAttr "place2dTexture1.re" "file2.re";
+connectAttr "place2dTexture1.of" "file2.of";
+connectAttr "place2dTexture1.r" "file2.ro";
+connectAttr "place2dTexture1.n" "file2.n";
+connectAttr "place2dTexture1.vt1" "file2.vt1";
+connectAttr "place2dTexture1.vt2" "file2.vt2";
+connectAttr "place2dTexture1.vt3" "file2.vt3";
+connectAttr "place2dTexture1.vc1" "file2.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file3.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file3.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file3.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file3.ws";
+connectAttr "place2dTexture1.o" "file3.uv";
+connectAttr "place2dTexture1.ofs" "file3.fs";
+connectAttr "place2dTexture1.c" "file3.c";
+connectAttr "place2dTexture1.tf" "file3.tf";
+connectAttr "place2dTexture1.rf" "file3.rf";
+connectAttr "place2dTexture1.mu" "file3.mu";
+connectAttr "place2dTexture1.mv" "file3.mv";
+connectAttr "place2dTexture1.s" "file3.s";
+connectAttr "place2dTexture1.wu" "file3.wu";
+connectAttr "place2dTexture1.wv" "file3.wv";
+connectAttr "place2dTexture1.re" "file3.re";
+connectAttr "place2dTexture1.of" "file3.of";
+connectAttr "place2dTexture1.r" "file3.ro";
+connectAttr "place2dTexture1.n" "file3.n";
+connectAttr "place2dTexture1.vt1" "file3.vt1";
+connectAttr "place2dTexture1.vt2" "file3.vt2";
+connectAttr "place2dTexture1.vt3" "file3.vt3";
+connectAttr "place2dTexture1.vc1" "file3.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file4.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file4.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file4.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file4.ws";
+connectAttr "place2dTexture1.o" "file4.uv";
+connectAttr "place2dTexture1.ofs" "file4.fs";
+connectAttr "place2dTexture1.c" "file4.c";
+connectAttr "place2dTexture1.tf" "file4.tf";
+connectAttr "place2dTexture1.rf" "file4.rf";
+connectAttr "place2dTexture1.mu" "file4.mu";
+connectAttr "place2dTexture1.mv" "file4.mv";
+connectAttr "place2dTexture1.s" "file4.s";
+connectAttr "place2dTexture1.wu" "file4.wu";
+connectAttr "place2dTexture1.wv" "file4.wv";
+connectAttr "place2dTexture1.re" "file4.re";
+connectAttr "place2dTexture1.of" "file4.of";
+connectAttr "place2dTexture1.r" "file4.ro";
+connectAttr "place2dTexture1.n" "file4.n";
+connectAttr "place2dTexture1.vt1" "file4.vt1";
+connectAttr "place2dTexture1.vt2" "file4.vt2";
+connectAttr "place2dTexture1.vt3" "file4.vt3";
+connectAttr "place2dTexture1.vc1" "file4.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file5.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file5.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file5.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file5.ws";
+connectAttr "place2dTexture1.o" "file5.uv";
+connectAttr "place2dTexture1.ofs" "file5.fs";
+connectAttr "place2dTexture1.c" "file5.c";
+connectAttr "place2dTexture1.tf" "file5.tf";
+connectAttr "place2dTexture1.rf" "file5.rf";
+connectAttr "place2dTexture1.mu" "file5.mu";
+connectAttr "place2dTexture1.mv" "file5.mv";
+connectAttr "place2dTexture1.s" "file5.s";
+connectAttr "place2dTexture1.wu" "file5.wu";
+connectAttr "place2dTexture1.wv" "file5.wv";
+connectAttr "place2dTexture1.re" "file5.re";
+connectAttr "place2dTexture1.of" "file5.of";
+connectAttr "place2dTexture1.r" "file5.ro";
+connectAttr "place2dTexture1.n" "file5.n";
+connectAttr "place2dTexture1.vt1" "file5.vt1";
+connectAttr "place2dTexture1.vt2" "file5.vt2";
+connectAttr "place2dTexture1.vt3" "file5.vt3";
+connectAttr "place2dTexture1.vc1" "file5.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file6.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file6.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file6.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file6.ws";
+connectAttr "place2dTexture1.o" "file6.uv";
+connectAttr "place2dTexture1.ofs" "file6.fs";
+connectAttr "place2dTexture1.c" "file6.c";
+connectAttr "place2dTexture1.tf" "file6.tf";
+connectAttr "place2dTexture1.rf" "file6.rf";
+connectAttr "place2dTexture1.mu" "file6.mu";
+connectAttr "place2dTexture1.mv" "file6.mv";
+connectAttr "place2dTexture1.s" "file6.s";
+connectAttr "place2dTexture1.wu" "file6.wu";
+connectAttr "place2dTexture1.wv" "file6.wv";
+connectAttr "place2dTexture1.re" "file6.re";
+connectAttr "place2dTexture1.of" "file6.of";
+connectAttr "place2dTexture1.r" "file6.ro";
+connectAttr "place2dTexture1.n" "file6.n";
+connectAttr "place2dTexture1.vt1" "file6.vt1";
+connectAttr "place2dTexture1.vt2" "file6.vt2";
+connectAttr "place2dTexture1.vt3" "file6.vt3";
+connectAttr "place2dTexture1.vc1" "file6.vc1";
+connectAttr "file1.oc" "aiMultiply1.input1";
+connectAttr "file5.oa" "bump2d1.bv";
+connectAttr "clock.oc" "standardSurface2SG.ss";
+connectAttr "standardSurface2SG.msg" "materialInfo10.sg";
+connectAttr "clock.msg" "materialInfo10.m";
+connectAttr ":defaultColorMgtGlobals.cme" "file7.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file7.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file7.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file7.ws";
+connectAttr "place2dTexture2.o" "file7.uv";
+connectAttr "place2dTexture2.ofs" "file7.fs";
+connectAttr "place2dTexture2.c" "file7.c";
+connectAttr "place2dTexture2.tf" "file7.tf";
+connectAttr "place2dTexture2.rf" "file7.rf";
+connectAttr "place2dTexture2.mu" "file7.mu";
+connectAttr "place2dTexture2.mv" "file7.mv";
+connectAttr "place2dTexture2.s" "file7.s";
+connectAttr "place2dTexture2.wu" "file7.wu";
+connectAttr "place2dTexture2.wv" "file7.wv";
+connectAttr "place2dTexture2.re" "file7.re";
+connectAttr "place2dTexture2.of" "file7.of";
+connectAttr "place2dTexture2.r" "file7.ro";
+connectAttr "place2dTexture2.n" "file7.n";
+connectAttr "place2dTexture2.vt1" "file7.vt1";
+connectAttr "place2dTexture2.vt2" "file7.vt2";
+connectAttr "place2dTexture2.vt3" "file7.vt3";
+connectAttr "place2dTexture2.vc1" "file7.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file8.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file8.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file8.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file8.ws";
+connectAttr "place2dTexture2.o" "file8.uv";
+connectAttr "place2dTexture2.ofs" "file8.fs";
+connectAttr "place2dTexture2.c" "file8.c";
+connectAttr "place2dTexture2.tf" "file8.tf";
+connectAttr "place2dTexture2.rf" "file8.rf";
+connectAttr "place2dTexture2.mu" "file8.mu";
+connectAttr "place2dTexture2.mv" "file8.mv";
+connectAttr "place2dTexture2.s" "file8.s";
+connectAttr "place2dTexture2.wu" "file8.wu";
+connectAttr "place2dTexture2.wv" "file8.wv";
+connectAttr "place2dTexture2.re" "file8.re";
+connectAttr "place2dTexture2.of" "file8.of";
+connectAttr "place2dTexture2.r" "file8.ro";
+connectAttr "place2dTexture2.n" "file8.n";
+connectAttr "place2dTexture2.vt1" "file8.vt1";
+connectAttr "place2dTexture2.vt2" "file8.vt2";
+connectAttr "place2dTexture2.vt3" "file8.vt3";
+connectAttr "place2dTexture2.vc1" "file8.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file9.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file9.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file9.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file9.ws";
+connectAttr "place2dTexture2.o" "file9.uv";
+connectAttr "place2dTexture2.ofs" "file9.fs";
+connectAttr "place2dTexture2.c" "file9.c";
+connectAttr "place2dTexture2.tf" "file9.tf";
+connectAttr "place2dTexture2.rf" "file9.rf";
+connectAttr "place2dTexture2.mu" "file9.mu";
+connectAttr "place2dTexture2.mv" "file9.mv";
+connectAttr "place2dTexture2.s" "file9.s";
+connectAttr "place2dTexture2.wu" "file9.wu";
+connectAttr "place2dTexture2.wv" "file9.wv";
+connectAttr "place2dTexture2.re" "file9.re";
+connectAttr "place2dTexture2.of" "file9.of";
+connectAttr "place2dTexture2.r" "file9.ro";
+connectAttr "place2dTexture2.n" "file9.n";
+connectAttr "place2dTexture2.vt1" "file9.vt1";
+connectAttr "place2dTexture2.vt2" "file9.vt2";
+connectAttr "place2dTexture2.vt3" "file9.vt3";
+connectAttr "place2dTexture2.vc1" "file9.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file10.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file10.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file10.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file10.ws";
+connectAttr "place2dTexture2.o" "file10.uv";
+connectAttr "place2dTexture2.ofs" "file10.fs";
+connectAttr "place2dTexture2.c" "file10.c";
+connectAttr "place2dTexture2.tf" "file10.tf";
+connectAttr "place2dTexture2.rf" "file10.rf";
+connectAttr "place2dTexture2.mu" "file10.mu";
+connectAttr "place2dTexture2.mv" "file10.mv";
+connectAttr "place2dTexture2.s" "file10.s";
+connectAttr "place2dTexture2.wu" "file10.wu";
+connectAttr "place2dTexture2.wv" "file10.wv";
+connectAttr "place2dTexture2.re" "file10.re";
+connectAttr "place2dTexture2.of" "file10.of";
+connectAttr "place2dTexture2.r" "file10.ro";
+connectAttr "place2dTexture2.n" "file10.n";
+connectAttr "place2dTexture2.vt1" "file10.vt1";
+connectAttr "place2dTexture2.vt2" "file10.vt2";
+connectAttr "place2dTexture2.vt3" "file10.vt3";
+connectAttr "place2dTexture2.vc1" "file10.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file11.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file11.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file11.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file11.ws";
+connectAttr "place2dTexture2.o" "file11.uv";
+connectAttr "place2dTexture2.ofs" "file11.fs";
+connectAttr "place2dTexture2.c" "file11.c";
+connectAttr "place2dTexture2.tf" "file11.tf";
+connectAttr "place2dTexture2.rf" "file11.rf";
+connectAttr "place2dTexture2.mu" "file11.mu";
+connectAttr "place2dTexture2.mv" "file11.mv";
+connectAttr "place2dTexture2.s" "file11.s";
+connectAttr "place2dTexture2.wu" "file11.wu";
+connectAttr "place2dTexture2.wv" "file11.wv";
+connectAttr "place2dTexture2.re" "file11.re";
+connectAttr "place2dTexture2.of" "file11.of";
+connectAttr "place2dTexture2.r" "file11.ro";
+connectAttr "place2dTexture2.n" "file11.n";
+connectAttr "place2dTexture2.vt1" "file11.vt1";
+connectAttr "place2dTexture2.vt2" "file11.vt2";
+connectAttr "place2dTexture2.vt3" "file11.vt3";
+connectAttr "place2dTexture2.vc1" "file11.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file12.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file12.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file12.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file12.ws";
+connectAttr "place2dTexture2.o" "file12.uv";
+connectAttr "place2dTexture2.ofs" "file12.fs";
+connectAttr "place2dTexture2.c" "file12.c";
+connectAttr "place2dTexture2.tf" "file12.tf";
+connectAttr "place2dTexture2.rf" "file12.rf";
+connectAttr "place2dTexture2.mu" "file12.mu";
+connectAttr "place2dTexture2.mv" "file12.mv";
+connectAttr "place2dTexture2.s" "file12.s";
+connectAttr "place2dTexture2.wu" "file12.wu";
+connectAttr "place2dTexture2.wv" "file12.wv";
+connectAttr "place2dTexture2.re" "file12.re";
+connectAttr "place2dTexture2.of" "file12.of";
+connectAttr "place2dTexture2.r" "file12.ro";
+connectAttr "place2dTexture2.n" "file12.n";
+connectAttr "place2dTexture2.vt1" "file12.vt1";
+connectAttr "place2dTexture2.vt2" "file12.vt2";
+connectAttr "place2dTexture2.vt3" "file12.vt3";
+connectAttr "place2dTexture2.vc1" "file12.vc1";
+connectAttr "file7.oc" "aiMultiply2.input1";
+connectAttr "aiMultiply2.out" "aiStandardSurface1.base_color";
+connectAttr "file8.oc" "aiStandardSurface1.emission_color";
+connectAttr "file10.oa" "aiStandardSurface1.metalness";
+connectAttr "bump2d2.o" "aiStandardSurface1.n";
+connectAttr "file12.oa" "aiStandardSurface1.specular_roughness";
+connectAttr "aiStandardSurface1.out" "set1.ss";
+connectAttr "displacementShader1.d" "set1.ds";
+connectAttr "set1.msg" "materialInfo11.sg";
+connectAttr "aiStandardSurface1.msg" "materialInfo11.m";
+connectAttr "aiStandardSurface1.msg" "materialInfo11.t" -na;
+connectAttr "file9.oa" "displacementShader1.d";
+connectAttr "file11.oa" "bump2d2.bv";
+connectAttr "standardSurface3.oc" "standardSurface3SG.ss";
+connectAttr "standardSurface3SG.msg" "materialInfo12.sg";
+connectAttr "standardSurface3.msg" "materialInfo12.m";
+connectAttr "file_2610_clock_openPBR_shader1_BaseColor_1.oc" "final_clock.bc";
+connectAttr "file_2610_clock_openPBR_shader1_Metallic_1.oa" "final_clock.m";
+connectAttr "file_2610_clock_openPBR_shader1_Roughness_1.oa" "final_clock.sr";
+connectAttr "aiNormalMap1.out" "final_clock.n";
+connectAttr "final_clock.oc" "clock3.ss";
+connectAttr "clock1Shape.iog" "clock3.dsm" -na;
+connectAttr "displacementShader2.d" "clock3.ds";
+connectAttr "clock3.msg" "materialInfo13.sg";
+connectAttr "final_clock.msg" "materialInfo13.m";
+connectAttr "file_2610_clock_openPBR_shader1_BaseColor_1.msg" "materialInfo13.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_clock_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_clock_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_clock_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_clock_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture3.c" "file_2610_clock_openPBR_shader1_BaseColor_1.c";
+connectAttr "place2dTexture3.tf" "file_2610_clock_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture3.rf" "file_2610_clock_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture3.mu" "file_2610_clock_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture3.mv" "file_2610_clock_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture3.s" "file_2610_clock_openPBR_shader1_BaseColor_1.s";
+connectAttr "place2dTexture3.wu" "file_2610_clock_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture3.wv" "file_2610_clock_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture3.re" "file_2610_clock_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture3.of" "file_2610_clock_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture3.r" "file_2610_clock_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture3.n" "file_2610_clock_openPBR_shader1_BaseColor_1.n";
+connectAttr "place2dTexture3.vt1" "file_2610_clock_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture3.vt2" "file_2610_clock_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture3.vt3" "file_2610_clock_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture3.vc1" "file_2610_clock_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture3.o" "file_2610_clock_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture3.ofs" "file_2610_clock_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_clock_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_clock_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_clock_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_clock_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture5.c" "file_2610_clock_openPBR_shader1_Height_1.c";
+connectAttr "place2dTexture5.tf" "file_2610_clock_openPBR_shader1_Height_1.tf";
+connectAttr "place2dTexture5.rf" "file_2610_clock_openPBR_shader1_Height_1.rf";
+connectAttr "place2dTexture5.mu" "file_2610_clock_openPBR_shader1_Height_1.mu";
+connectAttr "place2dTexture5.mv" "file_2610_clock_openPBR_shader1_Height_1.mv";
+connectAttr "place2dTexture5.s" "file_2610_clock_openPBR_shader1_Height_1.s";
+connectAttr "place2dTexture5.wu" "file_2610_clock_openPBR_shader1_Height_1.wu";
+connectAttr "place2dTexture5.wv" "file_2610_clock_openPBR_shader1_Height_1.wv";
+connectAttr "place2dTexture5.re" "file_2610_clock_openPBR_shader1_Height_1.re";
+connectAttr "place2dTexture5.of" "file_2610_clock_openPBR_shader1_Height_1.of";
+connectAttr "place2dTexture5.r" "file_2610_clock_openPBR_shader1_Height_1.ro";
+connectAttr "place2dTexture5.n" "file_2610_clock_openPBR_shader1_Height_1.n";
+connectAttr "place2dTexture5.vt1" "file_2610_clock_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture5.vt2" "file_2610_clock_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture5.vt3" "file_2610_clock_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture5.vc1" "file_2610_clock_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture5.o" "file_2610_clock_openPBR_shader1_Height_1.uv";
+connectAttr "place2dTexture5.ofs" "file_2610_clock_openPBR_shader1_Height_1.fs";
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_clock_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_clock_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_clock_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_clock_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture6.c" "file_2610_clock_openPBR_shader1_Metallic_1.c";
+connectAttr "place2dTexture6.tf" "file_2610_clock_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture6.rf" "file_2610_clock_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture6.mu" "file_2610_clock_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture6.mv" "file_2610_clock_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture6.s" "file_2610_clock_openPBR_shader1_Metallic_1.s";
+connectAttr "place2dTexture6.wu" "file_2610_clock_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture6.wv" "file_2610_clock_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture6.re" "file_2610_clock_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture6.of" "file_2610_clock_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture6.r" "file_2610_clock_openPBR_shader1_Metallic_1.ro";
+connectAttr "place2dTexture6.n" "file_2610_clock_openPBR_shader1_Metallic_1.n";
+connectAttr "place2dTexture6.vt1" "file_2610_clock_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture6.vt2" "file_2610_clock_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture6.vt3" "file_2610_clock_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture6.vc1" "file_2610_clock_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture6.o" "file_2610_clock_openPBR_shader1_Metallic_1.uv";
+connectAttr "place2dTexture6.ofs" "file_2610_clock_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_clock_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_clock_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_clock_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_clock_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture7.c" "file_2610_clock_openPBR_shader1_Normal_1.c";
+connectAttr "place2dTexture7.tf" "file_2610_clock_openPBR_shader1_Normal_1.tf";
+connectAttr "place2dTexture7.rf" "file_2610_clock_openPBR_shader1_Normal_1.rf";
+connectAttr "place2dTexture7.mu" "file_2610_clock_openPBR_shader1_Normal_1.mu";
+connectAttr "place2dTexture7.mv" "file_2610_clock_openPBR_shader1_Normal_1.mv";
+connectAttr "place2dTexture7.s" "file_2610_clock_openPBR_shader1_Normal_1.s";
+connectAttr "place2dTexture7.wu" "file_2610_clock_openPBR_shader1_Normal_1.wu";
+connectAttr "place2dTexture7.wv" "file_2610_clock_openPBR_shader1_Normal_1.wv";
+connectAttr "place2dTexture7.re" "file_2610_clock_openPBR_shader1_Normal_1.re";
+connectAttr "place2dTexture7.of" "file_2610_clock_openPBR_shader1_Normal_1.of";
+connectAttr "place2dTexture7.r" "file_2610_clock_openPBR_shader1_Normal_1.ro";
+connectAttr "place2dTexture7.n" "file_2610_clock_openPBR_shader1_Normal_1.n";
+connectAttr "place2dTexture7.vt1" "file_2610_clock_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture7.vt2" "file_2610_clock_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture7.vt3" "file_2610_clock_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture7.vc1" "file_2610_clock_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture7.o" "file_2610_clock_openPBR_shader1_Normal_1.uv";
+connectAttr "place2dTexture7.ofs" "file_2610_clock_openPBR_shader1_Normal_1.fs";
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_clock_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_clock_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_clock_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_clock_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture8.c" "file_2610_clock_openPBR_shader1_Roughness_1.c";
+connectAttr "place2dTexture8.tf" "file_2610_clock_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture8.rf" "file_2610_clock_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture8.mu" "file_2610_clock_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture8.mv" "file_2610_clock_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture8.s" "file_2610_clock_openPBR_shader1_Roughness_1.s";
+connectAttr "place2dTexture8.wu" "file_2610_clock_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture8.wv" "file_2610_clock_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture8.re" "file_2610_clock_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture8.of" "file_2610_clock_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture8.r" "file_2610_clock_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture8.n" "file_2610_clock_openPBR_shader1_Roughness_1.n";
+connectAttr "place2dTexture8.vt1" "file_2610_clock_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture8.vt2" "file_2610_clock_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture8.vt3" "file_2610_clock_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture8.vc1" "file_2610_clock_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture8.o" "file_2610_clock_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture8.ofs" "file_2610_clock_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr "file_2610_clock_openPBR_shader1_Normal_1.oc" "aiNormalMap1.input";
+connectAttr "file_2610_clock_openPBR_shader1_Height_1.oa" "displacementShader2.d"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file13.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file13.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file13.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file13.ws";
+connectAttr "place2dTexture9.o" "file13.uv";
+connectAttr "place2dTexture9.ofs" "file13.fs";
+connectAttr "place2dTexture9.c" "file13.c";
+connectAttr "place2dTexture9.tf" "file13.tf";
+connectAttr "place2dTexture9.rf" "file13.rf";
+connectAttr "place2dTexture9.mu" "file13.mu";
+connectAttr "place2dTexture9.mv" "file13.mv";
+connectAttr "place2dTexture9.s" "file13.s";
+connectAttr "place2dTexture9.wu" "file13.wu";
+connectAttr "place2dTexture9.wv" "file13.wv";
+connectAttr "place2dTexture9.re" "file13.re";
+connectAttr "place2dTexture9.of" "file13.of";
+connectAttr "place2dTexture9.r" "file13.ro";
+connectAttr "place2dTexture9.n" "file13.n";
+connectAttr "place2dTexture9.vt1" "file13.vt1";
+connectAttr "place2dTexture9.vt2" "file13.vt2";
+connectAttr "place2dTexture9.vt3" "file13.vt3";
+connectAttr "place2dTexture9.vc1" "file13.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file14.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file14.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file14.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file14.ws";
+connectAttr "place2dTexture9.o" "file14.uv";
+connectAttr "place2dTexture9.ofs" "file14.fs";
+connectAttr "place2dTexture9.c" "file14.c";
+connectAttr "place2dTexture9.tf" "file14.tf";
+connectAttr "place2dTexture9.rf" "file14.rf";
+connectAttr "place2dTexture9.mu" "file14.mu";
+connectAttr "place2dTexture9.mv" "file14.mv";
+connectAttr "place2dTexture9.s" "file14.s";
+connectAttr "place2dTexture9.wu" "file14.wu";
+connectAttr "place2dTexture9.wv" "file14.wv";
+connectAttr "place2dTexture9.re" "file14.re";
+connectAttr "place2dTexture9.of" "file14.of";
+connectAttr "place2dTexture9.r" "file14.ro";
+connectAttr "place2dTexture9.n" "file14.n";
+connectAttr "place2dTexture9.vt1" "file14.vt1";
+connectAttr "place2dTexture9.vt2" "file14.vt2";
+connectAttr "place2dTexture9.vt3" "file14.vt3";
+connectAttr "place2dTexture9.vc1" "file14.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file15.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file15.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file15.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file15.ws";
+connectAttr "place2dTexture9.o" "file15.uv";
+connectAttr "place2dTexture9.ofs" "file15.fs";
+connectAttr "place2dTexture9.c" "file15.c";
+connectAttr "place2dTexture9.tf" "file15.tf";
+connectAttr "place2dTexture9.rf" "file15.rf";
+connectAttr "place2dTexture9.mu" "file15.mu";
+connectAttr "place2dTexture9.mv" "file15.mv";
+connectAttr "place2dTexture9.s" "file15.s";
+connectAttr "place2dTexture9.wu" "file15.wu";
+connectAttr "place2dTexture9.wv" "file15.wv";
+connectAttr "place2dTexture9.re" "file15.re";
+connectAttr "place2dTexture9.of" "file15.of";
+connectAttr "place2dTexture9.r" "file15.ro";
+connectAttr "place2dTexture9.n" "file15.n";
+connectAttr "place2dTexture9.vt1" "file15.vt1";
+connectAttr "place2dTexture9.vt2" "file15.vt2";
+connectAttr "place2dTexture9.vt3" "file15.vt3";
+connectAttr "place2dTexture9.vc1" "file15.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file16.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file16.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file16.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file16.ws";
+connectAttr "place2dTexture9.o" "file16.uv";
+connectAttr "place2dTexture9.ofs" "file16.fs";
+connectAttr "place2dTexture9.c" "file16.c";
+connectAttr "place2dTexture9.tf" "file16.tf";
+connectAttr "place2dTexture9.rf" "file16.rf";
+connectAttr "place2dTexture9.mu" "file16.mu";
+connectAttr "place2dTexture9.mv" "file16.mv";
+connectAttr "place2dTexture9.s" "file16.s";
+connectAttr "place2dTexture9.wu" "file16.wu";
+connectAttr "place2dTexture9.wv" "file16.wv";
+connectAttr "place2dTexture9.re" "file16.re";
+connectAttr "place2dTexture9.of" "file16.of";
+connectAttr "place2dTexture9.r" "file16.ro";
+connectAttr "place2dTexture9.n" "file16.n";
+connectAttr "place2dTexture9.vt1" "file16.vt1";
+connectAttr "place2dTexture9.vt2" "file16.vt2";
+connectAttr "place2dTexture9.vt3" "file16.vt3";
+connectAttr "place2dTexture9.vc1" "file16.vc1";
+connectAttr ":defaultColorMgtGlobals.cme" "file17.cme";
+connectAttr ":defaultColorMgtGlobals.cfe" "file17.cmcf";
+connectAttr ":defaultColorMgtGlobals.cfp" "file17.cmcp";
+connectAttr ":defaultColorMgtGlobals.wsn" "file17.ws";
+connectAttr "place2dTexture9.o" "file17.uv";
+connectAttr "place2dTexture9.ofs" "file17.fs";
+connectAttr "place2dTexture9.c" "file17.c";
+connectAttr "place2dTexture9.tf" "file17.tf";
+connectAttr "place2dTexture9.rf" "file17.rf";
+connectAttr "place2dTexture9.mu" "file17.mu";
+connectAttr "place2dTexture9.mv" "file17.mv";
+connectAttr "place2dTexture9.s" "file17.s";
+connectAttr "place2dTexture9.wu" "file17.wu";
+connectAttr "place2dTexture9.wv" "file17.wv";
+connectAttr "place2dTexture9.re" "file17.re";
+connectAttr "place2dTexture9.of" "file17.of";
+connectAttr "place2dTexture9.r" "file17.ro";
+connectAttr "place2dTexture9.n" "file17.n";
+connectAttr "place2dTexture9.vt1" "file17.vt1";
+connectAttr "place2dTexture9.vt2" "file17.vt2";
+connectAttr "place2dTexture9.vt3" "file17.vt3";
+connectAttr "place2dTexture9.vc1" "file17.vc1";
+connectAttr "file13.oc" "multiplyDivide1.i1";
+connectAttr "multiplyDivide1.o" "standardSurface4.bc";
+connectAttr "file15.oa" "standardSurface4.m";
+connectAttr "bump2d3.o" "standardSurface4.n";
+connectAttr "file17.oa" "standardSurface4.sr";
+connectAttr "standardSurface4.oc" "set2.ss";
+connectAttr "displacementShader3.d" "set2.ds";
+connectAttr "set2.msg" "materialInfo14.sg";
+connectAttr "standardSurface4.msg" "materialInfo14.m";
+connectAttr "multiplyDivide1.msg" "materialInfo14.t" -na;
+connectAttr "file14.oa" "displacementShader3.d";
+connectAttr "file16.oa" "bump2d3.bv";
+connectAttr "new_better_clock.oc" "standardSurface5SG.ss";
+connectAttr "standardSurface5SG.msg" "materialInfo15.sg";
+connectAttr "new_better_clock.msg" "materialInfo15.m";
+connectAttr "bed1.oc" "standardSurface6SG.ss";
+connectAttr "standardSurface6SG.msg" "materialInfo16.sg";
+connectAttr "bed1.msg" "materialInfo16.m";
+connectAttr "standardSurface7.oc" "standardSurface7SG.ss";
+connectAttr "standardSurface7SG.msg" "materialInfo17.sg";
+connectAttr "standardSurface7.msg" "materialInfo17.m";
+connectAttr "file_2610_bed_openPBR_shader1_BaseColor_1.oc" "final_bed.bc";
+connectAttr "file_2610_bed_openPBR_shader1_Metallic_1.oa" "final_bed.m";
+connectAttr "file_2610_bed_openPBR_shader1_Roughness_1.oa" "final_bed.sr";
+connectAttr "aiNormalMap2.out" "final_bed.n";
+connectAttr "final_bed.oc" "standardSurface8SG.ss";
+connectAttr "bedShape.iog" "standardSurface8SG.dsm" -na;
+connectAttr "displacementShader4.d" "standardSurface8SG.ds";
+connectAttr "standardSurface8SG.msg" "materialInfo18.sg";
+connectAttr "final_bed.msg" "materialInfo18.m";
+connectAttr "file_2610_bed_openPBR_shader1_BaseColor_1.msg" "materialInfo18.t" -na
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_bed_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_bed_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_bed_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_bed_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture10.c" "file_2610_bed_openPBR_shader1_Metallic_1.c";
+connectAttr "place2dTexture10.tf" "file_2610_bed_openPBR_shader1_Metallic_1.tf";
+connectAttr "place2dTexture10.rf" "file_2610_bed_openPBR_shader1_Metallic_1.rf";
+connectAttr "place2dTexture10.mu" "file_2610_bed_openPBR_shader1_Metallic_1.mu";
+connectAttr "place2dTexture10.mv" "file_2610_bed_openPBR_shader1_Metallic_1.mv";
+connectAttr "place2dTexture10.s" "file_2610_bed_openPBR_shader1_Metallic_1.s";
+connectAttr "place2dTexture10.wu" "file_2610_bed_openPBR_shader1_Metallic_1.wu";
+connectAttr "place2dTexture10.wv" "file_2610_bed_openPBR_shader1_Metallic_1.wv";
+connectAttr "place2dTexture10.re" "file_2610_bed_openPBR_shader1_Metallic_1.re";
+connectAttr "place2dTexture10.of" "file_2610_bed_openPBR_shader1_Metallic_1.of";
+connectAttr "place2dTexture10.r" "file_2610_bed_openPBR_shader1_Metallic_1.ro";
+connectAttr "place2dTexture10.n" "file_2610_bed_openPBR_shader1_Metallic_1.n";
+connectAttr "place2dTexture10.vt1" "file_2610_bed_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture10.vt2" "file_2610_bed_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture10.vt3" "file_2610_bed_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture10.vc1" "file_2610_bed_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture10.o" "file_2610_bed_openPBR_shader1_Metallic_1.uv";
+connectAttr "place2dTexture10.ofs" "file_2610_bed_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_bed_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_bed_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_bed_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_bed_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture11.c" "file_2610_bed_openPBR_shader1_Normal_1.c";
+connectAttr "place2dTexture11.tf" "file_2610_bed_openPBR_shader1_Normal_1.tf";
+connectAttr "place2dTexture11.rf" "file_2610_bed_openPBR_shader1_Normal_1.rf";
+connectAttr "place2dTexture11.mu" "file_2610_bed_openPBR_shader1_Normal_1.mu";
+connectAttr "place2dTexture11.mv" "file_2610_bed_openPBR_shader1_Normal_1.mv";
+connectAttr "place2dTexture11.s" "file_2610_bed_openPBR_shader1_Normal_1.s";
+connectAttr "place2dTexture11.wu" "file_2610_bed_openPBR_shader1_Normal_1.wu";
+connectAttr "place2dTexture11.wv" "file_2610_bed_openPBR_shader1_Normal_1.wv";
+connectAttr "place2dTexture11.re" "file_2610_bed_openPBR_shader1_Normal_1.re";
+connectAttr "place2dTexture11.of" "file_2610_bed_openPBR_shader1_Normal_1.of";
+connectAttr "place2dTexture11.r" "file_2610_bed_openPBR_shader1_Normal_1.ro";
+connectAttr "place2dTexture11.n" "file_2610_bed_openPBR_shader1_Normal_1.n";
+connectAttr "place2dTexture11.vt1" "file_2610_bed_openPBR_shader1_Normal_1.vt1";
+connectAttr "place2dTexture11.vt2" "file_2610_bed_openPBR_shader1_Normal_1.vt2";
+connectAttr "place2dTexture11.vt3" "file_2610_bed_openPBR_shader1_Normal_1.vt3";
+connectAttr "place2dTexture11.vc1" "file_2610_bed_openPBR_shader1_Normal_1.vc1";
+connectAttr "place2dTexture11.o" "file_2610_bed_openPBR_shader1_Normal_1.uv";
+connectAttr "place2dTexture11.ofs" "file_2610_bed_openPBR_shader1_Normal_1.fs";
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_bed_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_bed_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_bed_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_bed_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture12.c" "file_2610_bed_openPBR_shader1_Roughness_1.c";
+connectAttr "place2dTexture12.tf" "file_2610_bed_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture12.rf" "file_2610_bed_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture12.mu" "file_2610_bed_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture12.mv" "file_2610_bed_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture12.s" "file_2610_bed_openPBR_shader1_Roughness_1.s";
+connectAttr "place2dTexture12.wu" "file_2610_bed_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture12.wv" "file_2610_bed_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture12.re" "file_2610_bed_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture12.of" "file_2610_bed_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture12.r" "file_2610_bed_openPBR_shader1_Roughness_1.ro";
+connectAttr "place2dTexture12.n" "file_2610_bed_openPBR_shader1_Roughness_1.n";
+connectAttr "place2dTexture12.vt1" "file_2610_bed_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture12.vt2" "file_2610_bed_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture12.vt3" "file_2610_bed_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture12.vc1" "file_2610_bed_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture12.o" "file_2610_bed_openPBR_shader1_Roughness_1.uv";
+connectAttr "place2dTexture12.ofs" "file_2610_bed_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_bed_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_bed_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_bed_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_bed_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture13.c" "file_2610_bed_openPBR_shader1_BaseColor_1.c";
+connectAttr "place2dTexture13.tf" "file_2610_bed_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture13.rf" "file_2610_bed_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture13.mu" "file_2610_bed_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture13.mv" "file_2610_bed_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture13.s" "file_2610_bed_openPBR_shader1_BaseColor_1.s";
+connectAttr "place2dTexture13.wu" "file_2610_bed_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture13.wv" "file_2610_bed_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture13.re" "file_2610_bed_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture13.of" "file_2610_bed_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture13.r" "file_2610_bed_openPBR_shader1_BaseColor_1.ro";
+connectAttr "place2dTexture13.n" "file_2610_bed_openPBR_shader1_BaseColor_1.n";
+connectAttr "place2dTexture13.vt1" "file_2610_bed_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture13.vt2" "file_2610_bed_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture13.vt3" "file_2610_bed_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture13.vc1" "file_2610_bed_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture13.o" "file_2610_bed_openPBR_shader1_BaseColor_1.uv";
+connectAttr "place2dTexture13.ofs" "file_2610_bed_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_bed_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_bed_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_bed_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_bed_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture14.c" "file_2610_bed_openPBR_shader1_Height_1.c";
+connectAttr "place2dTexture14.tf" "file_2610_bed_openPBR_shader1_Height_1.tf";
+connectAttr "place2dTexture14.rf" "file_2610_bed_openPBR_shader1_Height_1.rf";
+connectAttr "place2dTexture14.mu" "file_2610_bed_openPBR_shader1_Height_1.mu";
+connectAttr "place2dTexture14.mv" "file_2610_bed_openPBR_shader1_Height_1.mv";
+connectAttr "place2dTexture14.s" "file_2610_bed_openPBR_shader1_Height_1.s";
+connectAttr "place2dTexture14.wu" "file_2610_bed_openPBR_shader1_Height_1.wu";
+connectAttr "place2dTexture14.wv" "file_2610_bed_openPBR_shader1_Height_1.wv";
+connectAttr "place2dTexture14.re" "file_2610_bed_openPBR_shader1_Height_1.re";
+connectAttr "place2dTexture14.of" "file_2610_bed_openPBR_shader1_Height_1.of";
+connectAttr "place2dTexture14.r" "file_2610_bed_openPBR_shader1_Height_1.ro";
+connectAttr "place2dTexture14.n" "file_2610_bed_openPBR_shader1_Height_1.n";
+connectAttr "place2dTexture14.vt1" "file_2610_bed_openPBR_shader1_Height_1.vt1";
+connectAttr "place2dTexture14.vt2" "file_2610_bed_openPBR_shader1_Height_1.vt2";
+connectAttr "place2dTexture14.vt3" "file_2610_bed_openPBR_shader1_Height_1.vt3";
+connectAttr "place2dTexture14.vc1" "file_2610_bed_openPBR_shader1_Height_1.vc1";
+connectAttr "place2dTexture14.o" "file_2610_bed_openPBR_shader1_Height_1.uv";
+connectAttr "place2dTexture14.ofs" "file_2610_bed_openPBR_shader1_Height_1.fs";
+connectAttr "file_2610_bed_openPBR_shader1_Normal_1.oc" "aiNormalMap2.input";
+connectAttr "file_2610_bed_openPBR_shader1_Height_1.oa" "displacementShader4.d";
+connectAttr "file_2610_pillow_openPBR_shader10_BaseColor_1.oc" "pillow1.bc";
+connectAttr "file_2610_pillow_openPBR_shader10_Metallic_1.oa" "pillow1.m";
+connectAttr "file_2610_pillow_openPBR_shader10_Roughness_1.oa" "pillow1.sr";
+connectAttr "aiNormalMap3.out" "pillow1.n";
+connectAttr "pillow1.oc" "standardSurface9SG.ss";
+connectAttr "pillowShape.iog" "standardSurface9SG.dsm" -na;
+connectAttr "displacementShader5.d" "standardSurface9SG.ds";
+connectAttr "standardSurface9SG.msg" "materialInfo19.sg";
+connectAttr "pillow1.msg" "materialInfo19.m";
+connectAttr "file_2610_pillow_openPBR_shader10_BaseColor_1.msg" "materialInfo19.t"
+		 -na;
+connectAttr "file_2610_pillow_openPBR_shader10_Normal_1.oc" "aiNormalMap3.input"
+		;
+connectAttr "file_2610_pillow_openPBR_shader10_Height_1.oa" "displacementShader5.d"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pillow_openPBR_shader10_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pillow_openPBR_shader10_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pillow_openPBR_shader10_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pillow_openPBR_shader10_Normal_1.ws"
+		;
+connectAttr "place2dTexture15.c" "file_2610_pillow_openPBR_shader10_Normal_1.c";
+connectAttr "place2dTexture15.tf" "file_2610_pillow_openPBR_shader10_Normal_1.tf"
+		;
+connectAttr "place2dTexture15.rf" "file_2610_pillow_openPBR_shader10_Normal_1.rf"
+		;
+connectAttr "place2dTexture15.mu" "file_2610_pillow_openPBR_shader10_Normal_1.mu"
+		;
+connectAttr "place2dTexture15.mv" "file_2610_pillow_openPBR_shader10_Normal_1.mv"
+		;
+connectAttr "place2dTexture15.s" "file_2610_pillow_openPBR_shader10_Normal_1.s";
+connectAttr "place2dTexture15.wu" "file_2610_pillow_openPBR_shader10_Normal_1.wu"
+		;
+connectAttr "place2dTexture15.wv" "file_2610_pillow_openPBR_shader10_Normal_1.wv"
+		;
+connectAttr "place2dTexture15.re" "file_2610_pillow_openPBR_shader10_Normal_1.re"
+		;
+connectAttr "place2dTexture15.of" "file_2610_pillow_openPBR_shader10_Normal_1.of"
+		;
+connectAttr "place2dTexture15.r" "file_2610_pillow_openPBR_shader10_Normal_1.ro"
+		;
+connectAttr "place2dTexture15.n" "file_2610_pillow_openPBR_shader10_Normal_1.n";
+connectAttr "place2dTexture15.vt1" "file_2610_pillow_openPBR_shader10_Normal_1.vt1"
+		;
+connectAttr "place2dTexture15.vt2" "file_2610_pillow_openPBR_shader10_Normal_1.vt2"
+		;
+connectAttr "place2dTexture15.vt3" "file_2610_pillow_openPBR_shader10_Normal_1.vt3"
+		;
+connectAttr "place2dTexture15.vc1" "file_2610_pillow_openPBR_shader10_Normal_1.vc1"
+		;
+connectAttr "place2dTexture15.o" "file_2610_pillow_openPBR_shader10_Normal_1.uv"
+		;
+connectAttr "place2dTexture15.ofs" "file_2610_pillow_openPBR_shader10_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pillow_openPBR_shader10_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pillow_openPBR_shader10_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pillow_openPBR_shader10_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pillow_openPBR_shader10_Roughness_1.ws"
+		;
+connectAttr "place2dTexture16.c" "file_2610_pillow_openPBR_shader10_Roughness_1.c"
+		;
+connectAttr "place2dTexture16.tf" "file_2610_pillow_openPBR_shader10_Roughness_1.tf"
+		;
+connectAttr "place2dTexture16.rf" "file_2610_pillow_openPBR_shader10_Roughness_1.rf"
+		;
+connectAttr "place2dTexture16.mu" "file_2610_pillow_openPBR_shader10_Roughness_1.mu"
+		;
+connectAttr "place2dTexture16.mv" "file_2610_pillow_openPBR_shader10_Roughness_1.mv"
+		;
+connectAttr "place2dTexture16.s" "file_2610_pillow_openPBR_shader10_Roughness_1.s"
+		;
+connectAttr "place2dTexture16.wu" "file_2610_pillow_openPBR_shader10_Roughness_1.wu"
+		;
+connectAttr "place2dTexture16.wv" "file_2610_pillow_openPBR_shader10_Roughness_1.wv"
+		;
+connectAttr "place2dTexture16.re" "file_2610_pillow_openPBR_shader10_Roughness_1.re"
+		;
+connectAttr "place2dTexture16.of" "file_2610_pillow_openPBR_shader10_Roughness_1.of"
+		;
+connectAttr "place2dTexture16.r" "file_2610_pillow_openPBR_shader10_Roughness_1.ro"
+		;
+connectAttr "place2dTexture16.n" "file_2610_pillow_openPBR_shader10_Roughness_1.n"
+		;
+connectAttr "place2dTexture16.vt1" "file_2610_pillow_openPBR_shader10_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture16.vt2" "file_2610_pillow_openPBR_shader10_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture16.vt3" "file_2610_pillow_openPBR_shader10_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture16.vc1" "file_2610_pillow_openPBR_shader10_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture16.o" "file_2610_pillow_openPBR_shader10_Roughness_1.uv"
+		;
+connectAttr "place2dTexture16.ofs" "file_2610_pillow_openPBR_shader10_Roughness_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pillow_openPBR_shader10_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pillow_openPBR_shader10_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pillow_openPBR_shader10_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pillow_openPBR_shader10_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture17.c" "file_2610_pillow_openPBR_shader10_BaseColor_1.c"
+		;
+connectAttr "place2dTexture17.tf" "file_2610_pillow_openPBR_shader10_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture17.rf" "file_2610_pillow_openPBR_shader10_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture17.mu" "file_2610_pillow_openPBR_shader10_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture17.mv" "file_2610_pillow_openPBR_shader10_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture17.s" "file_2610_pillow_openPBR_shader10_BaseColor_1.s"
+		;
+connectAttr "place2dTexture17.wu" "file_2610_pillow_openPBR_shader10_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture17.wv" "file_2610_pillow_openPBR_shader10_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture17.re" "file_2610_pillow_openPBR_shader10_BaseColor_1.re"
+		;
+connectAttr "place2dTexture17.of" "file_2610_pillow_openPBR_shader10_BaseColor_1.of"
+		;
+connectAttr "place2dTexture17.r" "file_2610_pillow_openPBR_shader10_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture17.n" "file_2610_pillow_openPBR_shader10_BaseColor_1.n"
+		;
+connectAttr "place2dTexture17.vt1" "file_2610_pillow_openPBR_shader10_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture17.vt2" "file_2610_pillow_openPBR_shader10_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture17.vt3" "file_2610_pillow_openPBR_shader10_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture17.vc1" "file_2610_pillow_openPBR_shader10_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture17.o" "file_2610_pillow_openPBR_shader10_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture17.ofs" "file_2610_pillow_openPBR_shader10_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pillow_openPBR_shader10_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pillow_openPBR_shader10_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pillow_openPBR_shader10_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pillow_openPBR_shader10_Height_1.ws"
+		;
+connectAttr "place2dTexture18.c" "file_2610_pillow_openPBR_shader10_Height_1.c";
+connectAttr "place2dTexture18.tf" "file_2610_pillow_openPBR_shader10_Height_1.tf"
+		;
+connectAttr "place2dTexture18.rf" "file_2610_pillow_openPBR_shader10_Height_1.rf"
+		;
+connectAttr "place2dTexture18.mu" "file_2610_pillow_openPBR_shader10_Height_1.mu"
+		;
+connectAttr "place2dTexture18.mv" "file_2610_pillow_openPBR_shader10_Height_1.mv"
+		;
+connectAttr "place2dTexture18.s" "file_2610_pillow_openPBR_shader10_Height_1.s";
+connectAttr "place2dTexture18.wu" "file_2610_pillow_openPBR_shader10_Height_1.wu"
+		;
+connectAttr "place2dTexture18.wv" "file_2610_pillow_openPBR_shader10_Height_1.wv"
+		;
+connectAttr "place2dTexture18.re" "file_2610_pillow_openPBR_shader10_Height_1.re"
+		;
+connectAttr "place2dTexture18.of" "file_2610_pillow_openPBR_shader10_Height_1.of"
+		;
+connectAttr "place2dTexture18.r" "file_2610_pillow_openPBR_shader10_Height_1.ro"
+		;
+connectAttr "place2dTexture18.n" "file_2610_pillow_openPBR_shader10_Height_1.n";
+connectAttr "place2dTexture18.vt1" "file_2610_pillow_openPBR_shader10_Height_1.vt1"
+		;
+connectAttr "place2dTexture18.vt2" "file_2610_pillow_openPBR_shader10_Height_1.vt2"
+		;
+connectAttr "place2dTexture18.vt3" "file_2610_pillow_openPBR_shader10_Height_1.vt3"
+		;
+connectAttr "place2dTexture18.vc1" "file_2610_pillow_openPBR_shader10_Height_1.vc1"
+		;
+connectAttr "place2dTexture18.o" "file_2610_pillow_openPBR_shader10_Height_1.uv"
+		;
+connectAttr "place2dTexture18.ofs" "file_2610_pillow_openPBR_shader10_Height_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pillow_openPBR_shader10_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pillow_openPBR_shader10_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pillow_openPBR_shader10_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pillow_openPBR_shader10_Metallic_1.ws"
+		;
+connectAttr "place2dTexture19.c" "file_2610_pillow_openPBR_shader10_Metallic_1.c"
+		;
+connectAttr "place2dTexture19.tf" "file_2610_pillow_openPBR_shader10_Metallic_1.tf"
+		;
+connectAttr "place2dTexture19.rf" "file_2610_pillow_openPBR_shader10_Metallic_1.rf"
+		;
+connectAttr "place2dTexture19.mu" "file_2610_pillow_openPBR_shader10_Metallic_1.mu"
+		;
+connectAttr "place2dTexture19.mv" "file_2610_pillow_openPBR_shader10_Metallic_1.mv"
+		;
+connectAttr "place2dTexture19.s" "file_2610_pillow_openPBR_shader10_Metallic_1.s"
+		;
+connectAttr "place2dTexture19.wu" "file_2610_pillow_openPBR_shader10_Metallic_1.wu"
+		;
+connectAttr "place2dTexture19.wv" "file_2610_pillow_openPBR_shader10_Metallic_1.wv"
+		;
+connectAttr "place2dTexture19.re" "file_2610_pillow_openPBR_shader10_Metallic_1.re"
+		;
+connectAttr "place2dTexture19.of" "file_2610_pillow_openPBR_shader10_Metallic_1.of"
+		;
+connectAttr "place2dTexture19.r" "file_2610_pillow_openPBR_shader10_Metallic_1.ro"
+		;
+connectAttr "place2dTexture19.n" "file_2610_pillow_openPBR_shader10_Metallic_1.n"
+		;
+connectAttr "place2dTexture19.vt1" "file_2610_pillow_openPBR_shader10_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture19.vt2" "file_2610_pillow_openPBR_shader10_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture19.vt3" "file_2610_pillow_openPBR_shader10_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture19.vc1" "file_2610_pillow_openPBR_shader10_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture19.o" "file_2610_pillow_openPBR_shader10_Metallic_1.uv"
+		;
+connectAttr "place2dTexture19.ofs" "file_2610_pillow_openPBR_shader10_Metallic_1.fs"
+		;
+connectAttr "file_2610_small_shelf_openPBR_shader1_BaseColor_1.oc" "small_shelf.bc"
+		;
+connectAttr "file_2610_small_shelf_openPBR_shader1_Metallic_1.oa" "small_shelf.m"
+		;
+connectAttr "file_2610_small_shelf_openPBR_shader1_Roughness_1.oa" "small_shelf.sr"
+		;
+connectAttr "aiNormalMap4.out" "small_shelf.n";
+connectAttr "small_shelf.oc" "standardSurface10SG.ss";
+connectAttr "small_shelf1Shape.iog" "standardSurface10SG.dsm" -na;
+connectAttr "displacementShader6.d" "standardSurface10SG.ds";
+connectAttr "standardSurface10SG.msg" "materialInfo20.sg";
+connectAttr "small_shelf.msg" "materialInfo20.m";
+connectAttr "file_2610_small_shelf_openPBR_shader1_BaseColor_1.msg" "materialInfo20.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_small_shelf_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_small_shelf_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_small_shelf_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_small_shelf_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture20.c" "file_2610_small_shelf_openPBR_shader1_Metallic_1.c"
+		;
+connectAttr "place2dTexture20.tf" "file_2610_small_shelf_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture20.rf" "file_2610_small_shelf_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture20.mu" "file_2610_small_shelf_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture20.mv" "file_2610_small_shelf_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture20.s" "file_2610_small_shelf_openPBR_shader1_Metallic_1.s"
+		;
+connectAttr "place2dTexture20.wu" "file_2610_small_shelf_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture20.wv" "file_2610_small_shelf_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture20.re" "file_2610_small_shelf_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture20.of" "file_2610_small_shelf_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture20.r" "file_2610_small_shelf_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture20.n" "file_2610_small_shelf_openPBR_shader1_Metallic_1.n"
+		;
+connectAttr "place2dTexture20.vt1" "file_2610_small_shelf_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture20.vt2" "file_2610_small_shelf_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture20.vt3" "file_2610_small_shelf_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture20.vc1" "file_2610_small_shelf_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture20.o" "file_2610_small_shelf_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture20.ofs" "file_2610_small_shelf_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_small_shelf_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_small_shelf_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_small_shelf_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_small_shelf_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture21.c" "file_2610_small_shelf_openPBR_shader1_Normal_1.c"
+		;
+connectAttr "place2dTexture21.tf" "file_2610_small_shelf_openPBR_shader1_Normal_1.tf"
+		;
+connectAttr "place2dTexture21.rf" "file_2610_small_shelf_openPBR_shader1_Normal_1.rf"
+		;
+connectAttr "place2dTexture21.mu" "file_2610_small_shelf_openPBR_shader1_Normal_1.mu"
+		;
+connectAttr "place2dTexture21.mv" "file_2610_small_shelf_openPBR_shader1_Normal_1.mv"
+		;
+connectAttr "place2dTexture21.s" "file_2610_small_shelf_openPBR_shader1_Normal_1.s"
+		;
+connectAttr "place2dTexture21.wu" "file_2610_small_shelf_openPBR_shader1_Normal_1.wu"
+		;
+connectAttr "place2dTexture21.wv" "file_2610_small_shelf_openPBR_shader1_Normal_1.wv"
+		;
+connectAttr "place2dTexture21.re" "file_2610_small_shelf_openPBR_shader1_Normal_1.re"
+		;
+connectAttr "place2dTexture21.of" "file_2610_small_shelf_openPBR_shader1_Normal_1.of"
+		;
+connectAttr "place2dTexture21.r" "file_2610_small_shelf_openPBR_shader1_Normal_1.ro"
+		;
+connectAttr "place2dTexture21.n" "file_2610_small_shelf_openPBR_shader1_Normal_1.n"
+		;
+connectAttr "place2dTexture21.vt1" "file_2610_small_shelf_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture21.vt2" "file_2610_small_shelf_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture21.vt3" "file_2610_small_shelf_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture21.vc1" "file_2610_small_shelf_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture21.o" "file_2610_small_shelf_openPBR_shader1_Normal_1.uv"
+		;
+connectAttr "place2dTexture21.ofs" "file_2610_small_shelf_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_small_shelf_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_small_shelf_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_small_shelf_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_small_shelf_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture22.c" "file_2610_small_shelf_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture22.tf" "file_2610_small_shelf_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture22.rf" "file_2610_small_shelf_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture22.mu" "file_2610_small_shelf_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture22.mv" "file_2610_small_shelf_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture22.s" "file_2610_small_shelf_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture22.wu" "file_2610_small_shelf_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture22.wv" "file_2610_small_shelf_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture22.re" "file_2610_small_shelf_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture22.of" "file_2610_small_shelf_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture22.r" "file_2610_small_shelf_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture22.n" "file_2610_small_shelf_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture22.vt1" "file_2610_small_shelf_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture22.vt2" "file_2610_small_shelf_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture22.vt3" "file_2610_small_shelf_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture22.vc1" "file_2610_small_shelf_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture22.o" "file_2610_small_shelf_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture22.ofs" "file_2610_small_shelf_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture23.c" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture23.tf" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture23.rf" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture23.mu" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture23.mv" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture23.s" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture23.wu" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture23.wv" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture23.re" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture23.of" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture23.r" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture23.n" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture23.vt1" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture23.vt2" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture23.vt3" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture23.vc1" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture23.o" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture23.ofs" "file_2610_small_shelf_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_small_shelf_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_small_shelf_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_small_shelf_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_small_shelf_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture25.c" "file_2610_small_shelf_openPBR_shader1_Height_1.c"
+		;
+connectAttr "place2dTexture25.tf" "file_2610_small_shelf_openPBR_shader1_Height_1.tf"
+		;
+connectAttr "place2dTexture25.rf" "file_2610_small_shelf_openPBR_shader1_Height_1.rf"
+		;
+connectAttr "place2dTexture25.mu" "file_2610_small_shelf_openPBR_shader1_Height_1.mu"
+		;
+connectAttr "place2dTexture25.mv" "file_2610_small_shelf_openPBR_shader1_Height_1.mv"
+		;
+connectAttr "place2dTexture25.s" "file_2610_small_shelf_openPBR_shader1_Height_1.s"
+		;
+connectAttr "place2dTexture25.wu" "file_2610_small_shelf_openPBR_shader1_Height_1.wu"
+		;
+connectAttr "place2dTexture25.wv" "file_2610_small_shelf_openPBR_shader1_Height_1.wv"
+		;
+connectAttr "place2dTexture25.re" "file_2610_small_shelf_openPBR_shader1_Height_1.re"
+		;
+connectAttr "place2dTexture25.of" "file_2610_small_shelf_openPBR_shader1_Height_1.of"
+		;
+connectAttr "place2dTexture25.r" "file_2610_small_shelf_openPBR_shader1_Height_1.ro"
+		;
+connectAttr "place2dTexture25.n" "file_2610_small_shelf_openPBR_shader1_Height_1.n"
+		;
+connectAttr "place2dTexture25.vt1" "file_2610_small_shelf_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture25.vt2" "file_2610_small_shelf_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture25.vt3" "file_2610_small_shelf_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture25.vc1" "file_2610_small_shelf_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture25.o" "file_2610_small_shelf_openPBR_shader1_Height_1.uv"
+		;
+connectAttr "place2dTexture25.ofs" "file_2610_small_shelf_openPBR_shader1_Height_1.fs"
+		;
+connectAttr "file_2610_small_shelf_openPBR_shader1_Normal_1.oc" "aiNormalMap4.input"
+		;
+connectAttr "file_2610_small_shelf_openPBR_shader1_Height_1.oa" "displacementShader6.d"
+		;
+connectAttr "file_2610_bed_frame_openPBR_shader1_BaseColor_1.oc" "bed_frame1.bc"
+		;
+connectAttr "file_2610_bed_frame_openPBR_shader1_Metallic_1.oa" "bed_frame1.m";
+connectAttr "file_2610_bed_frame_openPBR_shader1_Roughness_1.oa" "bed_frame1.sr"
+		;
+connectAttr "aiNormalMap5.out" "bed_frame1.n";
+connectAttr "bed_frame1.oc" "standardSurface11SG.ss";
+connectAttr "bed_frameShape.iog" "standardSurface11SG.dsm" -na;
+connectAttr "displacementShader7.d" "standardSurface11SG.ds";
+connectAttr "standardSurface11SG.msg" "materialInfo21.sg";
+connectAttr "bed_frame1.msg" "materialInfo21.m";
+connectAttr "file_2610_bed_frame_openPBR_shader1_BaseColor_1.msg" "materialInfo21.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_bed_frame_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_bed_frame_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_bed_frame_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_bed_frame_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture26.c" "file_2610_bed_frame_openPBR_shader1_Normal_1.c"
+		;
+connectAttr "place2dTexture26.tf" "file_2610_bed_frame_openPBR_shader1_Normal_1.tf"
+		;
+connectAttr "place2dTexture26.rf" "file_2610_bed_frame_openPBR_shader1_Normal_1.rf"
+		;
+connectAttr "place2dTexture26.mu" "file_2610_bed_frame_openPBR_shader1_Normal_1.mu"
+		;
+connectAttr "place2dTexture26.mv" "file_2610_bed_frame_openPBR_shader1_Normal_1.mv"
+		;
+connectAttr "place2dTexture26.s" "file_2610_bed_frame_openPBR_shader1_Normal_1.s"
+		;
+connectAttr "place2dTexture26.wu" "file_2610_bed_frame_openPBR_shader1_Normal_1.wu"
+		;
+connectAttr "place2dTexture26.wv" "file_2610_bed_frame_openPBR_shader1_Normal_1.wv"
+		;
+connectAttr "place2dTexture26.re" "file_2610_bed_frame_openPBR_shader1_Normal_1.re"
+		;
+connectAttr "place2dTexture26.of" "file_2610_bed_frame_openPBR_shader1_Normal_1.of"
+		;
+connectAttr "place2dTexture26.r" "file_2610_bed_frame_openPBR_shader1_Normal_1.ro"
+		;
+connectAttr "place2dTexture26.n" "file_2610_bed_frame_openPBR_shader1_Normal_1.n"
+		;
+connectAttr "place2dTexture26.vt1" "file_2610_bed_frame_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture26.vt2" "file_2610_bed_frame_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture26.vt3" "file_2610_bed_frame_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture26.vc1" "file_2610_bed_frame_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture26.o" "file_2610_bed_frame_openPBR_shader1_Normal_1.uv"
+		;
+connectAttr "place2dTexture26.ofs" "file_2610_bed_frame_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_bed_frame_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_bed_frame_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_bed_frame_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_bed_frame_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture27.c" "file_2610_bed_frame_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture27.tf" "file_2610_bed_frame_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture27.rf" "file_2610_bed_frame_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture27.mu" "file_2610_bed_frame_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture27.mv" "file_2610_bed_frame_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture27.s" "file_2610_bed_frame_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture27.wu" "file_2610_bed_frame_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture27.wv" "file_2610_bed_frame_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture27.re" "file_2610_bed_frame_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture27.of" "file_2610_bed_frame_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture27.r" "file_2610_bed_frame_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture27.n" "file_2610_bed_frame_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture27.vt1" "file_2610_bed_frame_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture27.vt2" "file_2610_bed_frame_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture27.vt3" "file_2610_bed_frame_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture27.vc1" "file_2610_bed_frame_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture27.o" "file_2610_bed_frame_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture27.ofs" "file_2610_bed_frame_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture28.c" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture28.tf" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture28.rf" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture28.mu" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture28.mv" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture28.s" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture28.wu" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture28.wv" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture28.re" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture28.of" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture28.r" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture28.n" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture28.vt1" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture28.vt2" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture28.vt3" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture28.vc1" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture28.o" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture28.ofs" "file_2610_bed_frame_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_bed_frame_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_bed_frame_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_bed_frame_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_bed_frame_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture29.c" "file_2610_bed_frame_openPBR_shader1_Height_1.c"
+		;
+connectAttr "place2dTexture29.tf" "file_2610_bed_frame_openPBR_shader1_Height_1.tf"
+		;
+connectAttr "place2dTexture29.rf" "file_2610_bed_frame_openPBR_shader1_Height_1.rf"
+		;
+connectAttr "place2dTexture29.mu" "file_2610_bed_frame_openPBR_shader1_Height_1.mu"
+		;
+connectAttr "place2dTexture29.mv" "file_2610_bed_frame_openPBR_shader1_Height_1.mv"
+		;
+connectAttr "place2dTexture29.s" "file_2610_bed_frame_openPBR_shader1_Height_1.s"
+		;
+connectAttr "place2dTexture29.wu" "file_2610_bed_frame_openPBR_shader1_Height_1.wu"
+		;
+connectAttr "place2dTexture29.wv" "file_2610_bed_frame_openPBR_shader1_Height_1.wv"
+		;
+connectAttr "place2dTexture29.re" "file_2610_bed_frame_openPBR_shader1_Height_1.re"
+		;
+connectAttr "place2dTexture29.of" "file_2610_bed_frame_openPBR_shader1_Height_1.of"
+		;
+connectAttr "place2dTexture29.r" "file_2610_bed_frame_openPBR_shader1_Height_1.ro"
+		;
+connectAttr "place2dTexture29.n" "file_2610_bed_frame_openPBR_shader1_Height_1.n"
+		;
+connectAttr "place2dTexture29.vt1" "file_2610_bed_frame_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture29.vt2" "file_2610_bed_frame_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture29.vt3" "file_2610_bed_frame_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture29.vc1" "file_2610_bed_frame_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture29.o" "file_2610_bed_frame_openPBR_shader1_Height_1.uv"
+		;
+connectAttr "place2dTexture29.ofs" "file_2610_bed_frame_openPBR_shader1_Height_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_bed_frame_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_bed_frame_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_bed_frame_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_bed_frame_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture30.c" "file_2610_bed_frame_openPBR_shader1_Metallic_1.c"
+		;
+connectAttr "place2dTexture30.tf" "file_2610_bed_frame_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture30.rf" "file_2610_bed_frame_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture30.mu" "file_2610_bed_frame_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture30.mv" "file_2610_bed_frame_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture30.s" "file_2610_bed_frame_openPBR_shader1_Metallic_1.s"
+		;
+connectAttr "place2dTexture30.wu" "file_2610_bed_frame_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture30.wv" "file_2610_bed_frame_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture30.re" "file_2610_bed_frame_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture30.of" "file_2610_bed_frame_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture30.r" "file_2610_bed_frame_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture30.n" "file_2610_bed_frame_openPBR_shader1_Metallic_1.n"
+		;
+connectAttr "place2dTexture30.vt1" "file_2610_bed_frame_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture30.vt2" "file_2610_bed_frame_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture30.vt3" "file_2610_bed_frame_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture30.vc1" "file_2610_bed_frame_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture30.o" "file_2610_bed_frame_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture30.ofs" "file_2610_bed_frame_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr "file_2610_bed_frame_openPBR_shader1_Normal_1.oc" "aiNormalMap5.input"
+		;
+connectAttr "file_2610_bed_frame_openPBR_shader1_Height_1.oa" "displacementShader7.d"
+		;
+connectAttr "aiNormalMap6.out" "corkboard1.n";
+connectAttr "file_2610_corkboard_openPBR_shader1_Roughness_1.oa" "corkboard1.sr"
+		;
+connectAttr "file_2610_corkboard_openPBR_shader1_BaseColor_1.oc" "corkboard1.bc"
+		;
+connectAttr "file_2610_corkboard_openPBR_shader1_Metallic_1.oa" "corkboard1.m";
+connectAttr "corkboard1.oc" "standardSurface12SG.ss";
+connectAttr "corkboardShape.iog" "standardSurface12SG.dsm" -na;
+connectAttr "displacementShader8.d" "standardSurface12SG.ds";
+connectAttr "standardSurface12SG.msg" "materialInfo22.sg";
+connectAttr "corkboard1.msg" "materialInfo22.m";
+connectAttr "file_2610_corkboard_openPBR_shader1_BaseColor_1.msg" "materialInfo22.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_corkboard_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_corkboard_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_corkboard_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_corkboard_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture31.c" "file_2610_corkboard_openPBR_shader1_Normal_1.c"
+		;
+connectAttr "place2dTexture31.tf" "file_2610_corkboard_openPBR_shader1_Normal_1.tf"
+		;
+connectAttr "place2dTexture31.rf" "file_2610_corkboard_openPBR_shader1_Normal_1.rf"
+		;
+connectAttr "place2dTexture31.mu" "file_2610_corkboard_openPBR_shader1_Normal_1.mu"
+		;
+connectAttr "place2dTexture31.mv" "file_2610_corkboard_openPBR_shader1_Normal_1.mv"
+		;
+connectAttr "place2dTexture31.s" "file_2610_corkboard_openPBR_shader1_Normal_1.s"
+		;
+connectAttr "place2dTexture31.wu" "file_2610_corkboard_openPBR_shader1_Normal_1.wu"
+		;
+connectAttr "place2dTexture31.wv" "file_2610_corkboard_openPBR_shader1_Normal_1.wv"
+		;
+connectAttr "place2dTexture31.re" "file_2610_corkboard_openPBR_shader1_Normal_1.re"
+		;
+connectAttr "place2dTexture31.of" "file_2610_corkboard_openPBR_shader1_Normal_1.of"
+		;
+connectAttr "place2dTexture31.r" "file_2610_corkboard_openPBR_shader1_Normal_1.ro"
+		;
+connectAttr "place2dTexture31.n" "file_2610_corkboard_openPBR_shader1_Normal_1.n"
+		;
+connectAttr "place2dTexture31.vt1" "file_2610_corkboard_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture31.vt2" "file_2610_corkboard_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture31.vt3" "file_2610_corkboard_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture31.vc1" "file_2610_corkboard_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture31.o" "file_2610_corkboard_openPBR_shader1_Normal_1.uv"
+		;
+connectAttr "place2dTexture31.ofs" "file_2610_corkboard_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_corkboard_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_corkboard_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_corkboard_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_corkboard_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture32.c" "file_2610_corkboard_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture32.tf" "file_2610_corkboard_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture32.rf" "file_2610_corkboard_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture32.mu" "file_2610_corkboard_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture32.mv" "file_2610_corkboard_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture32.s" "file_2610_corkboard_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture32.wu" "file_2610_corkboard_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture32.wv" "file_2610_corkboard_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture32.re" "file_2610_corkboard_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture32.of" "file_2610_corkboard_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture32.r" "file_2610_corkboard_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture32.n" "file_2610_corkboard_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture32.vt1" "file_2610_corkboard_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture32.vt2" "file_2610_corkboard_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture32.vt3" "file_2610_corkboard_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture32.vc1" "file_2610_corkboard_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture32.o" "file_2610_corkboard_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture32.ofs" "file_2610_corkboard_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_corkboard_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_corkboard_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_corkboard_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_corkboard_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture33.c" "file_2610_corkboard_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture33.tf" "file_2610_corkboard_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture33.rf" "file_2610_corkboard_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture33.mu" "file_2610_corkboard_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture33.mv" "file_2610_corkboard_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture33.s" "file_2610_corkboard_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture33.wu" "file_2610_corkboard_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture33.wv" "file_2610_corkboard_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture33.re" "file_2610_corkboard_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture33.of" "file_2610_corkboard_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture33.r" "file_2610_corkboard_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture33.n" "file_2610_corkboard_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture33.vt1" "file_2610_corkboard_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture33.vt2" "file_2610_corkboard_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture33.vt3" "file_2610_corkboard_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture33.vc1" "file_2610_corkboard_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture33.o" "file_2610_corkboard_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture33.ofs" "file_2610_corkboard_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_corkboard_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_corkboard_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_corkboard_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_corkboard_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture34.c" "file_2610_corkboard_openPBR_shader1_Height_1.c"
+		;
+connectAttr "place2dTexture34.tf" "file_2610_corkboard_openPBR_shader1_Height_1.tf"
+		;
+connectAttr "place2dTexture34.rf" "file_2610_corkboard_openPBR_shader1_Height_1.rf"
+		;
+connectAttr "place2dTexture34.mu" "file_2610_corkboard_openPBR_shader1_Height_1.mu"
+		;
+connectAttr "place2dTexture34.mv" "file_2610_corkboard_openPBR_shader1_Height_1.mv"
+		;
+connectAttr "place2dTexture34.s" "file_2610_corkboard_openPBR_shader1_Height_1.s"
+		;
+connectAttr "place2dTexture34.wu" "file_2610_corkboard_openPBR_shader1_Height_1.wu"
+		;
+connectAttr "place2dTexture34.wv" "file_2610_corkboard_openPBR_shader1_Height_1.wv"
+		;
+connectAttr "place2dTexture34.re" "file_2610_corkboard_openPBR_shader1_Height_1.re"
+		;
+connectAttr "place2dTexture34.of" "file_2610_corkboard_openPBR_shader1_Height_1.of"
+		;
+connectAttr "place2dTexture34.r" "file_2610_corkboard_openPBR_shader1_Height_1.ro"
+		;
+connectAttr "place2dTexture34.n" "file_2610_corkboard_openPBR_shader1_Height_1.n"
+		;
+connectAttr "place2dTexture34.vt1" "file_2610_corkboard_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture34.vt2" "file_2610_corkboard_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture34.vt3" "file_2610_corkboard_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture34.vc1" "file_2610_corkboard_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture34.o" "file_2610_corkboard_openPBR_shader1_Height_1.uv"
+		;
+connectAttr "place2dTexture34.ofs" "file_2610_corkboard_openPBR_shader1_Height_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_corkboard_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_corkboard_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_corkboard_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_corkboard_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture35.c" "file_2610_corkboard_openPBR_shader1_Metallic_1.c"
+		;
+connectAttr "place2dTexture35.tf" "file_2610_corkboard_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture35.rf" "file_2610_corkboard_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture35.mu" "file_2610_corkboard_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture35.mv" "file_2610_corkboard_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture35.s" "file_2610_corkboard_openPBR_shader1_Metallic_1.s"
+		;
+connectAttr "place2dTexture35.wu" "file_2610_corkboard_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture35.wv" "file_2610_corkboard_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture35.re" "file_2610_corkboard_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture35.of" "file_2610_corkboard_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture35.r" "file_2610_corkboard_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture35.n" "file_2610_corkboard_openPBR_shader1_Metallic_1.n"
+		;
+connectAttr "place2dTexture35.vt1" "file_2610_corkboard_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture35.vt2" "file_2610_corkboard_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture35.vt3" "file_2610_corkboard_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture35.vc1" "file_2610_corkboard_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture35.o" "file_2610_corkboard_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture35.ofs" "file_2610_corkboard_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr "file_2610_corkboard_openPBR_shader1_Normal_1.oc" "aiNormalMap6.input"
+		;
+connectAttr "file_2610_corkboard_openPBR_shader1_Height_1.oa" "displacementShader8.d"
+		;
+connectAttr "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.oc" "pic_1.bc";
+connectAttr "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.oa" "pic_1.m";
+connectAttr "aiNormalMap7.out" "pic_1.n";
+connectAttr "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.oa" "pic_1.sr";
+connectAttr "pic_1.oc" "standardSurface13SG.ss";
+connectAttr "pic_frame_1Shape.iog" "standardSurface13SG.dsm" -na;
+connectAttr "displacementShader9.d" "standardSurface13SG.ds";
+connectAttr "standardSurface13SG.msg" "materialInfo23.sg";
+connectAttr "pic_1.msg" "materialInfo23.m";
+connectAttr "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.msg" "materialInfo23.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture36.c" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture36.tf" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture36.rf" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture36.mu" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture36.mv" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture36.s" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture36.wu" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture36.wv" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture36.re" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture36.of" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture36.r" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture36.n" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture36.vt1" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture36.vt2" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture36.vt3" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture36.vc1" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture36.o" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture36.ofs" "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_1_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_1_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_1_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_1_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture37.c" "file_2610_pic_frame_1_openPBR_shader1_Height_1.c"
+		;
+connectAttr "place2dTexture37.tf" "file_2610_pic_frame_1_openPBR_shader1_Height_1.tf"
+		;
+connectAttr "place2dTexture37.rf" "file_2610_pic_frame_1_openPBR_shader1_Height_1.rf"
+		;
+connectAttr "place2dTexture37.mu" "file_2610_pic_frame_1_openPBR_shader1_Height_1.mu"
+		;
+connectAttr "place2dTexture37.mv" "file_2610_pic_frame_1_openPBR_shader1_Height_1.mv"
+		;
+connectAttr "place2dTexture37.s" "file_2610_pic_frame_1_openPBR_shader1_Height_1.s"
+		;
+connectAttr "place2dTexture37.wu" "file_2610_pic_frame_1_openPBR_shader1_Height_1.wu"
+		;
+connectAttr "place2dTexture37.wv" "file_2610_pic_frame_1_openPBR_shader1_Height_1.wv"
+		;
+connectAttr "place2dTexture37.re" "file_2610_pic_frame_1_openPBR_shader1_Height_1.re"
+		;
+connectAttr "place2dTexture37.of" "file_2610_pic_frame_1_openPBR_shader1_Height_1.of"
+		;
+connectAttr "place2dTexture37.r" "file_2610_pic_frame_1_openPBR_shader1_Height_1.ro"
+		;
+connectAttr "place2dTexture37.n" "file_2610_pic_frame_1_openPBR_shader1_Height_1.n"
+		;
+connectAttr "place2dTexture37.vt1" "file_2610_pic_frame_1_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture37.vt2" "file_2610_pic_frame_1_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture37.vt3" "file_2610_pic_frame_1_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture37.vc1" "file_2610_pic_frame_1_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture37.o" "file_2610_pic_frame_1_openPBR_shader1_Height_1.uv"
+		;
+connectAttr "place2dTexture37.ofs" "file_2610_pic_frame_1_openPBR_shader1_Height_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture38.c" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.c"
+		;
+connectAttr "place2dTexture38.tf" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture38.rf" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture38.mu" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture38.mv" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture38.s" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.s"
+		;
+connectAttr "place2dTexture38.wu" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture38.wv" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture38.re" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture38.of" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture38.r" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture38.n" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.n"
+		;
+connectAttr "place2dTexture38.vt1" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture38.vt2" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture38.vt3" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture38.vc1" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture38.o" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture38.ofs" "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture39.c" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.c"
+		;
+connectAttr "place2dTexture39.tf" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.tf"
+		;
+connectAttr "place2dTexture39.rf" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.rf"
+		;
+connectAttr "place2dTexture39.mu" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.mu"
+		;
+connectAttr "place2dTexture39.mv" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.mv"
+		;
+connectAttr "place2dTexture39.s" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.s"
+		;
+connectAttr "place2dTexture39.wu" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.wu"
+		;
+connectAttr "place2dTexture39.wv" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.wv"
+		;
+connectAttr "place2dTexture39.re" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.re"
+		;
+connectAttr "place2dTexture39.of" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.of"
+		;
+connectAttr "place2dTexture39.r" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.ro"
+		;
+connectAttr "place2dTexture39.n" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.n"
+		;
+connectAttr "place2dTexture39.vt1" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture39.vt2" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture39.vt3" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture39.vc1" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture39.o" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.uv"
+		;
+connectAttr "place2dTexture39.ofs" "file_2610_pic_frame_1_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture40.c" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture40.tf" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture40.rf" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture40.mu" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture40.mv" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture40.s" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture40.wu" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture40.wv" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture40.re" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture40.of" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture40.r" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture40.n" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture40.vt1" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture40.vt2" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture40.vt3" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture40.vc1" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture40.o" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture40.ofs" "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr "file_2610_pic_frame_1_openPBR_shader1_Normal_1.oc" "aiNormalMap7.input"
+		;
+connectAttr "file_2610_pic_frame_1_openPBR_shader1_Height_1.oa" "displacementShader9.d"
+		;
+connectAttr "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.oc" "pic_2.bc";
+connectAttr "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.oa" "pic_2.m";
+connectAttr "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.oa" "pic_2.sr";
+connectAttr "aiNormalMap8.out" "pic_2.n";
+connectAttr "pic_2.oc" "standardSurface14SG.ss";
+connectAttr "pic_frame_2Shape.iog" "standardSurface14SG.dsm" -na;
+connectAttr "displacementShader10.d" "standardSurface14SG.ds";
+connectAttr "standardSurface14SG.msg" "materialInfo24.sg";
+connectAttr "pic_2.msg" "materialInfo24.m";
+connectAttr "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.msg" "materialInfo24.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture41.c" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.c"
+		;
+connectAttr "place2dTexture41.tf" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture41.rf" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture41.mu" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture41.mv" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture41.s" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.s"
+		;
+connectAttr "place2dTexture41.wu" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture41.wv" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture41.re" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture41.of" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture41.r" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture41.n" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.n"
+		;
+connectAttr "place2dTexture41.vt1" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture41.vt2" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture41.vt3" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture41.vc1" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture41.o" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture41.ofs" "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture42.c" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.c"
+		;
+connectAttr "place2dTexture42.tf" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.tf"
+		;
+connectAttr "place2dTexture42.rf" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.rf"
+		;
+connectAttr "place2dTexture42.mu" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.mu"
+		;
+connectAttr "place2dTexture42.mv" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.mv"
+		;
+connectAttr "place2dTexture42.s" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.s"
+		;
+connectAttr "place2dTexture42.wu" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.wu"
+		;
+connectAttr "place2dTexture42.wv" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.wv"
+		;
+connectAttr "place2dTexture42.re" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.re"
+		;
+connectAttr "place2dTexture42.of" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.of"
+		;
+connectAttr "place2dTexture42.r" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.ro"
+		;
+connectAttr "place2dTexture42.n" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.n"
+		;
+connectAttr "place2dTexture42.vt1" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture42.vt2" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture42.vt3" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture42.vc1" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture42.o" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.uv"
+		;
+connectAttr "place2dTexture42.ofs" "file_2610_pic_frame_2_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture43.c" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture43.tf" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture43.rf" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture43.mu" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture43.mv" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture43.s" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture43.wu" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture43.wv" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture43.re" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture43.of" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture43.r" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture43.n" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture43.vt1" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture43.vt2" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture43.vt3" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture43.vc1" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture43.o" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture43.ofs" "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture44.c" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture44.tf" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture44.rf" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture44.mu" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture44.mv" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture44.s" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture44.wu" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture44.wv" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture44.re" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture44.of" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture44.r" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture44.n" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture44.vt1" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture44.vt2" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture44.vt3" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture44.vc1" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture44.o" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture44.ofs" "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_2_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_2_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_2_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_2_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture45.c" "file_2610_pic_frame_2_openPBR_shader1_Height_1.c"
+		;
+connectAttr "place2dTexture45.tf" "file_2610_pic_frame_2_openPBR_shader1_Height_1.tf"
+		;
+connectAttr "place2dTexture45.rf" "file_2610_pic_frame_2_openPBR_shader1_Height_1.rf"
+		;
+connectAttr "place2dTexture45.mu" "file_2610_pic_frame_2_openPBR_shader1_Height_1.mu"
+		;
+connectAttr "place2dTexture45.mv" "file_2610_pic_frame_2_openPBR_shader1_Height_1.mv"
+		;
+connectAttr "place2dTexture45.s" "file_2610_pic_frame_2_openPBR_shader1_Height_1.s"
+		;
+connectAttr "place2dTexture45.wu" "file_2610_pic_frame_2_openPBR_shader1_Height_1.wu"
+		;
+connectAttr "place2dTexture45.wv" "file_2610_pic_frame_2_openPBR_shader1_Height_1.wv"
+		;
+connectAttr "place2dTexture45.re" "file_2610_pic_frame_2_openPBR_shader1_Height_1.re"
+		;
+connectAttr "place2dTexture45.of" "file_2610_pic_frame_2_openPBR_shader1_Height_1.of"
+		;
+connectAttr "place2dTexture45.r" "file_2610_pic_frame_2_openPBR_shader1_Height_1.ro"
+		;
+connectAttr "place2dTexture45.n" "file_2610_pic_frame_2_openPBR_shader1_Height_1.n"
+		;
+connectAttr "place2dTexture45.vt1" "file_2610_pic_frame_2_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture45.vt2" "file_2610_pic_frame_2_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture45.vt3" "file_2610_pic_frame_2_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture45.vc1" "file_2610_pic_frame_2_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture45.o" "file_2610_pic_frame_2_openPBR_shader1_Height_1.uv"
+		;
+connectAttr "place2dTexture45.ofs" "file_2610_pic_frame_2_openPBR_shader1_Height_1.fs"
+		;
+connectAttr "file_2610_pic_frame_2_openPBR_shader1_Normal_1.oc" "aiNormalMap8.input"
+		;
+connectAttr "file_2610_pic_frame_2_openPBR_shader1_Height_1.oa" "displacementShader10.d"
+		;
+connectAttr "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.oc" "pic_3.bc";
+connectAttr "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.oa" "pic_3.m";
+connectAttr "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.oa" "pic_3.sr";
+connectAttr "aiNormalMap9.out" "pic_3.n";
+connectAttr "pic_3.oc" "standardSurface15SG.ss";
+connectAttr "pic_frame_3Shape.iog" "standardSurface15SG.dsm" -na;
+connectAttr "displacementShader11.d" "standardSurface15SG.ds";
+connectAttr "standardSurface15SG.msg" "materialInfo25.sg";
+connectAttr "pic_3.msg" "materialInfo25.m";
+connectAttr "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.msg" "materialInfo25.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_3_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_3_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_3_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_3_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture46.c" "file_2610_pic_frame_3_openPBR_shader1_Height_1.c"
+		;
+connectAttr "place2dTexture46.tf" "file_2610_pic_frame_3_openPBR_shader1_Height_1.tf"
+		;
+connectAttr "place2dTexture46.rf" "file_2610_pic_frame_3_openPBR_shader1_Height_1.rf"
+		;
+connectAttr "place2dTexture46.mu" "file_2610_pic_frame_3_openPBR_shader1_Height_1.mu"
+		;
+connectAttr "place2dTexture46.mv" "file_2610_pic_frame_3_openPBR_shader1_Height_1.mv"
+		;
+connectAttr "place2dTexture46.s" "file_2610_pic_frame_3_openPBR_shader1_Height_1.s"
+		;
+connectAttr "place2dTexture46.wu" "file_2610_pic_frame_3_openPBR_shader1_Height_1.wu"
+		;
+connectAttr "place2dTexture46.wv" "file_2610_pic_frame_3_openPBR_shader1_Height_1.wv"
+		;
+connectAttr "place2dTexture46.re" "file_2610_pic_frame_3_openPBR_shader1_Height_1.re"
+		;
+connectAttr "place2dTexture46.of" "file_2610_pic_frame_3_openPBR_shader1_Height_1.of"
+		;
+connectAttr "place2dTexture46.r" "file_2610_pic_frame_3_openPBR_shader1_Height_1.ro"
+		;
+connectAttr "place2dTexture46.n" "file_2610_pic_frame_3_openPBR_shader1_Height_1.n"
+		;
+connectAttr "place2dTexture46.vt1" "file_2610_pic_frame_3_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture46.vt2" "file_2610_pic_frame_3_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture46.vt3" "file_2610_pic_frame_3_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture46.vc1" "file_2610_pic_frame_3_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture46.o" "file_2610_pic_frame_3_openPBR_shader1_Height_1.uv"
+		;
+connectAttr "place2dTexture46.ofs" "file_2610_pic_frame_3_openPBR_shader1_Height_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture47.c" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.c"
+		;
+connectAttr "place2dTexture47.tf" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture47.rf" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture47.mu" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture47.mv" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture47.s" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.s"
+		;
+connectAttr "place2dTexture47.wu" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture47.wv" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture47.re" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture47.of" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture47.r" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture47.n" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.n"
+		;
+connectAttr "place2dTexture47.vt1" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture47.vt2" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture47.vt3" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture47.vc1" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture47.o" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture47.ofs" "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture48.c" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.c"
+		;
+connectAttr "place2dTexture48.tf" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.tf"
+		;
+connectAttr "place2dTexture48.rf" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.rf"
+		;
+connectAttr "place2dTexture48.mu" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.mu"
+		;
+connectAttr "place2dTexture48.mv" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.mv"
+		;
+connectAttr "place2dTexture48.s" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.s"
+		;
+connectAttr "place2dTexture48.wu" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.wu"
+		;
+connectAttr "place2dTexture48.wv" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.wv"
+		;
+connectAttr "place2dTexture48.re" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.re"
+		;
+connectAttr "place2dTexture48.of" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.of"
+		;
+connectAttr "place2dTexture48.r" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.ro"
+		;
+connectAttr "place2dTexture48.n" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.n"
+		;
+connectAttr "place2dTexture48.vt1" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture48.vt2" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture48.vt3" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture48.vc1" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture48.o" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.uv"
+		;
+connectAttr "place2dTexture48.ofs" "file_2610_pic_frame_3_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture49.c" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture49.tf" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture49.rf" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture49.mu" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture49.mv" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture49.s" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture49.wu" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture49.wv" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture49.re" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture49.of" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture49.r" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture49.n" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture49.vt1" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture49.vt2" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture49.vt3" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture49.vc1" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture49.o" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture49.ofs" "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture50.c" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture50.tf" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture50.rf" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture50.mu" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture50.mv" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture50.s" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture50.wu" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture50.wv" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture50.re" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture50.of" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture50.r" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture50.n" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture50.vt1" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture50.vt2" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture50.vt3" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture50.vc1" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture50.o" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture50.ofs" "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr "file_2610_pic_frame_3_openPBR_shader1_Normal_1.oc" "aiNormalMap9.input"
+		;
+connectAttr "file_2610_pic_frame_3_openPBR_shader1_Height_1.oa" "displacementShader11.d"
+		;
+connectAttr "file_2610_pic_frame_4_openPBR_shader1_Normal_1.oc" "aiNormalMap10.input"
+		;
+connectAttr "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.oc" "pic_4.bc";
+connectAttr "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.oa" "pic_4.m";
+connectAttr "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.oa" "pic_4.sr";
+connectAttr "aiNormalMap10.out" "pic_4.n";
+connectAttr "pic_4.oc" "standardSurface16SG.ss";
+connectAttr "pic_frame_4Shape.iog" "standardSurface16SG.dsm" -na;
+connectAttr "displacementShader12.d" "standardSurface16SG.ds";
+connectAttr "standardSurface16SG.msg" "materialInfo26.sg";
+connectAttr "pic_4.msg" "materialInfo26.m";
+connectAttr "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.msg" "materialInfo26.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture51.c" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture51.tf" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture51.rf" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture51.mu" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture51.mv" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture51.s" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture51.wu" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture51.wv" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture51.re" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture51.of" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture51.r" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture51.n" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture51.vt1" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture51.vt2" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture51.vt3" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture51.vc1" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture51.o" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture51.ofs" "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_4_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_4_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_4_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_4_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture52.c" "file_2610_pic_frame_4_openPBR_shader1_Height_1.c"
+		;
+connectAttr "place2dTexture52.tf" "file_2610_pic_frame_4_openPBR_shader1_Height_1.tf"
+		;
+connectAttr "place2dTexture52.rf" "file_2610_pic_frame_4_openPBR_shader1_Height_1.rf"
+		;
+connectAttr "place2dTexture52.mu" "file_2610_pic_frame_4_openPBR_shader1_Height_1.mu"
+		;
+connectAttr "place2dTexture52.mv" "file_2610_pic_frame_4_openPBR_shader1_Height_1.mv"
+		;
+connectAttr "place2dTexture52.s" "file_2610_pic_frame_4_openPBR_shader1_Height_1.s"
+		;
+connectAttr "place2dTexture52.wu" "file_2610_pic_frame_4_openPBR_shader1_Height_1.wu"
+		;
+connectAttr "place2dTexture52.wv" "file_2610_pic_frame_4_openPBR_shader1_Height_1.wv"
+		;
+connectAttr "place2dTexture52.re" "file_2610_pic_frame_4_openPBR_shader1_Height_1.re"
+		;
+connectAttr "place2dTexture52.of" "file_2610_pic_frame_4_openPBR_shader1_Height_1.of"
+		;
+connectAttr "place2dTexture52.r" "file_2610_pic_frame_4_openPBR_shader1_Height_1.ro"
+		;
+connectAttr "place2dTexture52.n" "file_2610_pic_frame_4_openPBR_shader1_Height_1.n"
+		;
+connectAttr "place2dTexture52.vt1" "file_2610_pic_frame_4_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture52.vt2" "file_2610_pic_frame_4_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture52.vt3" "file_2610_pic_frame_4_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture52.vc1" "file_2610_pic_frame_4_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture52.o" "file_2610_pic_frame_4_openPBR_shader1_Height_1.uv"
+		;
+connectAttr "place2dTexture52.ofs" "file_2610_pic_frame_4_openPBR_shader1_Height_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture53.c" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.c"
+		;
+connectAttr "place2dTexture53.tf" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture53.rf" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture53.mu" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture53.mv" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture53.s" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.s"
+		;
+connectAttr "place2dTexture53.wu" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture53.wv" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture53.re" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture53.of" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture53.r" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture53.n" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.n"
+		;
+connectAttr "place2dTexture53.vt1" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture53.vt2" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture53.vt3" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture53.vc1" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture53.o" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture53.ofs" "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture54.c" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.c"
+		;
+connectAttr "place2dTexture54.tf" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.tf"
+		;
+connectAttr "place2dTexture54.rf" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.rf"
+		;
+connectAttr "place2dTexture54.mu" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.mu"
+		;
+connectAttr "place2dTexture54.mv" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.mv"
+		;
+connectAttr "place2dTexture54.s" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.s"
+		;
+connectAttr "place2dTexture54.wu" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.wu"
+		;
+connectAttr "place2dTexture54.wv" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.wv"
+		;
+connectAttr "place2dTexture54.re" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.re"
+		;
+connectAttr "place2dTexture54.of" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.of"
+		;
+connectAttr "place2dTexture54.r" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.ro"
+		;
+connectAttr "place2dTexture54.n" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.n"
+		;
+connectAttr "place2dTexture54.vt1" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture54.vt2" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture54.vt3" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture54.vc1" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture54.o" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.uv"
+		;
+connectAttr "place2dTexture54.ofs" "file_2610_pic_frame_4_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture55.c" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture55.tf" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture55.rf" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture55.mu" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture55.mv" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture55.s" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture55.wu" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture55.wv" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture55.re" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture55.of" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture55.r" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture55.n" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture55.vt1" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture55.vt2" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture55.vt3" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture55.vc1" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture55.o" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture55.ofs" "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr "file_2610_pic_frame_4_openPBR_shader1_Height_1.oa" "displacementShader12.d"
+		;
+connectAttr "file_2610_rug_openPBR_shader1_BaseColor_1.oc" "rug1.bc";
+connectAttr "file_2610_rug_openPBR_shader1_Metallic_1.oa" "rug1.m";
+connectAttr "file_2610_rug_openPBR_shader1_Roughness_1.oa" "rug1.sr";
+connectAttr "aiNormalMap11.out" "rug1.n";
+connectAttr "rug1.oc" "standardSurface17SG.ss";
+connectAttr "rugShape.iog" "standardSurface17SG.dsm" -na;
+connectAttr "displacementShader13.d" "standardSurface17SG.ds";
+connectAttr "standardSurface17SG.msg" "materialInfo27.sg";
+connectAttr "rug1.msg" "materialInfo27.m";
+connectAttr "file_2610_rug_openPBR_shader1_BaseColor_1.msg" "materialInfo27.t" -na
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_rug_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_rug_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_rug_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_rug_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture56.c" "file_2610_rug_openPBR_shader1_BaseColor_1.c";
+connectAttr "place2dTexture56.tf" "file_2610_rug_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture56.rf" "file_2610_rug_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture56.mu" "file_2610_rug_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture56.mv" "file_2610_rug_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture56.s" "file_2610_rug_openPBR_shader1_BaseColor_1.s";
+connectAttr "place2dTexture56.wu" "file_2610_rug_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture56.wv" "file_2610_rug_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture56.re" "file_2610_rug_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture56.of" "file_2610_rug_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture56.r" "file_2610_rug_openPBR_shader1_BaseColor_1.ro";
+connectAttr "place2dTexture56.n" "file_2610_rug_openPBR_shader1_BaseColor_1.n";
+connectAttr "place2dTexture56.vt1" "file_2610_rug_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture56.vt2" "file_2610_rug_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture56.vt3" "file_2610_rug_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture56.vc1" "file_2610_rug_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture56.o" "file_2610_rug_openPBR_shader1_BaseColor_1.uv";
+connectAttr "place2dTexture56.ofs" "file_2610_rug_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_rug_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_rug_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_rug_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_rug_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture58.c" "file_2610_rug_openPBR_shader1_Height_1.c";
+connectAttr "place2dTexture58.tf" "file_2610_rug_openPBR_shader1_Height_1.tf";
+connectAttr "place2dTexture58.rf" "file_2610_rug_openPBR_shader1_Height_1.rf";
+connectAttr "place2dTexture58.mu" "file_2610_rug_openPBR_shader1_Height_1.mu";
+connectAttr "place2dTexture58.mv" "file_2610_rug_openPBR_shader1_Height_1.mv";
+connectAttr "place2dTexture58.s" "file_2610_rug_openPBR_shader1_Height_1.s";
+connectAttr "place2dTexture58.wu" "file_2610_rug_openPBR_shader1_Height_1.wu";
+connectAttr "place2dTexture58.wv" "file_2610_rug_openPBR_shader1_Height_1.wv";
+connectAttr "place2dTexture58.re" "file_2610_rug_openPBR_shader1_Height_1.re";
+connectAttr "place2dTexture58.of" "file_2610_rug_openPBR_shader1_Height_1.of";
+connectAttr "place2dTexture58.r" "file_2610_rug_openPBR_shader1_Height_1.ro";
+connectAttr "place2dTexture58.n" "file_2610_rug_openPBR_shader1_Height_1.n";
+connectAttr "place2dTexture58.vt1" "file_2610_rug_openPBR_shader1_Height_1.vt1";
+connectAttr "place2dTexture58.vt2" "file_2610_rug_openPBR_shader1_Height_1.vt2";
+connectAttr "place2dTexture58.vt3" "file_2610_rug_openPBR_shader1_Height_1.vt3";
+connectAttr "place2dTexture58.vc1" "file_2610_rug_openPBR_shader1_Height_1.vc1";
+connectAttr "place2dTexture58.o" "file_2610_rug_openPBR_shader1_Height_1.uv";
+connectAttr "place2dTexture58.ofs" "file_2610_rug_openPBR_shader1_Height_1.fs";
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_rug_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_rug_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_rug_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_rug_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture59.c" "file_2610_rug_openPBR_shader1_Metallic_1.c";
+connectAttr "place2dTexture59.tf" "file_2610_rug_openPBR_shader1_Metallic_1.tf";
+connectAttr "place2dTexture59.rf" "file_2610_rug_openPBR_shader1_Metallic_1.rf";
+connectAttr "place2dTexture59.mu" "file_2610_rug_openPBR_shader1_Metallic_1.mu";
+connectAttr "place2dTexture59.mv" "file_2610_rug_openPBR_shader1_Metallic_1.mv";
+connectAttr "place2dTexture59.s" "file_2610_rug_openPBR_shader1_Metallic_1.s";
+connectAttr "place2dTexture59.wu" "file_2610_rug_openPBR_shader1_Metallic_1.wu";
+connectAttr "place2dTexture59.wv" "file_2610_rug_openPBR_shader1_Metallic_1.wv";
+connectAttr "place2dTexture59.re" "file_2610_rug_openPBR_shader1_Metallic_1.re";
+connectAttr "place2dTexture59.of" "file_2610_rug_openPBR_shader1_Metallic_1.of";
+connectAttr "place2dTexture59.r" "file_2610_rug_openPBR_shader1_Metallic_1.ro";
+connectAttr "place2dTexture59.n" "file_2610_rug_openPBR_shader1_Metallic_1.n";
+connectAttr "place2dTexture59.vt1" "file_2610_rug_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture59.vt2" "file_2610_rug_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture59.vt3" "file_2610_rug_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture59.vc1" "file_2610_rug_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture59.o" "file_2610_rug_openPBR_shader1_Metallic_1.uv";
+connectAttr "place2dTexture59.ofs" "file_2610_rug_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_rug_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_rug_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_rug_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_rug_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture60.c" "file_2610_rug_openPBR_shader1_Normal_1.c";
+connectAttr "place2dTexture60.tf" "file_2610_rug_openPBR_shader1_Normal_1.tf";
+connectAttr "place2dTexture60.rf" "file_2610_rug_openPBR_shader1_Normal_1.rf";
+connectAttr "place2dTexture60.mu" "file_2610_rug_openPBR_shader1_Normal_1.mu";
+connectAttr "place2dTexture60.mv" "file_2610_rug_openPBR_shader1_Normal_1.mv";
+connectAttr "place2dTexture60.s" "file_2610_rug_openPBR_shader1_Normal_1.s";
+connectAttr "place2dTexture60.wu" "file_2610_rug_openPBR_shader1_Normal_1.wu";
+connectAttr "place2dTexture60.wv" "file_2610_rug_openPBR_shader1_Normal_1.wv";
+connectAttr "place2dTexture60.re" "file_2610_rug_openPBR_shader1_Normal_1.re";
+connectAttr "place2dTexture60.of" "file_2610_rug_openPBR_shader1_Normal_1.of";
+connectAttr "place2dTexture60.r" "file_2610_rug_openPBR_shader1_Normal_1.ro";
+connectAttr "place2dTexture60.n" "file_2610_rug_openPBR_shader1_Normal_1.n";
+connectAttr "place2dTexture60.vt1" "file_2610_rug_openPBR_shader1_Normal_1.vt1";
+connectAttr "place2dTexture60.vt2" "file_2610_rug_openPBR_shader1_Normal_1.vt2";
+connectAttr "place2dTexture60.vt3" "file_2610_rug_openPBR_shader1_Normal_1.vt3";
+connectAttr "place2dTexture60.vc1" "file_2610_rug_openPBR_shader1_Normal_1.vc1";
+connectAttr "place2dTexture60.o" "file_2610_rug_openPBR_shader1_Normal_1.uv";
+connectAttr "place2dTexture60.ofs" "file_2610_rug_openPBR_shader1_Normal_1.fs";
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_rug_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_rug_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_rug_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_rug_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture61.c" "file_2610_rug_openPBR_shader1_Roughness_1.c";
+connectAttr "place2dTexture61.tf" "file_2610_rug_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture61.rf" "file_2610_rug_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture61.mu" "file_2610_rug_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture61.mv" "file_2610_rug_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture61.s" "file_2610_rug_openPBR_shader1_Roughness_1.s";
+connectAttr "place2dTexture61.wu" "file_2610_rug_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture61.wv" "file_2610_rug_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture61.re" "file_2610_rug_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture61.of" "file_2610_rug_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture61.r" "file_2610_rug_openPBR_shader1_Roughness_1.ro";
+connectAttr "place2dTexture61.n" "file_2610_rug_openPBR_shader1_Roughness_1.n";
+connectAttr "place2dTexture61.vt1" "file_2610_rug_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture61.vt2" "file_2610_rug_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture61.vt3" "file_2610_rug_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture61.vc1" "file_2610_rug_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture61.o" "file_2610_rug_openPBR_shader1_Roughness_1.uv";
+connectAttr "place2dTexture61.ofs" "file_2610_rug_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr "file_2610_rug_openPBR_shader1_Normal_1.oc" "aiNormalMap11.input";
+connectAttr "file_2610_rug_openPBR_shader1_Height_1.oa" "displacementShader13.d"
+		;
+connectAttr "file_2610_crate_openPBR_shader1_BaseColor_1.oc" "crate.bc";
+connectAttr "file_2610_crate_openPBR_shader1_Metallic_1.oa" "crate.m";
+connectAttr "aiNormalMap12.out" "crate.n";
+connectAttr "file_2610_crate_openPBR_shader1_Roughness_1.oa" "crate.sr";
+connectAttr "crate.oc" "standardSurface18SG.ss";
+connectAttr "crate1Shape.iog" "standardSurface18SG.dsm" -na;
+connectAttr "displacementShader14.d" "standardSurface18SG.ds";
+connectAttr "standardSurface18SG.msg" "materialInfo28.sg";
+connectAttr "crate.msg" "materialInfo28.m";
+connectAttr "file_2610_crate_openPBR_shader1_BaseColor_1.msg" "materialInfo28.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_crate_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_crate_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_crate_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_crate_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture62.c" "file_2610_crate_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture62.tf" "file_2610_crate_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture62.rf" "file_2610_crate_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture62.mu" "file_2610_crate_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture62.mv" "file_2610_crate_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture62.s" "file_2610_crate_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture62.wu" "file_2610_crate_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture62.wv" "file_2610_crate_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture62.re" "file_2610_crate_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture62.of" "file_2610_crate_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture62.r" "file_2610_crate_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture62.n" "file_2610_crate_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture62.vt1" "file_2610_crate_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture62.vt2" "file_2610_crate_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture62.vt3" "file_2610_crate_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture62.vc1" "file_2610_crate_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture62.o" "file_2610_crate_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture62.ofs" "file_2610_crate_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_crate_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_crate_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_crate_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_crate_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture64.c" "file_2610_crate_openPBR_shader1_Height_1.c";
+connectAttr "place2dTexture64.tf" "file_2610_crate_openPBR_shader1_Height_1.tf";
+connectAttr "place2dTexture64.rf" "file_2610_crate_openPBR_shader1_Height_1.rf";
+connectAttr "place2dTexture64.mu" "file_2610_crate_openPBR_shader1_Height_1.mu";
+connectAttr "place2dTexture64.mv" "file_2610_crate_openPBR_shader1_Height_1.mv";
+connectAttr "place2dTexture64.s" "file_2610_crate_openPBR_shader1_Height_1.s";
+connectAttr "place2dTexture64.wu" "file_2610_crate_openPBR_shader1_Height_1.wu";
+connectAttr "place2dTexture64.wv" "file_2610_crate_openPBR_shader1_Height_1.wv";
+connectAttr "place2dTexture64.re" "file_2610_crate_openPBR_shader1_Height_1.re";
+connectAttr "place2dTexture64.of" "file_2610_crate_openPBR_shader1_Height_1.of";
+connectAttr "place2dTexture64.r" "file_2610_crate_openPBR_shader1_Height_1.ro";
+connectAttr "place2dTexture64.n" "file_2610_crate_openPBR_shader1_Height_1.n";
+connectAttr "place2dTexture64.vt1" "file_2610_crate_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture64.vt2" "file_2610_crate_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture64.vt3" "file_2610_crate_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture64.vc1" "file_2610_crate_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture64.o" "file_2610_crate_openPBR_shader1_Height_1.uv";
+connectAttr "place2dTexture64.ofs" "file_2610_crate_openPBR_shader1_Height_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_crate_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_crate_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_crate_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_crate_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture65.c" "file_2610_crate_openPBR_shader1_Metallic_1.c";
+connectAttr "place2dTexture65.tf" "file_2610_crate_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture65.rf" "file_2610_crate_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture65.mu" "file_2610_crate_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture65.mv" "file_2610_crate_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture65.s" "file_2610_crate_openPBR_shader1_Metallic_1.s";
+connectAttr "place2dTexture65.wu" "file_2610_crate_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture65.wv" "file_2610_crate_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture65.re" "file_2610_crate_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture65.of" "file_2610_crate_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture65.r" "file_2610_crate_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture65.n" "file_2610_crate_openPBR_shader1_Metallic_1.n";
+connectAttr "place2dTexture65.vt1" "file_2610_crate_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture65.vt2" "file_2610_crate_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture65.vt3" "file_2610_crate_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture65.vc1" "file_2610_crate_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture65.o" "file_2610_crate_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture65.ofs" "file_2610_crate_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_crate_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_crate_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_crate_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_crate_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture66.c" "file_2610_crate_openPBR_shader1_Normal_1.c";
+connectAttr "place2dTexture66.tf" "file_2610_crate_openPBR_shader1_Normal_1.tf";
+connectAttr "place2dTexture66.rf" "file_2610_crate_openPBR_shader1_Normal_1.rf";
+connectAttr "place2dTexture66.mu" "file_2610_crate_openPBR_shader1_Normal_1.mu";
+connectAttr "place2dTexture66.mv" "file_2610_crate_openPBR_shader1_Normal_1.mv";
+connectAttr "place2dTexture66.s" "file_2610_crate_openPBR_shader1_Normal_1.s";
+connectAttr "place2dTexture66.wu" "file_2610_crate_openPBR_shader1_Normal_1.wu";
+connectAttr "place2dTexture66.wv" "file_2610_crate_openPBR_shader1_Normal_1.wv";
+connectAttr "place2dTexture66.re" "file_2610_crate_openPBR_shader1_Normal_1.re";
+connectAttr "place2dTexture66.of" "file_2610_crate_openPBR_shader1_Normal_1.of";
+connectAttr "place2dTexture66.r" "file_2610_crate_openPBR_shader1_Normal_1.ro";
+connectAttr "place2dTexture66.n" "file_2610_crate_openPBR_shader1_Normal_1.n";
+connectAttr "place2dTexture66.vt1" "file_2610_crate_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture66.vt2" "file_2610_crate_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture66.vt3" "file_2610_crate_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture66.vc1" "file_2610_crate_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture66.o" "file_2610_crate_openPBR_shader1_Normal_1.uv";
+connectAttr "place2dTexture66.ofs" "file_2610_crate_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_crate_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_crate_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_crate_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_crate_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture67.c" "file_2610_crate_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture67.tf" "file_2610_crate_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture67.rf" "file_2610_crate_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture67.mu" "file_2610_crate_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture67.mv" "file_2610_crate_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture67.s" "file_2610_crate_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture67.wu" "file_2610_crate_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture67.wv" "file_2610_crate_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture67.re" "file_2610_crate_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture67.of" "file_2610_crate_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture67.r" "file_2610_crate_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture67.n" "file_2610_crate_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture67.vt1" "file_2610_crate_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture67.vt2" "file_2610_crate_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture67.vt3" "file_2610_crate_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture67.vc1" "file_2610_crate_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture67.o" "file_2610_crate_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture67.ofs" "file_2610_crate_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr "file_2610_crate_openPBR_shader1_Normal_1.oc" "aiNormalMap12.input";
+connectAttr "file_2610_crate_openPBR_shader1_Height_1.oa" "displacementShader14.d"
+		;
+connectAttr "aiNormalMap13.out" "floor1.n";
+connectAttr "file_2610_floor_openPBR_shader1_BaseColor_1.oc" "floor1.bc";
+connectAttr "file_2610_floor_openPBR_shader1_Metallic_1.oa" "floor1.m";
+connectAttr "file_2610_floor_openPBR_shader1_Roughness_1.oa" "floor1.sr";
+connectAttr "floor1.oc" "standardSurface19SG.ss";
+connectAttr "floorShape.iog" "standardSurface19SG.dsm" -na;
+connectAttr "displacementShader15.d" "standardSurface19SG.ds";
+connectAttr "standardSurface19SG.msg" "materialInfo29.sg";
+connectAttr "floor1.msg" "materialInfo29.m";
+connectAttr "file_2610_floor_openPBR_shader1_BaseColor_1.msg" "materialInfo29.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_floor_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_floor_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_floor_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_floor_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture68.c" "file_2610_floor_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture68.tf" "file_2610_floor_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture68.rf" "file_2610_floor_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture68.mu" "file_2610_floor_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture68.mv" "file_2610_floor_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture68.s" "file_2610_floor_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture68.wu" "file_2610_floor_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture68.wv" "file_2610_floor_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture68.re" "file_2610_floor_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture68.of" "file_2610_floor_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture68.r" "file_2610_floor_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture68.n" "file_2610_floor_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture68.vt1" "file_2610_floor_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture68.vt2" "file_2610_floor_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture68.vt3" "file_2610_floor_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture68.vc1" "file_2610_floor_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture68.o" "file_2610_floor_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture68.ofs" "file_2610_floor_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_floor_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_floor_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_floor_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_floor_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture69.c" "file_2610_floor_openPBR_shader1_Height_1.c";
+connectAttr "place2dTexture69.tf" "file_2610_floor_openPBR_shader1_Height_1.tf";
+connectAttr "place2dTexture69.rf" "file_2610_floor_openPBR_shader1_Height_1.rf";
+connectAttr "place2dTexture69.mu" "file_2610_floor_openPBR_shader1_Height_1.mu";
+connectAttr "place2dTexture69.mv" "file_2610_floor_openPBR_shader1_Height_1.mv";
+connectAttr "place2dTexture69.s" "file_2610_floor_openPBR_shader1_Height_1.s";
+connectAttr "place2dTexture69.wu" "file_2610_floor_openPBR_shader1_Height_1.wu";
+connectAttr "place2dTexture69.wv" "file_2610_floor_openPBR_shader1_Height_1.wv";
+connectAttr "place2dTexture69.re" "file_2610_floor_openPBR_shader1_Height_1.re";
+connectAttr "place2dTexture69.of" "file_2610_floor_openPBR_shader1_Height_1.of";
+connectAttr "place2dTexture69.r" "file_2610_floor_openPBR_shader1_Height_1.ro";
+connectAttr "place2dTexture69.n" "file_2610_floor_openPBR_shader1_Height_1.n";
+connectAttr "place2dTexture69.vt1" "file_2610_floor_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture69.vt2" "file_2610_floor_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture69.vt3" "file_2610_floor_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture69.vc1" "file_2610_floor_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture69.o" "file_2610_floor_openPBR_shader1_Height_1.uv";
+connectAttr "place2dTexture69.ofs" "file_2610_floor_openPBR_shader1_Height_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_floor_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_floor_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_floor_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_floor_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture70.c" "file_2610_floor_openPBR_shader1_Metallic_1.c";
+connectAttr "place2dTexture70.tf" "file_2610_floor_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture70.rf" "file_2610_floor_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture70.mu" "file_2610_floor_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture70.mv" "file_2610_floor_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture70.s" "file_2610_floor_openPBR_shader1_Metallic_1.s";
+connectAttr "place2dTexture70.wu" "file_2610_floor_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture70.wv" "file_2610_floor_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture70.re" "file_2610_floor_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture70.of" "file_2610_floor_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture70.r" "file_2610_floor_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture70.n" "file_2610_floor_openPBR_shader1_Metallic_1.n";
+connectAttr "place2dTexture70.vt1" "file_2610_floor_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture70.vt2" "file_2610_floor_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture70.vt3" "file_2610_floor_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture70.vc1" "file_2610_floor_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture70.o" "file_2610_floor_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture70.ofs" "file_2610_floor_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_floor_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_floor_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_floor_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_floor_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture71.c" "file_2610_floor_openPBR_shader1_Normal_1.c";
+connectAttr "place2dTexture71.tf" "file_2610_floor_openPBR_shader1_Normal_1.tf";
+connectAttr "place2dTexture71.rf" "file_2610_floor_openPBR_shader1_Normal_1.rf";
+connectAttr "place2dTexture71.mu" "file_2610_floor_openPBR_shader1_Normal_1.mu";
+connectAttr "place2dTexture71.mv" "file_2610_floor_openPBR_shader1_Normal_1.mv";
+connectAttr "place2dTexture71.s" "file_2610_floor_openPBR_shader1_Normal_1.s";
+connectAttr "place2dTexture71.wu" "file_2610_floor_openPBR_shader1_Normal_1.wu";
+connectAttr "place2dTexture71.wv" "file_2610_floor_openPBR_shader1_Normal_1.wv";
+connectAttr "place2dTexture71.re" "file_2610_floor_openPBR_shader1_Normal_1.re";
+connectAttr "place2dTexture71.of" "file_2610_floor_openPBR_shader1_Normal_1.of";
+connectAttr "place2dTexture71.r" "file_2610_floor_openPBR_shader1_Normal_1.ro";
+connectAttr "place2dTexture71.n" "file_2610_floor_openPBR_shader1_Normal_1.n";
+connectAttr "place2dTexture71.vt1" "file_2610_floor_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture71.vt2" "file_2610_floor_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture71.vt3" "file_2610_floor_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture71.vc1" "file_2610_floor_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture71.o" "file_2610_floor_openPBR_shader1_Normal_1.uv";
+connectAttr "place2dTexture71.ofs" "file_2610_floor_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_floor_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_floor_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_floor_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_floor_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture72.c" "file_2610_floor_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture72.tf" "file_2610_floor_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture72.rf" "file_2610_floor_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture72.mu" "file_2610_floor_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture72.mv" "file_2610_floor_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture72.s" "file_2610_floor_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture72.wu" "file_2610_floor_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture72.wv" "file_2610_floor_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture72.re" "file_2610_floor_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture72.of" "file_2610_floor_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture72.r" "file_2610_floor_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture72.n" "file_2610_floor_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture72.vt1" "file_2610_floor_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture72.vt2" "file_2610_floor_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture72.vt3" "file_2610_floor_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture72.vc1" "file_2610_floor_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture72.o" "file_2610_floor_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture72.ofs" "file_2610_floor_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr "file_2610_floor_openPBR_shader1_Normal_1.oc" "aiNormalMap13.input";
+connectAttr "file_2610_floor_openPBR_shader1_Height_1.oa" "displacementShader15.d"
+		;
+connectAttr "file_2610_large_shelf_openPBR_shader1_BaseColor_1.oc" "large_shelf1.bc"
+		;
+connectAttr "file_2610_large_shelf_openPBR_shader1_Metallic_1.oa" "large_shelf1.m"
+		;
+connectAttr "aiNormalMap14.out" "large_shelf1.n";
+connectAttr "file_2610_large_shelf_openPBR_shader1_Roughness_1.oa" "large_shelf1.sr"
+		;
+connectAttr "large_shelf1.oc" "standardSurface20SG.ss";
+connectAttr "large_shelfShape.iog" "standardSurface20SG.dsm" -na;
+connectAttr "displacementShader16.d" "standardSurface20SG.ds";
+connectAttr "standardSurface20SG.msg" "materialInfo30.sg";
+connectAttr "large_shelf1.msg" "materialInfo30.m";
+connectAttr "file_2610_large_shelf_openPBR_shader1_BaseColor_1.msg" "materialInfo30.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture73.c" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture73.tf" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture73.rf" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture73.mu" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture73.mv" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture73.s" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture73.wu" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture73.wv" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture73.re" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture73.of" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture73.r" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture73.n" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture73.vt1" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture73.vt2" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture73.vt3" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture73.vc1" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture73.o" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture73.ofs" "file_2610_large_shelf_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_large_shelf_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_large_shelf_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_large_shelf_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_large_shelf_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture74.c" "file_2610_large_shelf_openPBR_shader1_Height_1.c"
+		;
+connectAttr "place2dTexture74.tf" "file_2610_large_shelf_openPBR_shader1_Height_1.tf"
+		;
+connectAttr "place2dTexture74.rf" "file_2610_large_shelf_openPBR_shader1_Height_1.rf"
+		;
+connectAttr "place2dTexture74.mu" "file_2610_large_shelf_openPBR_shader1_Height_1.mu"
+		;
+connectAttr "place2dTexture74.mv" "file_2610_large_shelf_openPBR_shader1_Height_1.mv"
+		;
+connectAttr "place2dTexture74.s" "file_2610_large_shelf_openPBR_shader1_Height_1.s"
+		;
+connectAttr "place2dTexture74.wu" "file_2610_large_shelf_openPBR_shader1_Height_1.wu"
+		;
+connectAttr "place2dTexture74.wv" "file_2610_large_shelf_openPBR_shader1_Height_1.wv"
+		;
+connectAttr "place2dTexture74.re" "file_2610_large_shelf_openPBR_shader1_Height_1.re"
+		;
+connectAttr "place2dTexture74.of" "file_2610_large_shelf_openPBR_shader1_Height_1.of"
+		;
+connectAttr "place2dTexture74.r" "file_2610_large_shelf_openPBR_shader1_Height_1.ro"
+		;
+connectAttr "place2dTexture74.n" "file_2610_large_shelf_openPBR_shader1_Height_1.n"
+		;
+connectAttr "place2dTexture74.vt1" "file_2610_large_shelf_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture74.vt2" "file_2610_large_shelf_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture74.vt3" "file_2610_large_shelf_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture74.vc1" "file_2610_large_shelf_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture74.o" "file_2610_large_shelf_openPBR_shader1_Height_1.uv"
+		;
+connectAttr "place2dTexture74.ofs" "file_2610_large_shelf_openPBR_shader1_Height_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_large_shelf_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_large_shelf_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_large_shelf_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_large_shelf_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture75.c" "file_2610_large_shelf_openPBR_shader1_Metallic_1.c"
+		;
+connectAttr "place2dTexture75.tf" "file_2610_large_shelf_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture75.rf" "file_2610_large_shelf_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture75.mu" "file_2610_large_shelf_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture75.mv" "file_2610_large_shelf_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture75.s" "file_2610_large_shelf_openPBR_shader1_Metallic_1.s"
+		;
+connectAttr "place2dTexture75.wu" "file_2610_large_shelf_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture75.wv" "file_2610_large_shelf_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture75.re" "file_2610_large_shelf_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture75.of" "file_2610_large_shelf_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture75.r" "file_2610_large_shelf_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture75.n" "file_2610_large_shelf_openPBR_shader1_Metallic_1.n"
+		;
+connectAttr "place2dTexture75.vt1" "file_2610_large_shelf_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture75.vt2" "file_2610_large_shelf_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture75.vt3" "file_2610_large_shelf_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture75.vc1" "file_2610_large_shelf_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture75.o" "file_2610_large_shelf_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture75.ofs" "file_2610_large_shelf_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_large_shelf_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_large_shelf_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_large_shelf_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_large_shelf_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture76.c" "file_2610_large_shelf_openPBR_shader1_Normal_1.c"
+		;
+connectAttr "place2dTexture76.tf" "file_2610_large_shelf_openPBR_shader1_Normal_1.tf"
+		;
+connectAttr "place2dTexture76.rf" "file_2610_large_shelf_openPBR_shader1_Normal_1.rf"
+		;
+connectAttr "place2dTexture76.mu" "file_2610_large_shelf_openPBR_shader1_Normal_1.mu"
+		;
+connectAttr "place2dTexture76.mv" "file_2610_large_shelf_openPBR_shader1_Normal_1.mv"
+		;
+connectAttr "place2dTexture76.s" "file_2610_large_shelf_openPBR_shader1_Normal_1.s"
+		;
+connectAttr "place2dTexture76.wu" "file_2610_large_shelf_openPBR_shader1_Normal_1.wu"
+		;
+connectAttr "place2dTexture76.wv" "file_2610_large_shelf_openPBR_shader1_Normal_1.wv"
+		;
+connectAttr "place2dTexture76.re" "file_2610_large_shelf_openPBR_shader1_Normal_1.re"
+		;
+connectAttr "place2dTexture76.of" "file_2610_large_shelf_openPBR_shader1_Normal_1.of"
+		;
+connectAttr "place2dTexture76.r" "file_2610_large_shelf_openPBR_shader1_Normal_1.ro"
+		;
+connectAttr "place2dTexture76.n" "file_2610_large_shelf_openPBR_shader1_Normal_1.n"
+		;
+connectAttr "place2dTexture76.vt1" "file_2610_large_shelf_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture76.vt2" "file_2610_large_shelf_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture76.vt3" "file_2610_large_shelf_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture76.vc1" "file_2610_large_shelf_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture76.o" "file_2610_large_shelf_openPBR_shader1_Normal_1.uv"
+		;
+connectAttr "place2dTexture76.ofs" "file_2610_large_shelf_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_large_shelf_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_large_shelf_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_large_shelf_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_large_shelf_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture77.c" "file_2610_large_shelf_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture77.tf" "file_2610_large_shelf_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture77.rf" "file_2610_large_shelf_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture77.mu" "file_2610_large_shelf_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture77.mv" "file_2610_large_shelf_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture77.s" "file_2610_large_shelf_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture77.wu" "file_2610_large_shelf_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture77.wv" "file_2610_large_shelf_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture77.re" "file_2610_large_shelf_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture77.of" "file_2610_large_shelf_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture77.r" "file_2610_large_shelf_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture77.n" "file_2610_large_shelf_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture77.vt1" "file_2610_large_shelf_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture77.vt2" "file_2610_large_shelf_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture77.vt3" "file_2610_large_shelf_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture77.vc1" "file_2610_large_shelf_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture77.o" "file_2610_large_shelf_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture77.ofs" "file_2610_large_shelf_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr "file_2610_large_shelf_openPBR_shader1_Normal_1.oc" "aiNormalMap14.input"
+		;
+connectAttr "file_2610_large_shelf_openPBR_shader1_Height_1.oa" "displacementShader16.d"
+		;
+connectAttr "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.oc" "shoe_shelf1.bc"
+		;
+connectAttr "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.oa" "shoe_shelf1.m"
+		;
+connectAttr "aiNormalMap15.out" "shoe_shelf1.n";
+connectAttr "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.oa" "shoe_shelf1.sr"
+		;
+connectAttr "shoe_shelf1.oc" "standardSurface21SG.ss";
+connectAttr "shoe_shelfShape.iog" "standardSurface21SG.dsm" -na;
+connectAttr "displacementShader17.d" "standardSurface21SG.ds";
+connectAttr "standardSurface21SG.msg" "materialInfo31.sg";
+connectAttr "shoe_shelf1.msg" "materialInfo31.m";
+connectAttr "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.msg" "materialInfo31.t"
+		 -na;
+connectAttr "file_2610_shoe_shelf_openPBR_shader1_Normal_1.oc" "aiNormalMap15.input"
+		;
+connectAttr "file_2610_shoe_shelf_openPBR_shader1_Height_1.oa" "displacementShader17.d"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture78.c" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture78.tf" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture78.rf" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture78.mu" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture78.mv" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture78.s" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture78.wu" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture78.wv" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture78.re" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture78.of" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture78.r" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture78.n" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture78.vt1" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture78.vt2" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture78.vt3" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture78.vc1" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture78.o" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture78.ofs" "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_shoe_shelf_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_shoe_shelf_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_shoe_shelf_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_shoe_shelf_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture79.c" "file_2610_shoe_shelf_openPBR_shader1_Height_1.c"
+		;
+connectAttr "place2dTexture79.tf" "file_2610_shoe_shelf_openPBR_shader1_Height_1.tf"
+		;
+connectAttr "place2dTexture79.rf" "file_2610_shoe_shelf_openPBR_shader1_Height_1.rf"
+		;
+connectAttr "place2dTexture79.mu" "file_2610_shoe_shelf_openPBR_shader1_Height_1.mu"
+		;
+connectAttr "place2dTexture79.mv" "file_2610_shoe_shelf_openPBR_shader1_Height_1.mv"
+		;
+connectAttr "place2dTexture79.s" "file_2610_shoe_shelf_openPBR_shader1_Height_1.s"
+		;
+connectAttr "place2dTexture79.wu" "file_2610_shoe_shelf_openPBR_shader1_Height_1.wu"
+		;
+connectAttr "place2dTexture79.wv" "file_2610_shoe_shelf_openPBR_shader1_Height_1.wv"
+		;
+connectAttr "place2dTexture79.re" "file_2610_shoe_shelf_openPBR_shader1_Height_1.re"
+		;
+connectAttr "place2dTexture79.of" "file_2610_shoe_shelf_openPBR_shader1_Height_1.of"
+		;
+connectAttr "place2dTexture79.r" "file_2610_shoe_shelf_openPBR_shader1_Height_1.ro"
+		;
+connectAttr "place2dTexture79.n" "file_2610_shoe_shelf_openPBR_shader1_Height_1.n"
+		;
+connectAttr "place2dTexture79.vt1" "file_2610_shoe_shelf_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture79.vt2" "file_2610_shoe_shelf_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture79.vt3" "file_2610_shoe_shelf_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture79.vc1" "file_2610_shoe_shelf_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture79.o" "file_2610_shoe_shelf_openPBR_shader1_Height_1.uv"
+		;
+connectAttr "place2dTexture79.ofs" "file_2610_shoe_shelf_openPBR_shader1_Height_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture80.c" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.c"
+		;
+connectAttr "place2dTexture80.tf" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture80.rf" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture80.mu" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture80.mv" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture80.s" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.s"
+		;
+connectAttr "place2dTexture80.wu" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture80.wv" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture80.re" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture80.of" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture80.r" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture80.n" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.n"
+		;
+connectAttr "place2dTexture80.vt1" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture80.vt2" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture80.vt3" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture80.vc1" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture80.o" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture80.ofs" "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture81.c" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.c"
+		;
+connectAttr "place2dTexture81.tf" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.tf"
+		;
+connectAttr "place2dTexture81.rf" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.rf"
+		;
+connectAttr "place2dTexture81.mu" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.mu"
+		;
+connectAttr "place2dTexture81.mv" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.mv"
+		;
+connectAttr "place2dTexture81.s" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.s"
+		;
+connectAttr "place2dTexture81.wu" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.wu"
+		;
+connectAttr "place2dTexture81.wv" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.wv"
+		;
+connectAttr "place2dTexture81.re" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.re"
+		;
+connectAttr "place2dTexture81.of" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.of"
+		;
+connectAttr "place2dTexture81.r" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.ro"
+		;
+connectAttr "place2dTexture81.n" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.n"
+		;
+connectAttr "place2dTexture81.vt1" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture81.vt2" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture81.vt3" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture81.vc1" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture81.o" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.uv"
+		;
+connectAttr "place2dTexture81.ofs" "file_2610_shoe_shelf_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture82.c" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture82.tf" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture82.rf" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture82.mu" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture82.mv" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture82.s" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture82.wu" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture82.wv" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture82.re" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture82.of" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture82.r" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture82.n" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture82.vt1" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture82.vt2" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture82.vt3" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture82.vc1" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture82.o" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture82.ofs" "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr "file_2610_drawer_openPBR_shader1_BaseColor_1.oc" "drawer1.bc";
+connectAttr "aiNormalMap16.out" "drawer1.n";
+connectAttr "file_2610_drawer_openPBR_shader1_Metallic_1.oa" "drawer1.m";
+connectAttr "file_2610_drawer_openPBR_shader1_Roughness_1.oa" "drawer1.sr";
+connectAttr "drawer1.oc" "standardSurface22SG.ss";
+connectAttr "drawerShape.iog" "standardSurface22SG.dsm" -na;
+connectAttr "displacementShader18.d" "standardSurface22SG.ds";
+connectAttr "standardSurface22SG.msg" "materialInfo32.sg";
+connectAttr "drawer1.msg" "materialInfo32.m";
+connectAttr "file_2610_drawer_openPBR_shader1_BaseColor_1.msg" "materialInfo32.t"
+		 -na;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_drawer_openPBR_shader1_BaseColor_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_drawer_openPBR_shader1_BaseColor_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_drawer_openPBR_shader1_BaseColor_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_drawer_openPBR_shader1_BaseColor_1.ws"
+		;
+connectAttr "place2dTexture83.c" "file_2610_drawer_openPBR_shader1_BaseColor_1.c"
+		;
+connectAttr "place2dTexture83.tf" "file_2610_drawer_openPBR_shader1_BaseColor_1.tf"
+		;
+connectAttr "place2dTexture83.rf" "file_2610_drawer_openPBR_shader1_BaseColor_1.rf"
+		;
+connectAttr "place2dTexture83.mu" "file_2610_drawer_openPBR_shader1_BaseColor_1.mu"
+		;
+connectAttr "place2dTexture83.mv" "file_2610_drawer_openPBR_shader1_BaseColor_1.mv"
+		;
+connectAttr "place2dTexture83.s" "file_2610_drawer_openPBR_shader1_BaseColor_1.s"
+		;
+connectAttr "place2dTexture83.wu" "file_2610_drawer_openPBR_shader1_BaseColor_1.wu"
+		;
+connectAttr "place2dTexture83.wv" "file_2610_drawer_openPBR_shader1_BaseColor_1.wv"
+		;
+connectAttr "place2dTexture83.re" "file_2610_drawer_openPBR_shader1_BaseColor_1.re"
+		;
+connectAttr "place2dTexture83.of" "file_2610_drawer_openPBR_shader1_BaseColor_1.of"
+		;
+connectAttr "place2dTexture83.r" "file_2610_drawer_openPBR_shader1_BaseColor_1.ro"
+		;
+connectAttr "place2dTexture83.n" "file_2610_drawer_openPBR_shader1_BaseColor_1.n"
+		;
+connectAttr "place2dTexture83.vt1" "file_2610_drawer_openPBR_shader1_BaseColor_1.vt1"
+		;
+connectAttr "place2dTexture83.vt2" "file_2610_drawer_openPBR_shader1_BaseColor_1.vt2"
+		;
+connectAttr "place2dTexture83.vt3" "file_2610_drawer_openPBR_shader1_BaseColor_1.vt3"
+		;
+connectAttr "place2dTexture83.vc1" "file_2610_drawer_openPBR_shader1_BaseColor_1.vc1"
+		;
+connectAttr "place2dTexture83.o" "file_2610_drawer_openPBR_shader1_BaseColor_1.uv"
+		;
+connectAttr "place2dTexture83.ofs" "file_2610_drawer_openPBR_shader1_BaseColor_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_drawer_openPBR_shader1_Height_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_drawer_openPBR_shader1_Height_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_drawer_openPBR_shader1_Height_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_drawer_openPBR_shader1_Height_1.ws"
+		;
+connectAttr "place2dTexture84.c" "file_2610_drawer_openPBR_shader1_Height_1.c";
+connectAttr "place2dTexture84.tf" "file_2610_drawer_openPBR_shader1_Height_1.tf"
+		;
+connectAttr "place2dTexture84.rf" "file_2610_drawer_openPBR_shader1_Height_1.rf"
+		;
+connectAttr "place2dTexture84.mu" "file_2610_drawer_openPBR_shader1_Height_1.mu"
+		;
+connectAttr "place2dTexture84.mv" "file_2610_drawer_openPBR_shader1_Height_1.mv"
+		;
+connectAttr "place2dTexture84.s" "file_2610_drawer_openPBR_shader1_Height_1.s";
+connectAttr "place2dTexture84.wu" "file_2610_drawer_openPBR_shader1_Height_1.wu"
+		;
+connectAttr "place2dTexture84.wv" "file_2610_drawer_openPBR_shader1_Height_1.wv"
+		;
+connectAttr "place2dTexture84.re" "file_2610_drawer_openPBR_shader1_Height_1.re"
+		;
+connectAttr "place2dTexture84.of" "file_2610_drawer_openPBR_shader1_Height_1.of"
+		;
+connectAttr "place2dTexture84.r" "file_2610_drawer_openPBR_shader1_Height_1.ro";
+connectAttr "place2dTexture84.n" "file_2610_drawer_openPBR_shader1_Height_1.n";
+connectAttr "place2dTexture84.vt1" "file_2610_drawer_openPBR_shader1_Height_1.vt1"
+		;
+connectAttr "place2dTexture84.vt2" "file_2610_drawer_openPBR_shader1_Height_1.vt2"
+		;
+connectAttr "place2dTexture84.vt3" "file_2610_drawer_openPBR_shader1_Height_1.vt3"
+		;
+connectAttr "place2dTexture84.vc1" "file_2610_drawer_openPBR_shader1_Height_1.vc1"
+		;
+connectAttr "place2dTexture84.o" "file_2610_drawer_openPBR_shader1_Height_1.uv";
+connectAttr "place2dTexture84.ofs" "file_2610_drawer_openPBR_shader1_Height_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_drawer_openPBR_shader1_Metallic_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_drawer_openPBR_shader1_Metallic_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_drawer_openPBR_shader1_Metallic_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_drawer_openPBR_shader1_Metallic_1.ws"
+		;
+connectAttr "place2dTexture85.c" "file_2610_drawer_openPBR_shader1_Metallic_1.c"
+		;
+connectAttr "place2dTexture85.tf" "file_2610_drawer_openPBR_shader1_Metallic_1.tf"
+		;
+connectAttr "place2dTexture85.rf" "file_2610_drawer_openPBR_shader1_Metallic_1.rf"
+		;
+connectAttr "place2dTexture85.mu" "file_2610_drawer_openPBR_shader1_Metallic_1.mu"
+		;
+connectAttr "place2dTexture85.mv" "file_2610_drawer_openPBR_shader1_Metallic_1.mv"
+		;
+connectAttr "place2dTexture85.s" "file_2610_drawer_openPBR_shader1_Metallic_1.s"
+		;
+connectAttr "place2dTexture85.wu" "file_2610_drawer_openPBR_shader1_Metallic_1.wu"
+		;
+connectAttr "place2dTexture85.wv" "file_2610_drawer_openPBR_shader1_Metallic_1.wv"
+		;
+connectAttr "place2dTexture85.re" "file_2610_drawer_openPBR_shader1_Metallic_1.re"
+		;
+connectAttr "place2dTexture85.of" "file_2610_drawer_openPBR_shader1_Metallic_1.of"
+		;
+connectAttr "place2dTexture85.r" "file_2610_drawer_openPBR_shader1_Metallic_1.ro"
+		;
+connectAttr "place2dTexture85.n" "file_2610_drawer_openPBR_shader1_Metallic_1.n"
+		;
+connectAttr "place2dTexture85.vt1" "file_2610_drawer_openPBR_shader1_Metallic_1.vt1"
+		;
+connectAttr "place2dTexture85.vt2" "file_2610_drawer_openPBR_shader1_Metallic_1.vt2"
+		;
+connectAttr "place2dTexture85.vt3" "file_2610_drawer_openPBR_shader1_Metallic_1.vt3"
+		;
+connectAttr "place2dTexture85.vc1" "file_2610_drawer_openPBR_shader1_Metallic_1.vc1"
+		;
+connectAttr "place2dTexture85.o" "file_2610_drawer_openPBR_shader1_Metallic_1.uv"
+		;
+connectAttr "place2dTexture85.ofs" "file_2610_drawer_openPBR_shader1_Metallic_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_drawer_openPBR_shader1_Normal_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_drawer_openPBR_shader1_Normal_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_drawer_openPBR_shader1_Normal_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_drawer_openPBR_shader1_Normal_1.ws"
+		;
+connectAttr "place2dTexture86.c" "file_2610_drawer_openPBR_shader1_Normal_1.c";
+connectAttr "place2dTexture86.tf" "file_2610_drawer_openPBR_shader1_Normal_1.tf"
+		;
+connectAttr "place2dTexture86.rf" "file_2610_drawer_openPBR_shader1_Normal_1.rf"
+		;
+connectAttr "place2dTexture86.mu" "file_2610_drawer_openPBR_shader1_Normal_1.mu"
+		;
+connectAttr "place2dTexture86.mv" "file_2610_drawer_openPBR_shader1_Normal_1.mv"
+		;
+connectAttr "place2dTexture86.s" "file_2610_drawer_openPBR_shader1_Normal_1.s";
+connectAttr "place2dTexture86.wu" "file_2610_drawer_openPBR_shader1_Normal_1.wu"
+		;
+connectAttr "place2dTexture86.wv" "file_2610_drawer_openPBR_shader1_Normal_1.wv"
+		;
+connectAttr "place2dTexture86.re" "file_2610_drawer_openPBR_shader1_Normal_1.re"
+		;
+connectAttr "place2dTexture86.of" "file_2610_drawer_openPBR_shader1_Normal_1.of"
+		;
+connectAttr "place2dTexture86.r" "file_2610_drawer_openPBR_shader1_Normal_1.ro";
+connectAttr "place2dTexture86.n" "file_2610_drawer_openPBR_shader1_Normal_1.n";
+connectAttr "place2dTexture86.vt1" "file_2610_drawer_openPBR_shader1_Normal_1.vt1"
+		;
+connectAttr "place2dTexture86.vt2" "file_2610_drawer_openPBR_shader1_Normal_1.vt2"
+		;
+connectAttr "place2dTexture86.vt3" "file_2610_drawer_openPBR_shader1_Normal_1.vt3"
+		;
+connectAttr "place2dTexture86.vc1" "file_2610_drawer_openPBR_shader1_Normal_1.vc1"
+		;
+connectAttr "place2dTexture86.o" "file_2610_drawer_openPBR_shader1_Normal_1.uv";
+connectAttr "place2dTexture86.ofs" "file_2610_drawer_openPBR_shader1_Normal_1.fs"
+		;
+connectAttr ":defaultColorMgtGlobals.cme" "file_2610_drawer_openPBR_shader1_Roughness_1.cme"
+		;
+connectAttr ":defaultColorMgtGlobals.cfe" "file_2610_drawer_openPBR_shader1_Roughness_1.cmcf"
+		;
+connectAttr ":defaultColorMgtGlobals.cfp" "file_2610_drawer_openPBR_shader1_Roughness_1.cmcp"
+		;
+connectAttr ":defaultColorMgtGlobals.wsn" "file_2610_drawer_openPBR_shader1_Roughness_1.ws"
+		;
+connectAttr "place2dTexture87.c" "file_2610_drawer_openPBR_shader1_Roughness_1.c"
+		;
+connectAttr "place2dTexture87.tf" "file_2610_drawer_openPBR_shader1_Roughness_1.tf"
+		;
+connectAttr "place2dTexture87.rf" "file_2610_drawer_openPBR_shader1_Roughness_1.rf"
+		;
+connectAttr "place2dTexture87.mu" "file_2610_drawer_openPBR_shader1_Roughness_1.mu"
+		;
+connectAttr "place2dTexture87.mv" "file_2610_drawer_openPBR_shader1_Roughness_1.mv"
+		;
+connectAttr "place2dTexture87.s" "file_2610_drawer_openPBR_shader1_Roughness_1.s"
+		;
+connectAttr "place2dTexture87.wu" "file_2610_drawer_openPBR_shader1_Roughness_1.wu"
+		;
+connectAttr "place2dTexture87.wv" "file_2610_drawer_openPBR_shader1_Roughness_1.wv"
+		;
+connectAttr "place2dTexture87.re" "file_2610_drawer_openPBR_shader1_Roughness_1.re"
+		;
+connectAttr "place2dTexture87.of" "file_2610_drawer_openPBR_shader1_Roughness_1.of"
+		;
+connectAttr "place2dTexture87.r" "file_2610_drawer_openPBR_shader1_Roughness_1.ro"
+		;
+connectAttr "place2dTexture87.n" "file_2610_drawer_openPBR_shader1_Roughness_1.n"
+		;
+connectAttr "place2dTexture87.vt1" "file_2610_drawer_openPBR_shader1_Roughness_1.vt1"
+		;
+connectAttr "place2dTexture87.vt2" "file_2610_drawer_openPBR_shader1_Roughness_1.vt2"
+		;
+connectAttr "place2dTexture87.vt3" "file_2610_drawer_openPBR_shader1_Roughness_1.vt3"
+		;
+connectAttr "place2dTexture87.vc1" "file_2610_drawer_openPBR_shader1_Roughness_1.vc1"
+		;
+connectAttr "place2dTexture87.o" "file_2610_drawer_openPBR_shader1_Roughness_1.uv"
+		;
+connectAttr "place2dTexture87.ofs" "file_2610_drawer_openPBR_shader1_Roughness_1.fs"
+		;
+connectAttr "file_2610_drawer_openPBR_shader1_Normal_1.oc" "aiNormalMap16.input"
+		;
+connectAttr "file_2610_drawer_openPBR_shader1_Height_1.oa" "displacementShader18.d"
+		;
+connectAttr "wall3.oc" "standardSurface23SG.ss";
+connectAttr "wall1Shape.iog" "standardSurface23SG.dsm" -na;
+connectAttr "wallShape.iog" "standardSurface23SG.dsm" -na;
+connectAttr "wall2Shape.iog" "standardSurface23SG.dsm" -na;
+connectAttr "roofShape.iog" "standardSurface23SG.dsm" -na;
+connectAttr "standardSurface23SG.msg" "materialInfo33.sg";
+connectAttr "wall3.msg" "materialInfo33.m";
+connectAttr "standardSurface24.oc" "standardSurface24SG.ss";
+connectAttr "windowShape.iog" "standardSurface24SG.dsm" -na;
+connectAttr "standardSurface24SG.msg" "materialInfo34.sg";
+connectAttr "standardSurface24.msg" "materialInfo34.m";
+connectAttr "file_2610_drawer_openPBR_shader1_BaseColor_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[0].dn"
+		;
+connectAttr "place2dTexture84.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[1].dn"
+		;
+connectAttr "standardSurface22SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[2].dn"
+		;
+connectAttr "place2dTexture86.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[3].dn"
+		;
+connectAttr "place2dTexture83.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[4].dn"
+		;
+connectAttr "file_2610_drawer_openPBR_shader1_Roughness_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[5].dn"
+		;
+connectAttr "place2dTexture87.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[6].dn"
+		;
+connectAttr "file_2610_drawer_openPBR_shader1_Height_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[7].dn"
+		;
+connectAttr "aiNormalMap16.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[8].dn"
+		;
+connectAttr "drawer1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[9].dn"
+		;
+connectAttr "file_2610_drawer_openPBR_shader1_Metallic_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[10].dn"
+		;
+connectAttr "place2dTexture85.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[11].dn"
+		;
+connectAttr "file_2610_drawer_openPBR_shader1_Normal_1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[12].dn"
+		;
+connectAttr "displacementShader18.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[13].dn"
+		;
 connectAttr "clock1SG.pa" ":renderPartition.st" -na;
 connectAttr "crate1SG.pa" ":renderPartition.st" -na;
 connectAttr "pic_frame_1SG.pa" ":renderPartition.st" -na;
@@ -4915,6 +10063,31 @@ connectAttr "pic_frame_4SG.pa" ":renderPartition.st" -na;
 connectAttr "rugSG.pa" ":renderPartition.st" -na;
 connectAttr "small_shelf1SG.pa" ":renderPartition.st" -na;
 connectAttr "Cell_itemsSG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface2SG.pa" ":renderPartition.st" -na;
+connectAttr "set1.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface3SG.pa" ":renderPartition.st" -na;
+connectAttr "clock3.pa" ":renderPartition.st" -na;
+connectAttr "set2.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface5SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface6SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface7SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface8SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface9SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface10SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface11SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface12SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface13SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface14SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface15SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface16SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface17SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface18SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface19SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface20SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface21SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface22SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface23SG.pa" ":renderPartition.st" -na;
+connectAttr "standardSurface24SG.pa" ":renderPartition.st" -na;
 connectAttr "openPBR_shader2.msg" ":defaultShaderList1.s" -na;
 connectAttr "openPBR_shader3.msg" ":defaultShaderList1.s" -na;
 connectAttr "openPBR_shader4.msg" ":defaultShaderList1.s" -na;
@@ -4924,18 +10097,322 @@ connectAttr "openPBR_shader7.msg" ":defaultShaderList1.s" -na;
 connectAttr "openPBR_shader8.msg" ":defaultShaderList1.s" -na;
 connectAttr "openPBR_shader9.msg" ":defaultShaderList1.s" -na;
 connectAttr "openPBR_shader10.msg" ":defaultShaderList1.s" -na;
+connectAttr "clock.msg" ":defaultShaderList1.s" -na;
+connectAttr "aiStandardSurface1.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader1.msg" ":defaultShaderList1.s" -na;
+connectAttr "standardSurface3.msg" ":defaultShaderList1.s" -na;
+connectAttr "final_clock.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader2.msg" ":defaultShaderList1.s" -na;
+connectAttr "standardSurface4.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader3.msg" ":defaultShaderList1.s" -na;
+connectAttr "new_better_clock.msg" ":defaultShaderList1.s" -na;
+connectAttr "bed1.msg" ":defaultShaderList1.s" -na;
+connectAttr "standardSurface7.msg" ":defaultShaderList1.s" -na;
+connectAttr "final_bed.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader4.msg" ":defaultShaderList1.s" -na;
+connectAttr "pillow1.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader5.msg" ":defaultShaderList1.s" -na;
+connectAttr "small_shelf.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader6.msg" ":defaultShaderList1.s" -na;
+connectAttr "bed_frame1.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader7.msg" ":defaultShaderList1.s" -na;
+connectAttr "corkboard1.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader8.msg" ":defaultShaderList1.s" -na;
+connectAttr "pic_1.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader9.msg" ":defaultShaderList1.s" -na;
+connectAttr "pic_2.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader10.msg" ":defaultShaderList1.s" -na;
+connectAttr "pic_3.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader11.msg" ":defaultShaderList1.s" -na;
+connectAttr "pic_4.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader12.msg" ":defaultShaderList1.s" -na;
+connectAttr "rug1.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader13.msg" ":defaultShaderList1.s" -na;
+connectAttr "crate.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader14.msg" ":defaultShaderList1.s" -na;
+connectAttr "floor1.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader15.msg" ":defaultShaderList1.s" -na;
+connectAttr "large_shelf1.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader16.msg" ":defaultShaderList1.s" -na;
+connectAttr "shoe_shelf1.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader17.msg" ":defaultShaderList1.s" -na;
+connectAttr "drawer1.msg" ":defaultShaderList1.s" -na;
+connectAttr "displacementShader18.msg" ":defaultShaderList1.s" -na;
+connectAttr "wall3.msg" ":defaultShaderList1.s" -na;
+connectAttr "standardSurface24.msg" ":defaultShaderList1.s" -na;
+connectAttr "place2dTexture2.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiMultiply2.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "bump2d2.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture3.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture5.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture6.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture7.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture8.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap1.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture9.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "bump2d3.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture10.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture11.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture12.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture13.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture14.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap2.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap3.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture15.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture16.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture17.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture18.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture19.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture20.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture21.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture22.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture23.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture25.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap4.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture26.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture27.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture28.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture29.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture30.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap5.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture31.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture32.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture33.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture34.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture35.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap6.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture36.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture37.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture38.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture39.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture40.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap7.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture41.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture42.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture43.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture44.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture45.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap8.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture46.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture47.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture48.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture49.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture50.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap9.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap10.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture51.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture52.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture53.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture54.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture55.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture56.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture58.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture59.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture60.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture61.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap11.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture62.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture64.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture65.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture66.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture67.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap12.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture68.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture69.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture70.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture71.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture72.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap13.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture73.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture74.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture75.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture76.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture77.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap14.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap15.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture78.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture79.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture80.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture81.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture82.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture83.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture84.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture85.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture86.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "place2dTexture87.msg" ":defaultRenderUtilityList1.u" -na;
+connectAttr "aiNormalMap16.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
-connectAttr "floorShape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "wallShape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "wall1Shape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "wall2Shape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "bedShape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "bed_frameShape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "large_shelfShape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "corkboardShape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "drawerShape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "shoe_shelfShape.iog.og[0]" ":initialShadingGroup.dsm" -na;
-connectAttr "roofShape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "windowShape.iog" ":initialShadingGroup.dsm" -na;
-connectAttr "groupId1.msg" ":initialShadingGroup.gn" -na;
+connectAttr "aiSkyDomeLightShape1.ltd" ":lightList1.l" -na;
+connectAttr "file7.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file8.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file9.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file10.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file11.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file12.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file_2610_clock_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_clock_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_clock_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_clock_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_clock_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file13.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file14.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file15.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file16.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file17.msg" ":defaultTextureList1.tx" -na;
+connectAttr "file_2610_bed_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_bed_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_bed_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_bed_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_bed_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pillow_openPBR_shader10_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pillow_openPBR_shader10_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pillow_openPBR_shader10_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pillow_openPBR_shader10_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pillow_openPBR_shader10_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_small_shelf_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_small_shelf_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_small_shelf_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_small_shelf_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_small_shelf_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_bed_frame_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_bed_frame_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_bed_frame_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_bed_frame_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_bed_frame_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_corkboard_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_corkboard_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_corkboard_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_corkboard_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_corkboard_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_1_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_1_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_1_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_1_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_1_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_2_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_2_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_2_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_2_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_2_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_3_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_3_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_3_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_3_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_3_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_4_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_4_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_4_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_4_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_pic_frame_4_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_rug_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_rug_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_rug_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_rug_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_rug_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_crate_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_crate_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_crate_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_crate_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_crate_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_floor_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_floor_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_floor_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_floor_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_floor_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_large_shelf_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_large_shelf_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_large_shelf_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_large_shelf_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_large_shelf_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_shoe_shelf_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_shoe_shelf_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_shoe_shelf_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_shoe_shelf_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_shoe_shelf_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_drawer_openPBR_shader1_BaseColor_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_drawer_openPBR_shader1_Height_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_drawer_openPBR_shader1_Metallic_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_drawer_openPBR_shader1_Normal_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "file_2610_drawer_openPBR_shader1_Roughness_1.msg" ":defaultTextureList1.tx"
+		 -na;
+connectAttr "aiSkyDomeLight1.iog" ":defaultLightSet.dsm" -na;
 // End of new2610_final.ma
